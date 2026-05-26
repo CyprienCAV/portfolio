@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projets — Cyprien Cavoli</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
         <link rel="stylesheet" href="assets/css/premium.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style type="text/tailwindcss">
@@ -61,31 +63,63 @@
     <main>
         <section class="py-16" data-reveal>
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold mb-12">Projets réalisés</h2>
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all delay-100 animate-fade-up">
-                        <div class="w-12 h-12 rounded-lg bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <!-- Rapport 1: GSB -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-cyan-400/30 transition-colors delay-100 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <h3 class="font-semibold mb-2">Déploiement AD</h3>
-                        <p class="text-sm text-zinc-400 mb-4">Infrastructure Active Directory avec GPO, authentification centralisée et gestion des ressources</p>
-                        <p class="text-xs text-zinc-500">Windows Server • PowerShell</p>
+                        <h3 class="font-semibold text-lg mb-2">Projet GSB</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Infrastructure système et réseau — Maquette complète avec Active Directory, VPN, supervision et RAID</p>
+                        <button onclick="openDocumentModal('assets/projets/Rapport_gsb.pdf', 'Rapport Projet GSB')" class="inline-block text-sm px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 rounded hover:bg-cyan-400/20 transition-colors">
+                            Consulter le rapport
+                        </button>
                     </div>
-                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all delay-200 animate-fade-up">
-                        <div class="w-12 h-12 rounded-lg bg-indigo-400/10 border border-indigo-400/30 flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+
+                    <!-- Rapport 2: Conversion de fichier -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-indigo-400/30 transition-colors delay-200 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <h3 class="font-semibold mb-2">Sécurisation Info</h3>
-                        <p class="text-sm text-zinc-400 mb-4">Audit sécurité, configurati firewall et hardening système selon normes RGPD</p>
-                        <p class="text-xs text-zinc-500">Cybersécurité • Compliance</p>
+                        <h3 class="font-semibold text-lg mb-2">Application Conversion</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Application Python avec interface graphique pour convertir différents types de fichiers dans un format unique</p>
+                        <button onclick="openDocumentModal('assets/projets/Rapport_Convertion_de_fichier.png', 'Rapport Conversion de fichier')" class="inline-block text-sm px-4 py-2 bg-indigo-400/10 border border-indigo-400/30 text-indigo-400 rounded hover:bg-indigo-400/20 transition-colors">
+                            Consulter le rapport
+                        </button>
                     </div>
-                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all delay-300 animate-fade-up">
-                        <div class="w-12 h-12 rounded-lg bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center mb-4">
-                            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+
+                    <!-- Rapport 3: Script Excel -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-cyan-400/30 transition-colors delay-300 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <h3 class="font-semibold mb-2">Automatisation</h3>
-                        <p class="text-sm text-zinc-400 mb-4">Scripts PowerShell et Python pour déploiement automatisé et monitoring</p>
-                        <p class="text-xs text-zinc-500">PowerShell • Python</p>
+                        <h3 class="font-semibold text-lg mb-2">Script Excel</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Script Node.js pour découper automatiquement un fichier Excel contenant plusieurs onglets en fichiers distincts</p>
+                        <button onclick="openDocumentModal('assets/projets/Rapport_Script_Excel.pdf', 'Rapport Script Excel')" class="inline-block text-sm px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 rounded hover:bg-cyan-400/20 transition-colors">
+                            Consulter le rapport
+                        </button>
                     </div>
+
+                    <!-- Open Claw: À venir -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-indigo-400/30 transition-colors delay-100 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Open Claw</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Projet en cours de développement — Détails à venir</p>
+                        <button class="text-sm px-4 py-2 bg-zinc-800 text-zinc-400 rounded hover:bg-zinc-700 transition-colors cursor-not-allowed" disabled>
+                            À venir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact CTA -->
+                <div class="mt-12 p-8 rounded-lg bg-zinc-900/50 border border-zinc-800 text-center">
+                    <p class="text-zinc-300 mb-4 text-lg">Pour en savoir plus sur ces projets ou obtenir les scripts et applications</p>
+                    <a href="contact.html" class="inline-block px-6 py-2 bg-gradient-to-r from-cyan-400 to-indigo-400 text-zinc-950 font-medium rounded hover:shadow-lg hover:shadow-cyan-400/20 transition-shadow">
+                        Me contacter
+                    </a>
                 </div>
             </div>
         </section>

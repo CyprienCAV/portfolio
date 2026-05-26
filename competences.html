@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compétences — Cyprien Cavoli</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
         <link rel="stylesheet" href="assets/css/premium.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style type="text/tailwindcss">
@@ -121,52 +123,139 @@
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <h2 class="text-3xl font-bold mb-12">Fiches de réalisation professionnelle</h2>
                 
-                <!-- PLACEHOLDER GRID FOR FUTURE FRP CARDS -->
+                <!-- FICHES GRID -->
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Example Card Structure (Placeholder) -->
-                    <div class="group rounded-lg bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-zinc-700 transition-all delay-100 animate-fade-up">
-                        <div class="h-32 bg-gradient-to-br from-cyan-400/20 to-indigo-400/20 border-b border-zinc-800 flex items-center justify-center">
-                            <svg class="w-12 h-12 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <!-- Fiche 1: FSRM -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-cyan-400/30 transition-colors delay-100 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <div class="p-6">
-                            <h3 class="font-semibold mb-2 text-zinc-300">À venir</h3>
-                            <p class="text-sm text-zinc-500 mb-4">Fiches en cours de préparation</p>
-                            <button class="text-sm px-4 py-2 bg-zinc-800 text-zinc-400 rounded hover:bg-zinc-700 transition-colors cursor-not-allowed" disabled>
-                                Bientôt disponible
-                            </button>
-                        </div>
+                        <h3 class="font-semibold text-lg mb-2">FSRM</h3>
+                        <p class="text-sm text-zinc-400 mb-4">File Server Resource Manager — Gestion des quotas et des ressources serveur</p>
+                        <button onclick="openDocumentModal('assets/competences/Fsrm.pdf', 'Fiche FSRM')" class="inline-block text-sm px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 rounded hover:bg-cyan-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
                     </div>
 
-                    <div class="group rounded-lg bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-zinc-700 transition-all delay-200 animate-fade-up">
-                        <div class="h-32 bg-gradient-to-br from-cyan-400/20 to-indigo-400/20 border-b border-zinc-800 flex items-center justify-center">
-                            <svg class="w-12 h-12 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <!-- Fiche 2: Genetec -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-indigo-400/30 transition-colors delay-200 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <div class="p-6">
-                            <h3 class="font-semibold mb-2 text-zinc-300">À venir</h3>
-                            <p class="text-sm text-zinc-500 mb-4">Fiches en cours de préparation</p>
-                            <button class="text-sm px-4 py-2 bg-zinc-800 text-zinc-400 rounded hover:bg-zinc-700 transition-colors cursor-not-allowed" disabled>
-                                Bientôt disponible
-                            </button>
-                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Genetec</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Systèmes de surveillance intégrés — Sécurité physique et digitale</p>
+                        <button onclick="openDocumentModal('assets/competences/Genetec.pdf', 'Fiche Genetec')" class="inline-block text-sm px-4 py-2 bg-indigo-400/10 border border-indigo-400/30 text-indigo-400 rounded hover:bg-indigo-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
                     </div>
 
-                    <div class="group rounded-lg bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-zinc-700 transition-all delay-300 animate-fade-up">
-                        <div class="h-32 bg-gradient-to-br from-cyan-400/20 to-indigo-400/20 border-b border-zinc-800 flex items-center justify-center">
-                            <svg class="w-12 h-12 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <!-- Fiche 3: Installation Windows -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-cyan-400/30 transition-colors delay-300 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <div class="p-6">
-                            <h3 class="font-semibold mb-2 text-zinc-300">À venir</h3>
-                            <p class="text-sm text-zinc-500 mb-4">Fiches en cours de préparation</p>
-                            <button class="text-sm px-4 py-2 bg-zinc-800 text-zinc-400 rounded hover:bg-zinc-700 transition-colors cursor-not-allowed" disabled>
-                                Bientôt disponible
-                            </button>
-                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Installation Windows</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Configuration et déploiement de systèmes Windows Server</p>
+                        <button onclick="openDocumentModal('assets/competences/Installation windows.pdf', 'Fiche Installation Windows')" class="inline-block text-sm px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 rounded hover:bg-cyan-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
                     </div>
-                </div>
 
-                <div class="mt-12 p-8 rounded-lg bg-zinc-900/50 border border-zinc-800 text-center">
-                    <p class="text-zinc-400 mb-4">Les fiches de réalisation professionnelle seront progressivement alimentées au fil de mon parcours BTS SIO.</p>
-                    <p class="text-sm text-zinc-500">Contactez-moi pour en savoir plus sur mes compétences spécifiques.</p>
+                    <!-- Fiche 4: Portfolio -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-indigo-400/30 transition-colors delay-100 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Portfolio</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Création et gestion d'un portfolio technique professionnel</p>
+                        <button onclick="openDocumentModal('assets/competences/Portfolio.pdf', 'Fiche Portfolio')" class="inline-block text-sm px-4 py-2 bg-indigo-400/10 border border-indigo-400/30 text-indigo-400 rounded hover:bg-indigo-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
+                    </div>
+
+                    <!-- Fiche 5: Proxmox -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-cyan-400/30 transition-colors delay-200 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Proxmox</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Hyperviseur open-source — Virtualisation et infrastructure</p>
+                        <button onclick="openDocumentModal('assets/competences/Promox.pdf', 'Fiche Proxmox')" class="inline-block text-sm px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 rounded hover:bg-cyan-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
+                    </div>
+
+                    <!-- Fiche 6: Sauvegarde -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-indigo-400/30 transition-colors delay-300 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Sauvegarde</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Stratégies et outils de sauvegarde — Continuité de service</p>
+                        <button onclick="openDocumentModal('assets/competences/Sauvegarde.pdf', 'Fiche Sauvegarde')" class="inline-block text-sm px-4 py-2 bg-indigo-400/10 border border-indigo-400/30 text-indigo-400 rounded hover:bg-indigo-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
+                    </div>
+
+                    <!-- Fiche 7: Shadow Copies -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-cyan-400/30 transition-colors delay-100 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Shadow Copies</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Snapshots et récupération de fichiers — Accès aux versions</p>
+                        <button onclick="openDocumentModal('assets/competences/Shadow_Copie.pdf', 'Fiche Shadow Copies')" class="inline-block text-sm px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 rounded hover:bg-cyan-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
+                    </div>
+
+                    <!-- Fiche 8: SPLIT Excel -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-indigo-400/30 transition-colors delay-200 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">SPLIT Excel</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Automatisation et scripting — Traitement de données</p>
+                        <button onclick="openDocumentModal('assets/competences/SPLIT_Excel.pdf', 'Fiche SPLIT Excel')" class="inline-block text-sm px-4 py-2 bg-indigo-400/10 border border-indigo-400/30 text-indigo-400 rounded hover:bg-indigo-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
+                    </div>
+
+                    <!-- Fiche 9: VM -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-cyan-400/30 transition-colors delay-300 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Machines Virtuelles</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Configuration et gestion d'environnements virtualisés</p>
+                        <button onclick="openDocumentModal('assets/competences/VM.pdf', 'Fiche Machines Virtuelles')" class="inline-block text-sm px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 rounded hover:bg-cyan-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
+                    </div>
+
+                    <!-- Fiche 10: WireGuard -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-indigo-400/30 transition-colors delay-100 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">WireGuard</h3>
+                        <p class="text-sm text-zinc-400 mb-4">VPN moderne et sécurisé — Tunneling et connectivité</p>
+                        <button onclick="openDocumentModal('assets/competences/WireGuard.pdf', 'Fiche WireGuard')" class="inline-block text-sm px-4 py-2 bg-indigo-400/10 border border-indigo-400/30 text-indigo-400 rounded hover:bg-indigo-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
+                    </div>
+
+                    <!-- Fiche 11: Zabbix -->
+                    <div class="p-6 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-cyan-400/30 transition-colors delay-200 animate-fade-up">
+                        <div class="mb-4">
+                            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m7 8a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Zabbix</h3>
+                        <p class="text-sm text-zinc-400 mb-4">Monitoring et supervision — Alertes et rapports</p>
+                        <button onclick="openDocumentModal('assets/competences/Zabbix.pdf', 'Fiche Zabbix')" class="inline-block text-sm px-4 py-2 bg-cyan-400/10 border border-cyan-400/30 text-cyan-400 rounded hover:bg-cyan-400/20 transition-colors">
+                            Consulter la fiche
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
