@@ -1,0 +1,136 @@
+/* ==========================================================================
+   FEUILLE DE STYLE D'IMPRESSION A4 (@media print)
+   Produit une mise en page papier propre (fond blanc, texte noir contrasté)
+   pour la « Synthèse 30s » (Mode Recruteur) ou la page Parcours.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Masquer tous les éléments non-papier */
+  .nav-shell,
+  .mobile-drawer,
+  .aurora-layer,
+  .beam-canvas,
+  .cursor-grid-layer,
+  .cursor-glow-layer,
+  .route-progress,
+  .site-footer,
+  .next-page-wrap,
+  .filter-bar,
+  .toast,
+  .ee-banner,
+  .palette-backdrop,
+  #pdfModal,
+  #projectModal,
+  #cidrModal,
+  #qrModal,
+  .no-print,
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  /* Si la modale « Synthèse 30s » est ouverte, n'imprimer qu'elle */
+  body.printing-recruiter #appView {
+    display: none !important;
+  }
+
+  body.printing-recruiter #recruiterModal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    opacity: 1 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  body.printing-recruiter #recruiterModal .modal-dialog {
+    max-width: 100% !important;
+    max-height: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  body.printing-recruiter #recruiterModal .modal-header,
+  body.printing-recruiter #recruiterModal .modal-body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 0 10pt 0 !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  body.printing-recruiter #recruiterModal .modal-footer,
+  body.printing-recruiter #recruiterModal .modal-close {
+    display: none !important;
+  }
+
+  /* Mise en page propre des cartes / timelines lors de l'impression standard */
+  .app-main {
+    padding: 0 !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .bento-card,
+  .timeline-item,
+  .pdf-box,
+  .mission-card,
+  .recruiter-box {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    color: #111111 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .flowing-text,
+  .metric-value {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    color: #111111 !important;
+  }
+
+  h1, h2, h3, h4, strong, .timeline-role, .fact-value {
+    color: #111111 !important;
+  }
+
+  p, li, .page-desc, .timeline-org, .timeline-desc, .skill-card-desc {
+    color: #3f3f46 !important;
+  }
+
+  .tech-tag,
+  .level-badge,
+  .pdf-pill,
+  .timeline-badge {
+    border: 1px solid #a1a1aa !important;
+    background: #f4f4f5 !important;
+    color: #18181b !important;
+  }
+}

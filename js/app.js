@@ -1,7 +1,8 @@
 /**
  * ============================================================================
- * CONTRÔLEUR PRINCIPAL SPA V2 — Routeur Hash, Modales, Palette Ctrl+K,
- * Visionneuse PDF modernisée, Thème Carbone/Ambre & Traduction FR/EN
+ * CONTRÔLEUR PRINCIPAL SPA V3 — Living UI, Lecteur PDF.js Custom, Schéma ESRF
+ * Draw.io, Flux CERT-FR & GitHub Live, Calculateur CIDR, Synthèse Recruteur
+ * 30s, QR/vCard, Mode Éco/Perf, Routeur 404 Diagnostic, Easter Egg & PWA
  * ============================================================================
  */
 
@@ -13,23 +14,36 @@ import { initBeamCanvas } from './beam-canvas.js';
 import { animateCounters, initInteractiveEffects } from './effects.js';
 import { createInteractiveTerminal } from './terminal.js';
 import { createCommandPalette } from './palette.js';
+import { createCustomPdfModal, hydratePdfBoxes } from './pdf-viewer.js';
+import { mountEsrfDiagram } from './esrf-diagram.js';
+import { calculateSubnet } from './cidr.js';
+import { renderQrSvg } from './qrcode.js';
+import { downloadVCard } from './vcard.js';
+import { initEasterEgg, printDevConsoleSignature } from './easter-egg.js';
 import {
+  renderCidrResultsHtml,
   renderContactView,
   renderEpsiView,
   renderEsrfMissionsHtml,
   renderEsrfView,
   renderHomeView,
+  renderNotFoundView,
   renderParcoursExperiencesHtml,
+  renderParcoursSkillsHtml,
   renderParcoursView,
   renderProjectsGridHtml,
   renderProjectsView,
+  renderRecruiterModalBody,
   renderWatchView,
 } from './views.js';
+
+const PORTFOLIO_PUBLIC_URL = 'https://cypriencav.github.io/portfolio/';
 
 /* ---------- Safe LocalStorage Helpers ---------- */
 function readStorage(key, fallback) {
   try {
-    return window.localStorage.getItem(key) || fallback;
+    const val = window.localStorage.getItem(key);
+    return val !== null ? val : fallback;
   } catch {
     return fallback;
   }
@@ -47,25 +61,40 @@ function getByPath(obj, path) {
   return path.split('.').reduce((acc, part) => (acc ? acc[part] : undefined), obj);
 }
 
+function getInitialEcoState() {
+  const saved = readStorage('portfolio-eco', null);
+  if (saved === 'true') return true;
+  if (saved === 'false') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 /* ---------- App State ---------- */
 const state = {
   route: 'accueil',
+  badPath: '',
   lang: readStorage('portfolio-lang', 'fr') === 'en' ? 'en' : 'fr',
   theme: readStorage('portfolio-theme', 'dark') === 'light' ? 'light' : 'dark',
+  eco: getInitialEcoState(),
   parcoursFilter: 'all',
+  skillLevelFilter: 'all',
   esrfFilter: 'all',
   projectFilter: 'all',
   activeProjectId: null,
   activeProjectTab: 'context',
   terminalHistoryCache: [],
+  certFrData: null,
+  githubStats: null,
 };
 
 let beamController = null;
 let terminalController = null;
 let paletteController = null;
+let pdfViewerController = null;
+let easterEggController = null;
 let toastTimer = null;
-let pdfLoadTimer = null;
+let progressTimer = null;
 let pendingTerminalCmd = null;
+let lastQrSvgMarkup = '';
 
 /* ---------- Toast ---------- */
 function showToast(message) {
@@ -78,15 +107,61 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toastEl.classList.remove('is-visible'), 3200);
 }
 
+/* ---------- Data Feeds (CERT-FR & GitHub Auto-Synced JSONs) ---------- */
+async function loadFeeds() {
+  const fetchJson = async (url) => {
+    try {
+      const resp = await fetch(url, { cache: 'no-cache' });
+      if (!resp.ok) return null;
+      return await resp.json();
+    } catch {
+      return null;
+    }
+  };
+
+  const [certData, ghData] = await Promise.all([
+    fetchJson('./data/cert-fr.json'),
+    fetchJson('./data/github-stats.json'),
+  ]);
+
+  let needsRerender = false;
+  if (certData && !state.certFrData) {
+    state.certFrData = certData;
+    if (state.route === 'veille') needsRerender = true;
+  }
+  if (ghData && !state.githubStats) {
+    state.githubStats = ghData;
+    if (state.route === 'projets') needsRerender = true;
+  }
+
+  if (needsRerender) {
+    mountCurrentView({ animateTransition: false });
+  }
+}
+
 /* ---------- Hash Parsing & Navigation ---------- */
-function parseRouteFromHash() {
-  const raw = (window.location.hash || '').replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
-  return ROUTE_ORDER.includes(raw) ? raw : 'accueil';
+function parseHashTarget() {
+  const hash = window.location.hash || '';
+  const raw = hash.replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
+  if (!raw) return { route: 'accueil', badPath: '' };
+  if (ROUTE_ORDER.includes(raw)) return { route: raw, badPath: '' };
+  return { route: '404', badPath: raw };
 }
 
 function isFormKeyConfigured() {
   const key = (SITE_CONFIG.contactForm.accessKey || '').trim();
   return key.length > 0 && key !== 'YOUR_ACCESS_KEY';
+}
+
+function triggerRouteProgress() {
+  const bar = document.getElementById('routeProgressBar');
+  if (!bar || state.eco) return;
+  bar.classList.remove('is-running');
+  // Force reflow so animation restarts cleanly
+  void bar.offsetWidth;
+  bar.classList.add('is-running');
+  window.clearTimeout(progressTimer);
+  progressTimer = window.setTimeout(() => bar.classList.remove('is-running'), 520);
 }
 
 function updateActiveNavLinks() {
@@ -108,21 +183,39 @@ function updateDocumentMeta() {
   if (metaDesc) metaDesc.setAttribute('content', dict.description);
 }
 
+function updateTelemetryFooter(renderMs) {
+  const renderEl = document.getElementById('telemetryRenderMs');
+  const routeEl = document.getElementById('telemetryRoute');
+  const tFoot = I18N[state.lang].footer;
+
+  if (renderEl) {
+    renderEl.textContent = `${tFoot.renderLabel}: ${renderMs} ms`;
+  }
+  if (routeEl) {
+    const displayRoute = state.route === '404' ? `#/${state.badPath || '404'} (404)` : `#/${state.route}`;
+    routeEl.textContent = displayRoute;
+  }
+}
+
 function mountCurrentView({ animateTransition = false } = {}) {
   const appView = document.getElementById('appView');
   if (!appView) return;
 
-  // Preserve executed terminal commands if leaving Accueil
   if (terminalController) {
     state.terminalHistoryCache = terminalController.getExecutedCommands();
     terminalController = null;
   }
 
   const doRender = () => {
+    const t0 = performance.now();
+
+    // Dynamic per-route Amber/Copper accent nuance
+    document.body.setAttribute('data-route', state.route);
+
     let html = '';
     switch (state.route) {
       case 'parcours':
-        html = renderParcoursView(state.lang, state.parcoursFilter);
+        html = renderParcoursView(state.lang, state.parcoursFilter, state.skillLevelFilter);
         break;
       case 'epsi':
         html = renderEpsiView(state.lang);
@@ -131,13 +224,16 @@ function mountCurrentView({ animateTransition = false } = {}) {
         html = renderEsrfView(state.lang, state.esrfFilter);
         break;
       case 'projets':
-        html = renderProjectsView(state.lang, state.projectFilter);
+        html = renderProjectsView(state.lang, state.projectFilter, state.githubStats);
         break;
       case 'veille':
-        html = renderWatchView(state.lang);
+        html = renderWatchView(state.lang, state.certFrData);
         break;
       case 'contact':
         html = renderContactView(state.lang, isFormKeyConfigured());
+        break;
+      case '404':
+        html = renderNotFoundView(state.lang, state.badPath);
         break;
       case 'accueil':
       default:
@@ -149,13 +245,13 @@ function mountCurrentView({ animateTransition = false } = {}) {
     updateActiveNavLinks();
     updateDocumentMeta();
 
-    // Scroll cleanly to top on route change
     if (animateTransition) {
       window.scrollTo({ top: 0, behavior: 'instant' });
+      triggerRouteProgress();
     }
 
-    // Bind per-view interactive widgets
     animateCounters(appView);
+    hydratePdfBoxes(appView, state.lang);
 
     if (state.route === 'accueil') {
       terminalController = createInteractiveTerminal({
@@ -167,7 +263,9 @@ function mountCurrentView({ animateTransition = false } = {}) {
         onOpenCv: openCvPreview,
         onToggleTheme: () => toggleTheme(false),
         onToggleLang: () => toggleLanguage(false),
+        onToggleEco: () => toggleEcoMode(false),
         onNavigate: (r) => navigateTo(r),
+        onTriggerEasterEgg: () => easterEggController?.activate(),
         initialCommands: state.terminalHistoryCache,
       });
 
@@ -178,13 +276,20 @@ function mountCurrentView({ animateTransition = false } = {}) {
       }
     }
 
+    if (state.route === 'esrf') {
+      mountEsrfDiagram(state.lang);
+    }
+
     if (state.route === 'contact') {
       bindContactForm();
     }
+
+    const elapsed = Math.max(0.2, performance.now() - t0).toFixed(1);
+    updateTelemetryFooter(elapsed);
   };
 
   const existing = appView.querySelector('.page-view');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = state.eco || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (animateTransition && existing && !reduced) {
     existing.classList.add('is-leaving');
@@ -203,6 +308,7 @@ function navigateTo(route, { runTerminal = null } = {}) {
     window.location.hash = targetHash;
   } else if (state.route !== target) {
     state.route = target;
+    state.badPath = '';
     mountCurrentView({ animateTransition: true });
   } else if (pendingTerminalCmd && terminalController) {
     const cmd = pendingTerminalCmd;
@@ -212,11 +318,40 @@ function navigateTo(route, { runTerminal = null } = {}) {
   }
 }
 
-/* ---------- Theme & Language Controllers ---------- */
+/* ---------- Theme, Eco/Perf & Language Controllers ---------- */
+function applyEcoMode(enabled, notify = false) {
+  state.eco = Boolean(enabled);
+  document.documentElement.setAttribute('data-eco', state.eco ? 'true' : 'false');
+  writeStorage('portfolio-eco', state.eco ? 'true' : 'false');
+  beamController?.setEco(state.eco);
+
+  const ecoBtn = document.getElementById('ecoToggleBtn');
+  const tFoot = I18N[state.lang].footer;
+  if (ecoBtn) {
+    ecoBtn.setAttribute('aria-pressed', String(state.eco));
+    const lbl = ecoBtn.querySelector('[data-eco-label]');
+    if (lbl) lbl.textContent = state.eco ? tFoot.ecoOn : tFoot.ecoOff;
+  }
+
+  if (notify) {
+    showToast(state.eco ? I18N[state.lang].toast.ecoEnabled : I18N[state.lang].toast.perfEnabled);
+  }
+  return state.eco;
+}
+
+function toggleEcoMode(notify = true) {
+  return applyEcoMode(!state.eco, notify);
+}
+
 function applyTheme(theme, notify = false) {
   state.theme = theme === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', state.theme);
   writeStorage('portfolio-theme', state.theme);
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', state.theme === 'light' ? '#fafaf9' : '#09090b');
+  }
 
   const tNav = I18N[state.lang].nav;
   document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
@@ -257,11 +392,19 @@ function applyShellTranslations() {
     if (typeof val === 'string') el.setAttribute('aria-label', val);
   });
 
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const val = getByPath(dict, el.getAttribute('data-i18n-placeholder'));
+    if (typeof val === 'string') el.setAttribute('placeholder', val);
+  });
+
   document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
     btn.classList.toggle('is-active', btn.getAttribute('data-lang-choice') === state.lang);
   });
 
   applyTheme(state.theme, false);
+  applyEcoMode(state.eco, false);
+  pdfViewerController?.refreshLabels();
+  easterEggController?.refreshLanguage();
 }
 
 function applyLanguage(lang, notify = false) {
@@ -275,6 +418,13 @@ function applyLanguage(lang, notify = false) {
   if (state.activeProjectId) {
     renderProjectModal(state.activeProjectId);
   }
+  if (document.getElementById('recruiterModal')?.classList.contains('is-open')) {
+    renderRecruiterModal();
+  }
+  if (document.getElementById('cidrModal')?.classList.contains('is-open')) {
+    const input = document.getElementById('cidrInput');
+    if (input) runCidrCalculation(input.value);
+  }
 
   if (notify) {
     showToast(I18N[state.lang].toast.langChanged);
@@ -287,7 +437,7 @@ function toggleLanguage(notify = true) {
   return next;
 }
 
-/* ---------- Modals: Project Tabbed Documentation & Modern PDF Viewer ---------- */
+/* ---------- Modal Scroll Lock Helpers ---------- */
 function lockBodyScroll() {
   const sw = window.innerWidth - document.documentElement.clientWidth;
   document.body.classList.add('modal-open');
@@ -304,6 +454,7 @@ function unlockBodyScroll() {
   }
 }
 
+/* ---------- Modal 1: Project Tabbed Documentation ---------- */
 function renderProjectModal(projectId) {
   const project = PROJECTS.find((p) => p.id === projectId);
   if (!project) return;
@@ -330,7 +481,6 @@ function renderProjectModal(projectId) {
     { id: 'takeaways', label: tProj.modalTabs.takeaways },
   ];
 
-  // Rich tabbed navigation for detailed projects (EPSI Bot & SpaceFarm), clean single-flow for PDF / upcoming
   if (tabsEl) {
     if (project.hasRichDocs) {
       tabsEl.style.display = 'flex';
@@ -382,7 +532,7 @@ function renderProjectModal(projectId) {
           title: loc.title,
           subtitle: loc.categoryLabel,
           badge: 'RAPPORT · PDF',
-          previewLabel: tPdf.preview,
+          previewLabel: tPdf.readDoc,
           downloadLabel: tPdf.download,
           wide: true,
         })}
@@ -444,6 +594,9 @@ function renderProjectModal(projectId) {
         </div>
         ${pdfSectionHtml}
       `;
+      if (project.reportUrl) {
+        hydratePdfBoxes(bodyEl, state.lang);
+      }
     }
   }
 
@@ -460,7 +613,7 @@ function renderProjectModal(projectId) {
       actions += `
         <button type="button" class="btn btn-primary btn-sm" data-open-pdf="${project.reportUrl}" data-pdf-title="${loc.title}" data-pdf-download="${project.reportDownloadName || ''}">
           ${ICONS.eye}
-          <span>${tPdf.preview} PDF</span>
+          <span>${tPdf.readDoc}</span>
         </button>`;
     }
     footerActions.innerHTML = actions;
@@ -488,84 +641,13 @@ function closeProjectModal() {
   unlockBodyScroll();
 }
 
-function isLikelyMobilePdfBlocked() {
-  const narrow = window.innerWidth <= 680;
-  const mobileUA = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
-  return narrow || mobileUA;
-}
-
+/* ---------- Modal 2: Custom PDF.js Viewer ---------- */
 function openPdfModal(path, title, downloadName = '') {
-  const modal = document.getElementById('pdfModal');
-  const frame = document.getElementById('pdfModalFrame');
-  const loader = document.getElementById('pdfModalLoader');
-  const mobileCard = document.getElementById('pdfMobileCard');
-  const titleEl = document.getElementById('pdfModalTitle');
-  const newTabLink = document.getElementById('pdfNewTabLink');
-  const downloadLink = document.getElementById('pdfDownloadLink');
-  const mobileOpenLink = document.getElementById('pdfMobileOpenLink');
-  const mobileDownloadLink = document.getElementById('pdfMobileDownloadLink');
-  const fallbackDownload = document.getElementById('pdfFallbackDownload');
-
-  if (!modal || !frame) return;
-
-  const safeDownload = downloadName || path.split('/').pop() || 'document.pdf';
-  if (titleEl) titleEl.textContent = title;
-  if (newTabLink) newTabLink.href = path;
-  if (downloadLink) {
-    downloadLink.href = path;
-    downloadLink.setAttribute('download', safeDownload);
-  }
-  if (mobileOpenLink) mobileOpenLink.href = path;
-  if (mobileDownloadLink) {
-    mobileDownloadLink.href = path;
-    mobileDownloadLink.setAttribute('download', safeDownload);
-  }
-  if (fallbackDownload) {
-    fallbackDownload.href = path;
-    fallbackDownload.setAttribute('download', safeDownload);
-  }
-
-  const loadInlineFrame = () => {
-    if (mobileCard) mobileCard.classList.remove('is-forced-show');
-    frame.style.display = 'block';
-    loader?.classList.remove('is-hidden');
-
-    const hideLoader = () => loader?.classList.add('is-hidden');
-    frame.onload = hideLoader;
-    window.clearTimeout(pdfLoadTimer);
-    pdfLoadTimer = window.setTimeout(hideLoader, 1600);
-    frame.src = `${path}#view=FitH`;
-  };
-
-  if (isLikelyMobilePdfBlocked() && mobileCard) {
-    frame.src = 'about:blank';
-    frame.style.display = 'none';
-    loader?.classList.add('is-hidden');
-    mobileCard.classList.add('is-forced-show');
-
-    const tryInlineBtn = document.getElementById('pdfMobileTryInline');
-    if (tryInlineBtn) {
-      tryInlineBtn.onclick = loadInlineFrame;
-    }
-  } else {
-    loadInlineFrame();
-  }
-
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden', 'false');
-  lockBodyScroll();
-  modal.querySelector('.modal-close')?.focus();
+  pdfViewerController?.open(path, title, downloadName);
 }
 
 function closePdfModal() {
-  const modal = document.getElementById('pdfModal');
-  const frame = document.getElementById('pdfModalFrame');
-  if (!modal) return;
-  modal.classList.remove('is-open');
-  modal.setAttribute('aria-hidden', 'true');
-  window.clearTimeout(pdfLoadTimer);
-  if (frame) frame.src = 'about:blank';
-  unlockBodyScroll();
+  pdfViewerController?.close();
 }
 
 function openCvPreview() {
@@ -576,36 +658,143 @@ function openCvPreview() {
   );
 }
 
-/* ---------- Copy Email ---------- */
+/* ---------- Modal 3: Recruiter Mode « Synthèse 30s » ---------- */
+function renderRecruiterModal() {
+  const t = I18N[state.lang].recruiter;
+  const badge = document.getElementById('recruiterModalBadge');
+  const title = document.getElementById('recruiterModalTitle');
+  const body = document.getElementById('recruiterModalBody');
+  if (badge) badge.textContent = t.badge;
+  if (title) title.textContent = t.title;
+  if (body) body.innerHTML = renderRecruiterModalBody(state.lang);
+}
+
+function openRecruiterModal() {
+  const modal = document.getElementById('recruiterModal');
+  if (!modal) return;
+  renderRecruiterModal();
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  lockBodyScroll();
+  modal.querySelector('.modal-close')?.focus();
+}
+
+function closeRecruiterModal() {
+  const modal = document.getElementById('recruiterModal');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('printing-recruiter');
+  unlockBodyScroll();
+}
+
+function printRecruiterSummary() {
+  document.body.classList.add('printing-recruiter');
+  const cleanup = () => document.body.classList.remove('printing-recruiter');
+  window.addEventListener('afterprint', cleanup, { once: true });
+  window.print();
+  window.setTimeout(cleanup, 1200);
+}
+
+/* ---------- Modal 4: Visual IPv4 / CIDR Calculator ---------- */
+function runCidrCalculation(rawInput) {
+  const resultsEl = document.getElementById('cidrResults');
+  if (!resultsEl) return;
+  const res = calculateSubnet(rawInput, state.lang);
+  resultsEl.innerHTML = renderCidrResultsHtml(res, state.lang);
+}
+
+function openCidrModal(defaultValue = '10.20.0.0/22') {
+  const modal = document.getElementById('cidrModal');
+  const input = document.getElementById('cidrInput');
+  if (!modal || !input) return;
+  if (!input.value.trim()) input.value = defaultValue;
+  runCidrCalculation(input.value);
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  lockBodyScroll();
+  window.requestAnimationFrame(() => input.focus());
+}
+
+function closeCidrModal() {
+  const modal = document.getElementById('cidrModal');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  unlockBodyScroll();
+}
+
+/* ---------- Modal 5: Local SVG QR Code Share ---------- */
+function openQrModal() {
+  const modal = document.getElementById('qrModal');
+  const stage = document.getElementById('qrSvgContainer');
+  if (!modal || !stage) return;
+
+  if (!lastQrSvgMarkup) {
+    lastQrSvgMarkup = renderQrSvg(PORTFOLIO_PUBLIC_URL, { fg: '#09090b', bg: '#ffffff', size: 220 });
+  }
+  stage.innerHTML = lastQrSvgMarkup;
+
+  modal.classList.add('is-open');
+  modal.setAttribute('aria-hidden', 'false');
+  lockBodyScroll();
+  modal.querySelector('.modal-close')?.focus();
+}
+
+function closeQrModal() {
+  const modal = document.getElementById('qrModal');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  modal.setAttribute('aria-hidden', 'true');
+  unlockBodyScroll();
+}
+
+function downloadQrSvg() {
+  if (!lastQrSvgMarkup) {
+    lastQrSvgMarkup = renderQrSvg(PORTFOLIO_PUBLIC_URL, { fg: '#09090b', bg: '#ffffff', size: 280 });
+  }
+  const blob = new Blob([lastQrSvgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'QR_Cyprien_Cavoli_Portfolio.svg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- Clipboard Helpers ---------- */
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to execCommand
+    }
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 async function copyEmailAddress(buttonEl = null) {
   const email = SITE_CONFIG.email;
   const tCards = I18N[state.lang].contact.cards;
   const tToast = I18N[state.lang].toast;
-
-  let copied = false;
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(email);
-      copied = true;
-    } catch {
-      copied = false;
-    }
-  }
-  if (!copied) {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = email;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      copied = document.execCommand('copy');
-      document.body.removeChild(ta);
-    } catch {
-      copied = false;
-    }
-  }
+  const copied = await copyText(email);
 
   if (copied) {
     showToast(tToast.emailCopied);
@@ -731,7 +920,19 @@ function initShellNavigation() {
 
 /* ---------- Global Event Delegation ---------- */
 function bindGlobalEvents(navCtrl) {
-  document.addEventListener('click', (e) => {
+  // CIDR Modal form & live input
+  const cidrForm = document.getElementById('cidrForm');
+  const cidrInput = document.getElementById('cidrInput');
+  cidrForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    runCidrCalculation(cidrInput?.value || '');
+  });
+  cidrInput?.addEventListener('input', () => {
+    const val = cidrInput.value.trim();
+    if (val.includes('/')) runCidrCalculation(val);
+  });
+
+  document.addEventListener('click', async (e) => {
     // Open Command Palette
     if (e.target.closest('[data-action="open-palette"]')) {
       navCtrl?.setDrawerOpen(false);
@@ -739,10 +940,85 @@ function bindGlobalEvents(navCtrl) {
       return;
     }
 
+    // Open Recruiter Mode « Synthèse 30s »
+    if (e.target.closest('[data-action="open-recruiter"]')) {
+      navCtrl?.setDrawerOpen(false);
+      openRecruiterModal();
+      return;
+    }
+
+    // Print Recruiter 30s summary
+    if (e.target.closest('[data-action="print-recruiter"]')) {
+      printRecruiterSummary();
+      return;
+    }
+
+    // Recruiter -> Go to contact
+    if (e.target.closest('[data-action="recruiter-contact"]')) {
+      closeRecruiterModal();
+      navigateTo('contact');
+      return;
+    }
+
+    // Open CIDR Calculator
+    if (e.target.closest('[data-action="open-cidr"]')) {
+      navCtrl?.setDrawerOpen(false);
+      openCidrModal();
+      return;
+    }
+
+    // CIDR Preset chips
+    const cidrPreset = e.target.closest('[data-cidr-preset]');
+    if (cidrPreset) {
+      const val = cidrPreset.getAttribute('data-cidr-preset') || '10.20.0.0/22';
+      if (cidrInput) cidrInput.value = val;
+      runCidrCalculation(val);
+      return;
+    }
+
+    // Open QR Modal
+    if (e.target.closest('[data-action="open-qr"]')) {
+      openQrModal();
+      return;
+    }
+
+    // Download QR SVG
+    if (e.target.closest('[data-action="download-qr"]')) {
+      downloadQrSvg();
+      return;
+    }
+
+    // Copy Portfolio URL
+    if (e.target.closest('[data-action="copy-portfolio-url"]')) {
+      const ok = await copyText(PORTFOLIO_PUBLIC_URL);
+      if (ok) showToast(I18N[state.lang].toast.urlCopied);
+      return;
+    }
+
+    // Download vCard (.vcf)
+    if (e.target.closest('[data-action="download-vcard"]')) {
+      downloadVCard();
+      showToast(I18N[state.lang].toast.vcardDownloaded);
+      return;
+    }
+
+    // Toggle Mode Éco / Perf
+    if (e.target.closest('[data-action="toggle-eco"]')) {
+      toggleEcoMode(true);
+      return;
+    }
+
+    // Trigger Synchrotron Easter Egg (from 404 page)
+    if (e.target.closest('[data-action="trigger-easter-egg"]')) {
+      easterEggController?.activate();
+      return;
+    }
+
     // Open CV PDF preview
     if (e.target.closest('[data-action="open-cv"]')) {
       e.preventDefault();
       navCtrl?.setDrawerOpen(false);
+      closeRecruiterModal();
       openCvPreview();
       return;
     }
@@ -768,7 +1044,7 @@ function bindGlobalEvents(navCtrl) {
       return;
     }
 
-    // Open PDF modal (CV, Cisco certs, Project PDF reports)
+    // Open Custom PDF.js modal
     const pdfBtn = e.target.closest('[data-open-pdf]');
     if (pdfBtn) {
       const path = pdfBtn.getAttribute('data-open-pdf');
@@ -778,7 +1054,7 @@ function bindGlobalEvents(navCtrl) {
       return;
     }
 
-    // Parcours filter (in-place update)
+    // Parcours experiences filter (in-place)
     const parcoursBtn = e.target.closest('[data-parcours-filter]');
     if (parcoursBtn) {
       state.parcoursFilter = parcoursBtn.getAttribute('data-parcours-filter') || 'all';
@@ -792,7 +1068,21 @@ function bindGlobalEvents(navCtrl) {
       return;
     }
 
-    // ESRF mission pole filter (in-place update)
+    // Parcours skill maturity filter (in-place)
+    const skillLevelBtn = e.target.closest('[data-skill-level-filter]');
+    if (skillLevelBtn) {
+      state.skillLevelFilter = skillLevelBtn.getAttribute('data-skill-level-filter') || 'all';
+      document.querySelectorAll('[data-skill-level-filter]').forEach((b) => {
+        const active = b.getAttribute('data-skill-level-filter') === state.skillLevelFilter;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const gridEl = document.getElementById('skillsBentoGrid');
+      if (gridEl) gridEl.innerHTML = renderParcoursSkillsHtml(state.lang, state.skillLevelFilter);
+      return;
+    }
+
+    // ESRF mission pole filter (in-place)
     const esrfBtn = e.target.closest('[data-esrf-filter]');
     if (esrfBtn) {
       state.esrfFilter = esrfBtn.getAttribute('data-esrf-filter') || 'all';
@@ -806,7 +1096,7 @@ function bindGlobalEvents(navCtrl) {
       return;
     }
 
-    // Projects category filter (in-place update)
+    // Projects category filter (in-place)
     const projFilterBtn = e.target.closest('[data-project-filter]');
     if (projFilterBtn) {
       state.projectFilter = projFilterBtn.getAttribute('data-project-filter') || 'all';
@@ -843,6 +1133,18 @@ function bindGlobalEvents(navCtrl) {
     }
     if (e.target.closest('[data-close-pdf-modal]') || e.target.id === 'pdfModal') {
       closePdfModal();
+      return;
+    }
+    if (e.target.closest('[data-close-recruiter-modal]') || e.target.id === 'recruiterModal') {
+      closeRecruiterModal();
+      return;
+    }
+    if (e.target.closest('[data-close-cidr-modal]') || e.target.id === 'cidrModal') {
+      closeCidrModal();
+      return;
+    }
+    if (e.target.closest('[data-close-qr-modal]') || e.target.id === 'qrModal') {
+      closeQrModal();
     }
   });
 
@@ -862,8 +1164,14 @@ function bindGlobalEvents(navCtrl) {
     if (e.key === 'Escape') {
       if (paletteController?.isOpen()) {
         paletteController.close();
-      } else if (document.getElementById('pdfModal')?.classList.contains('is-open')) {
+      } else if (pdfViewerController?.isOpen()) {
         closePdfModal();
+      } else if (document.getElementById('cidrModal')?.classList.contains('is-open')) {
+        closeCidrModal();
+      } else if (document.getElementById('qrModal')?.classList.contains('is-open')) {
+        closeQrModal();
+      } else if (document.getElementById('recruiterModal')?.classList.contains('is-open')) {
+        closeRecruiterModal();
       } else if (document.getElementById('projectModal')?.classList.contains('is-open')) {
         closeProjectModal();
       } else {
@@ -879,11 +1187,12 @@ function bindGlobalEvents(navCtrl) {
     }
   });
 
-  // Hash Router Listener
+  // Hash Router Listener (supports valid routes AND diagnostic 404)
   window.addEventListener('hashchange', () => {
-    const nextRoute = parseRouteFromHash();
-    if (nextRoute !== state.route) {
-      state.route = nextRoute;
+    const parsed = parseHashTarget();
+    if (parsed.route !== state.route || parsed.badPath !== state.badPath) {
+      state.route = parsed.route;
+      state.badPath = parsed.badPath;
       mountCurrentView({ animateTransition: true });
     }
   });
@@ -891,9 +1200,24 @@ function bindGlobalEvents(navCtrl) {
 
 /* ---------- Bootstrap ---------- */
 document.addEventListener('DOMContentLoaded', () => {
+  printDevConsoleSignature();
+
   const navCtrl = initShellNavigation();
   initInteractiveEffects();
   beamController = initBeamCanvas('beamCanvas');
+
+  pdfViewerController = createCustomPdfModal({
+    modalEl: document.getElementById('pdfModal'),
+    getLang: () => state.lang,
+    onLockScroll: lockBodyScroll,
+    onUnlockScroll: unlockBodyScroll,
+  });
+
+  easterEggController = initEasterEgg({
+    bannerEl: document.getElementById('easterEggBanner'),
+    getLang: () => state.lang,
+    onBoostChange: (boosted) => beamController?.setBoost(boosted),
+  });
 
   paletteController = createCommandPalette({
     backdropEl: document.getElementById('commandPalette'),
@@ -901,24 +1225,41 @@ document.addEventListener('DOMContentLoaded', () => {
     listEl: document.getElementById('paletteList'),
     getLang: () => state.lang,
     onNavigate: (route) => navigateTo(route),
+    onOpenRecruiter: openRecruiterModal,
+    onOpenCidr: () => openCidrModal(),
+    onOpenQr: openQrModal,
+    onDownloadVcard: () => {
+      downloadVCard();
+      showToast(I18N[state.lang].toast.vcardDownloaded);
+    },
     onOpenCv: openCvPreview,
     onOpenPdf: (path, title, dl) => openPdfModal(path, title, dl),
     onRunTerminalCmd: (cmd) => navigateTo('accueil', { runTerminal: cmd }),
     onCopyEmail: () => copyEmailAddress(null),
     onToggleLang: () => toggleLanguage(true),
     onToggleTheme: () => toggleTheme(true),
+    onToggleEco: () => toggleEcoMode(true),
   });
 
   bindGlobalEvents(navCtrl);
 
-  // Normalize initial hash cleanly to #/accueil if missing
-  if (!window.location.hash || !ROUTE_ORDER.includes(parseRouteFromHash())) {
+  // Route resolution on boot (empty hash -> #/accueil, unknown hash -> 404 diagnostic)
+  if (!window.location.hash || window.location.hash === '#' || window.location.hash === '#/') {
     state.route = 'accueil';
+    state.badPath = '';
     window.history.replaceState(null, '', '#/accueil');
   } else {
-    state.route = parseRouteFromHash();
+    const parsed = parseHashTarget();
+    state.route = parsed.route;
+    state.badPath = parsed.badPath;
   }
 
   applyShellTranslations();
   mountCurrentView({ animateTransition: false });
+  loadFeeds();
+
+  // Register Network-First PWA Service Worker
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 });

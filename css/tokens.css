@@ -1,7 +1,13 @@
 /* ==========================================================================
-   DESIGN TOKENS V2 — Deep Carbon Black & Luminous Amber / Copper + Crisp White
-   Dark Mode is the default. Light Mode is toggled via [data-theme="light"].
+   DESIGN TOKENS V3 — Living Carbon & Amber/Copper + Dynamic Per-Route Accents
+   Dark Mode is default. Light Mode via [data-theme="light"].
    ========================================================================== */
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
 
 :root,
 [data-theme="dark"] {
@@ -11,8 +17,8 @@
   --bg-primary: #09090b;
   --bg-secondary: #111115;
   --bg-elevated: #16161c;
-  --bg-card: rgba(19, 19, 25, 0.78);
-  --bg-card-hover: rgba(26, 26, 34, 0.92);
+  --bg-card: rgba(19, 19, 25, 0.76);
+  --bg-card-hover: rgba(26, 26, 34, 0.90);
   --bg-glass: rgba(14, 14, 18, 0.78);
   --bg-input: rgba(12, 12, 16, 0.92);
   --bg-tag: rgba(255, 255, 255, 0.055);
@@ -24,17 +30,38 @@
   --text-muted: #71717a;
   --text-inverse: #09090b;
 
-  /* Signature Brand Accents — Amber & Copper */
+  /* Default Route Accents — Golden Amber & Copper (Accueil & Parcours) */
   --accent: #f59e0b;
   --accent-light: #fbbf24;
   --accent-copper: #fb923c;
   --accent-strong: #d97706;
-  --accent-gradient: linear-gradient(135deg, #d97706 0%, #f59e0b 52%, #fbbf24 100%);
+  --accent-gradient: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 52%, var(--accent-light) 100%);
   --accent-soft: rgba(245, 158, 11, 0.11);
   --accent-softer: rgba(245, 158, 11, 0.055);
   --accent-border: rgba(245, 158, 11, 0.36);
-  --spotlight-color: rgba(245, 158, 11, 0.14);
-  --spotlight-border: rgba(251, 191, 36, 0.32);
+  --spotlight-color: rgba(245, 158, 11, 0.15);
+  --spotlight-border: rgba(251, 191, 36, 0.34);
+
+  /* Living Aurora Orbs (Dark) */
+  --aurora-1: rgba(245, 158, 11, 0.17);
+  --aurora-2: rgba(194, 65, 12, 0.14);
+  --aurora-3: rgba(251, 191, 36, 0.10);
+  --grid-line: rgba(251, 191, 36, 0.14);
+  --cursor-halo: rgba(245, 158, 11, 0.085);
+
+  /* Flowing Gradient Text (Dark) */
+  --flow-gradient: linear-gradient(
+    90deg,
+    var(--accent-light) 0%,
+    #fafafa 26%,
+    var(--accent) 50%,
+    var(--accent-copper) 75%,
+    var(--accent-light) 100%
+  );
+
+  /* Draw.io Grid */
+  --dio-grid-minor: rgba(255, 255, 255, 0.035);
+  --dio-grid-major: rgba(245, 158, 11, 0.09);
 
   /* System Status */
   --status-ok: #10b981;
@@ -42,91 +69,146 @@
   --status-ok-border: rgba(16, 185, 129, 0.28);
   --status-warn: #fb923c;
   --status-warn-bg: rgba(251, 146, 60, 0.12);
-  --status-err: #ef4444;
-  --status-err-bg: rgba(239, 68, 68, 0.12);
+  --status-err: #f43f5e;
+  --status-err-bg: rgba(244, 63, 94, 0.13);
 
-  /* Linear-grade Hairline Borders */
+  /* Borders & Depth */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-medium: rgba(255, 255, 255, 0.14);
-  --border-dashed: rgba(245, 158, 11, 0.38);
+  --border-medium: rgba(255, 255, 255, 0.15);
+  --border-dashed: rgba(245, 158, 11, 0.40);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.50);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.70);
+  --shadow-amber: 0 10px 28px rgba(245, 158, 11, 0.24);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.068);
+  --ambient-glow: radial-gradient(60% 42% at 50% 0%, var(--accent-soft) 0%, rgba(9, 9, 11, 0) 100%);
 
-  /* Depth & Specular Light */
-  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.32);
-  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
-  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.68);
-  --shadow-amber: 0 10px 28px rgba(245, 158, 11, 0.22);
-  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.065);
-  --ambient-glow:
-    radial-gradient(58% 42% at 50% 0%, rgba(245, 158, 11, 0.13) 0%, rgba(9, 9, 11, 0) 100%),
-    radial-gradient(36% 30% at 86% 18%, rgba(251, 146, 60, 0.07) 0%, rgba(9, 9, 11, 0) 100%);
-
-  /* Terminal Surface (Carbon Obsidian + Amber Prompt) */
+  /* Terminal */
   --term-bg: #0c0c10;
   --term-header: #131319;
   --term-border: rgba(255, 255, 255, 0.10);
   --term-text: #f4f4f5;
   --term-muted: #a1a1aa;
-  --term-prompt: #f59e0b;
+  --term-prompt: var(--accent);
   --term-success: #34d399;
 }
 
+/* ---------- Dynamic Per-Route Accent Nuances (Dark Mode) ---------- */
+[data-theme="dark"] body[data-route="esrf"] {
+  --accent: #f97316;
+  --accent-light: #fdba74;
+  --accent-copper: #fb923c;
+  --accent-strong: #ea580c;
+  --accent-soft: rgba(249, 115, 22, 0.12);
+  --accent-border: rgba(249, 115, 22, 0.40);
+  --aurora-1: rgba(249, 115, 22, 0.19);
+  --aurora-2: rgba(234, 88, 12, 0.15);
+  --aurora-3: rgba(251, 191, 36, 0.11);
+}
+
+[data-theme="dark"] body[data-route="epsi"] {
+  --accent: #eab308;
+  --accent-light: #fde047;
+  --accent-copper: #f59e0b;
+  --accent-strong: #ca8a04;
+  --accent-soft: rgba(234, 179, 8, 0.11);
+  --accent-border: rgba(234, 179, 8, 0.36);
+  --aurora-1: rgba(234, 179, 8, 0.16);
+  --aurora-2: rgba(217, 119, 6, 0.13);
+  --aurora-3: rgba(253, 224, 71, 0.09);
+}
+
+[data-theme="dark"] body[data-route="projets"] {
+  --accent: #ea580c;
+  --accent-light: #fb923c;
+  --accent-copper: #f59e0b;
+  --accent-strong: #c2410c;
+  --accent-soft: rgba(234, 88, 12, 0.12);
+  --accent-border: rgba(251, 146, 60, 0.38);
+  --aurora-1: rgba(234, 88, 12, 0.17);
+  --aurora-2: rgba(180, 83, 9, 0.15);
+  --aurora-3: rgba(251, 191, 36, 0.09);
+}
+
+[data-theme="dark"] body[data-route="veille"] {
+  --accent: #f59e0b;
+  --accent-light: #fbbf24;
+  --accent-copper: #fb7185;
+  --accent-strong: #d97706;
+  --accent-soft: rgba(245, 158, 11, 0.11);
+  --accent-border: rgba(245, 158, 11, 0.36);
+  --aurora-1: rgba(245, 158, 11, 0.15);
+  --aurora-2: rgba(16, 185, 129, 0.10);
+  --aurora-3: rgba(244, 63, 94, 0.09);
+}
+
+/* ---------- Light Mode Palette ---------- */
 [data-theme="light"] {
   color-scheme: light;
 
-  /* Core Surfaces — Warm Alabaster */
   --bg-primary: #fafaf9;
   --bg-secondary: #f5f5f4;
   --bg-elevated: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.90);
+  --bg-card: rgba(255, 255, 255, 0.88);
   --bg-card-hover: #ffffff;
   --bg-glass: rgba(255, 255, 255, 0.86);
   --bg-input: #ffffff;
   --bg-tag: rgba(24, 24, 27, 0.05);
   --bg-tag-hover: rgba(180, 83, 9, 0.10);
 
-  /* Typography — Deep Anthracite */
   --text-primary: #18181b;
   --text-secondary: #52525b;
   --text-muted: #71717a;
   --text-inverse: #ffffff;
 
-  /* High-Contrast Amber / Copper for Daylight Legibility */
   --accent: #b45309;
   --accent-light: #d97706;
   --accent-copper: #c2410c;
   --accent-strong: #92400e;
-  --accent-gradient: linear-gradient(135deg, #92400e 0%, #b45309 55%, #d97706 100%);
+  --accent-gradient: linear-gradient(135deg, var(--accent-strong) 0%, var(--accent) 55%, var(--accent-light) 100%);
   --accent-soft: rgba(180, 83, 9, 0.095);
   --accent-softer: rgba(180, 83, 9, 0.045);
   --accent-border: rgba(180, 83, 9, 0.34);
   --spotlight-color: rgba(217, 119, 6, 0.10);
   --spotlight-border: rgba(180, 83, 9, 0.30);
 
-  /* System Status */
+  /* Living Aurora Orbs (Warm Light Pastel) */
+  --aurora-1: rgba(251, 191, 36, 0.22);
+  --aurora-2: rgba(253, 186, 116, 0.22);
+  --aurora-3: rgba(254, 243, 199, 0.42);
+  --grid-line: rgba(180, 83, 9, 0.12);
+  --cursor-halo: rgba(217, 119, 6, 0.075);
+
+  --flow-gradient: linear-gradient(
+    90deg,
+    #92400e 0%,
+    #18181b 28%,
+    #b45309 52%,
+    #c2410c 76%,
+    #92400e 100%
+  );
+
+  --dio-grid-minor: rgba(24, 24, 27, 0.045);
+  --dio-grid-major: rgba(180, 83, 9, 0.12);
+
   --status-ok: #059669;
   --status-ok-bg: rgba(5, 150, 105, 0.10);
   --status-ok-border: rgba(5, 150, 105, 0.26);
   --status-warn: #c2410c;
   --status-warn-bg: rgba(194, 65, 12, 0.10);
-  --status-err: #dc2626;
-  --status-err-bg: rgba(220, 38, 38, 0.10);
+  --status-err: #e11d48;
+  --status-err-bg: rgba(225, 29, 72, 0.10);
 
-  /* Borders */
   --border-subtle: rgba(24, 24, 27, 0.09);
   --border-medium: rgba(24, 24, 27, 0.16);
   --border-dashed: rgba(180, 83, 9, 0.38);
-
-  /* Depth */
   --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.055);
   --shadow-md: 0 12px 30px rgba(24, 24, 27, 0.085);
   --shadow-lg: 0 24px 56px rgba(24, 24, 27, 0.15);
   --shadow-amber: 0 10px 24px rgba(180, 83, 9, 0.18);
   --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --ambient-glow:
-    radial-gradient(58% 42% at 50% 0%, rgba(245, 158, 11, 0.10) 0%, rgba(250, 250, 249, 0) 100%),
-    radial-gradient(36% 30% at 86% 18%, rgba(217, 119, 6, 0.06) 0%, rgba(250, 250, 249, 0) 100%);
+  --ambient-glow: radial-gradient(60% 42% at 50% 0%, var(--accent-soft) 0%, rgba(250, 250, 249, 0) 100%);
 
-  /* Terminal stays deep carbon for sharp legibility in light mode */
   --term-bg: #111115;
   --term-header: #18181f;
   --term-border: rgba(24, 24, 27, 0.16);
@@ -134,6 +216,27 @@
   --term-muted: #a1a1aa;
   --term-prompt: #fbbf24;
   --term-success: #34d399;
+}
+
+[data-theme="light"] body[data-route="esrf"] {
+  --accent: #c2410c;
+  --accent-light: #ea580c;
+  --accent-strong: #9a3412;
+  --aurora-1: rgba(251, 146, 60, 0.22);
+  --aurora-2: rgba(253, 186, 116, 0.24);
+}
+
+[data-theme="light"] body[data-route="epsi"] {
+  --accent: #a16207;
+  --accent-light: #ca8a04;
+  --accent-strong: #854d0e;
+  --aurora-1: rgba(253, 224, 71, 0.24);
+  --aurora-2: rgba(254, 240, 138, 0.30);
+}
+
+[data-theme="light"] body[data-route="veille"] {
+  --aurora-2: rgba(16, 185, 129, 0.13);
+  --aurora-3: rgba(251, 113, 133, 0.10);
 }
 
 /* Shared Design Scales */
@@ -152,8 +255,7 @@
   --container-max: 1220px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 160ms var(--ease-out);
   --t-base: 260ms var(--ease-out);
-  --t-slow: 440ms var(--ease-out);
+  --t-slow: 460ms var(--ease-out);
 }

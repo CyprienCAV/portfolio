@@ -1,14 +1,15 @@
 /**
  * ============================================================================
- * VUES MULTI-PAGES V2 (7 PAGES DISTINCTES + NAVIGATION GUIDÉE « PAGE SUIVANTE »)
+ * VUES MULTI-PAGES V3 (7 PAGES + DIAGNOSTIC 404 + MODALES RECRUTEUR & CIDR)
  * ============================================================================
- * 1. #/accueil   — Hero, terminal SysOps interactif, compteurs, accès rapides
- * 2. #/parcours  — Expériences filtrables, formations, Bento skills, 3 Cisco PDF
- * 3. #/epsi      — École EPSI, LP ASRBD SysOps, frise 2021–2029 & Master Bac+5
- * 4. #/esrf      — Synchrotron Européen, rôle & 8 missions IT Network filtrables
- * 5. #/projets   — 5 projets techniques + Boîtes à PDF + 3 cartes À venir
- * 6. #/veille    — Dashboard dédié Veille Technologique & workflow
- * 7. #/contact   — Boîte à PDF CV, cartes d'accès direct & formulaire Web3Forms
+ * 1. #/accueil   — Living Hero, Flowing Gradient, Conic Terminal (nmap/subnet/ping)
+ * 2. #/parcours  — Expériences filtrables, compétences par niveau réel, 3 Cisco PDF.js
+ * 3. #/epsi      — École EPSI, LP ASRBD SysOps, frise 2021–2029 & Master Bac+5 Conic
+ * 4. #/esrf      — Synchrotron, Schéma interactif draw.io & 8 missions IT Network
+ * 5. #/projets   — 5 projets techniques, Activité GitHub live, Rapports PDF.js, À venir
+ * 6. #/veille    — Flux CERT-FR auto-synchronisé (6 bulletins) + axes & pipeline
+ * 7. #/contact   — Boîte CV PDF.js, QR Code local, vCard (.vcf), cartes & Web3Forms
+ * 8. #/<inconnu> — Écran Diagnostic Réseau 404 + Easter Egg caché Synchrotron
  */
 
 import { SITE_CONFIG } from './config.js';
@@ -26,6 +27,31 @@ import {
   TECH_WATCH,
 } from './data.js';
 import { ICONS, renderPdfBox } from './icons.js';
+import { renderEsrfDiagramSection } from './esrf-diagram.js';
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatSyncDate(isoStr, lang) {
+  if (!isoStr) return '—';
+  try {
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return isoStr;
+    return new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-US', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    }).format(d);
+  } catch {
+    return isoStr.slice(0, 10);
+  }
+}
 
 /* ---------- Guided « Page suivante → » Footer Block ---------- */
 function renderNextPageBanner(currentRoute, lang) {
@@ -57,7 +83,7 @@ export function renderHomeView(lang) {
     .map(
       (m, idx) => `
       <div class="metric-card spotlight-card" data-stagger style="--stagger-i:${idx + 2}">
-        <span class="metric-value" data-count-to="${m.count}" data-count-prefix="${m.prefix}" data-count-suffix="${m.suffix}">${m.prefix}${m.count}${m.suffix}</span>
+        <span class="metric-value flowing-text" data-count-to="${m.count}" data-count-prefix="${m.prefix}" data-count-suffix="${m.suffix}">${m.prefix}${m.count}${m.suffix}</span>
         <span class="metric-label">${m.label}</span>
         <span class="metric-sub">${m.sub}</span>
       </div>`
@@ -88,12 +114,12 @@ export function renderHomeView(lang) {
     <div class="page-view container">
       <section class="hero-grid" aria-label="${I18N[lang].nav.accueil}">
         <div class="hero-copy" data-stagger style="--stagger-i:0">
-          <div class="status-badge">
+          <div class="status-badge shimmer-sweep">
             <span class="status-dot" aria-hidden="true"></span>
             <span>${t.status}</span>
           </div>
 
-          <h1 class="hero-name">Cyprien Cavoli</h1>
+          <h1 class="hero-name flowing-text">Cyprien Cavoli</h1>
 
           <p class="hero-role">
             <span>${t.roleMain}</span>
@@ -103,7 +129,7 @@ export function renderHomeView(lang) {
           <p class="hero-subtitle">${t.subtitle}</p>
 
           <div class="hero-cta-group">
-            <a href="#/projets" class="btn btn-primary" data-route-link="projets">
+            <a href="#/projets" class="btn btn-primary conic-border shimmer-sweep" data-route-link="projets">
               <span>${t.ctaProjects}</span>
               ${ICONS.arrowRight}
             </a>
@@ -118,7 +144,7 @@ export function renderHomeView(lang) {
         </div>
 
         <div class="hero-visual" data-stagger style="--stagger-i:1">
-          <div class="terminal-window" aria-label="Terminal SysOps">
+          <div class="terminal-window conic-border" aria-label="Terminal SysOps">
             <div class="terminal-header">
               <div class="terminal-dots" aria-hidden="true">
                 <span class="terminal-dot"></span>
@@ -149,10 +175,10 @@ export function renderHomeView(lang) {
 
             <div class="terminal-chips" id="terminalChips">
               <span class="terminal-chips-label">${t.terminal.quickLabel}</span>
-              <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
-              <button type="button" class="term-chip" data-term-cmd="esrf">esrf</button>
-              <button type="button" class="term-chip" data-term-cmd="epsi">epsi</button>
-              <button type="button" class="term-chip" data-term-cmd="skills">skills</button>
+              <button type="button" class="term-chip" data-term-cmd="nmap cyprien">nmap cyprien</button>
+              <button type="button" class="term-chip" data-term-cmd="ping esrf">ping esrf</button>
+              <button type="button" class="term-chip" data-term-cmd="traceroute master">traceroute master</button>
+              <button type="button" class="term-chip" data-term-cmd="subnet 10.20.0.0/22">subnet /22</button>
               <button type="button" class="term-chip" data-term-cmd="help">help</button>
             </div>
           </div>
@@ -206,10 +232,67 @@ export function renderParcoursExperiencesHtml(lang, filter) {
     .join('');
 }
 
-export function renderParcoursView(lang, parcoursFilter) {
+export function renderParcoursSkillsHtml(lang, skillLevel = 'all') {
+  const tLevels = I18N[lang].parcours.skillLevels;
+
+  return SKILL_CATEGORIES.map((cat, idx) => {
+    const loc = cat[lang];
+    const items =
+      skillLevel === 'all'
+        ? loc.items
+        : loc.items.filter((it) => it.level === skillLevel);
+
+    if (items.length === 0) return '';
+
+    const schematic = cat.hasSchematic
+      ? `
+        <div class="network-schematic" aria-hidden="true">
+          <span class="schematic-node"><span class="status-dot-ok"></span>Cisco Core</span>
+          <span class="schematic-arrow">→</span>
+          <span class="schematic-node">VLAN · PoE</span>
+          <span class="schematic-arrow">→</span>
+          <span class="schematic-node">Rad-Hard Optics</span>
+          <span class="schematic-arrow">→</span>
+          <span class="schematic-node">${lang === 'en' ? 'Monitoring' : 'Supervision'}</span>
+        </div>`
+      : '';
+
+    return `
+      <article class="bento-card spotlight-card ${cat.span}" data-stagger style="--stagger-i:${idx + 3}">
+        <div class="skill-card-head">
+          <span class="icon-box" aria-hidden="true">${ICONS[cat.icon] || ICONS.network}</span>
+          <span class="code-chip">${cat.code}</span>
+        </div>
+        <h3 class="skill-card-title">${loc.title}</h3>
+        <p class="skill-card-desc">${loc.desc}</p>
+        <ul class="tag-list">
+          ${items
+            .map(
+              (it) => `
+              <li class="skill-item-chip level-${it.level}" title="${escapeHtml(tLevels[it.level])}">
+                <span class="level-dot" aria-hidden="true"></span>
+                <span>${escapeHtml(it.name)}</span>
+              </li>`
+            )
+            .join('')}
+        </ul>
+        ${schematic}
+      </article>`;
+  }).join('');
+}
+
+export function renderParcoursView(lang, parcoursFilter, skillLevel = 'all') {
   const t = I18N[lang].parcours;
   const tPdf = I18N[lang].pdf;
   const itCount = EXPERIENCES.filter((e) => e.isIT).length;
+
+  const allSkillItems = SKILL_CATEGORIES.flatMap((c) => c[lang].items);
+  const levelCounts = {
+    all: allSkillItems.length,
+    prod: allSkillItems.filter((i) => i.level === 'prod').length,
+    proj: allSkillItems.filter((i) => i.level === 'proj').length,
+    master: allSkillItems.filter((i) => i.level === 'master').length,
+  };
 
   const factsHtml = t.facts
     .map(
@@ -240,35 +323,17 @@ export function renderParcoursView(lang, parcoursFilter) {
       </li>`;
   }).join('');
 
-  const skillsHtml = SKILL_CATEGORIES.map((cat, idx) => {
-    const loc = cat[lang];
-    const schematic = cat.hasSchematic
-      ? `
-        <div class="network-schematic" aria-hidden="true">
-          <span class="schematic-node"><span class="status-dot-ok"></span>Cisco Core</span>
-          <span class="schematic-arrow">→</span>
-          <span class="schematic-node">VLAN · PoE</span>
-          <span class="schematic-arrow">→</span>
-          <span class="schematic-node">Rad-Hard Optics</span>
-          <span class="schematic-arrow">→</span>
-          <span class="schematic-node">${lang === 'en' ? 'Monitoring' : 'Supervision'}</span>
-        </div>`
-      : '';
-
-    return `
-      <article class="bento-card spotlight-card ${cat.span}" data-stagger style="--stagger-i:${idx + 3}">
-        <div class="skill-card-head">
-          <span class="icon-box" aria-hidden="true">${ICONS[cat.icon] || ICONS.network}</span>
-          <span class="code-chip">${cat.code}</span>
-        </div>
-        <h3 class="skill-card-title">${loc.title}</h3>
-        <p class="skill-card-desc">${loc.desc}</p>
-        <ul class="tag-list">
-          ${loc.tags.map((tag) => `<li class="tech-tag">${tag}</li>`).join('')}
-        </ul>
-        ${schematic}
-      </article>`;
-  }).join('');
+  const skillFilterBtns = ['all', 'prod', 'proj', 'master']
+    .map((lvl) => {
+      const active = skillLevel === lvl;
+      return `
+        <button type="button" class="filter-btn ${active ? 'is-active' : ''}" data-skill-level-filter="${lvl}" aria-pressed="${active}">
+          ${lvl !== 'all' ? `<span class="level-dot" style="display:inline-block; width:7px; height:7px; border-radius:50%; ${lvl === 'prod' ? 'background:var(--accent);' : lvl === 'proj' ? 'background:var(--accent-copper);' : 'border:1.5px solid var(--accent-light);'}"></span>` : ''}
+          <span>${t.skillLevels[lvl]}</span>
+          <span class="filter-count">${levelCounts[lvl]}</span>
+        </button>`;
+    })
+    .join('');
 
   const certsHtml = CERTIFICATIONS.map((c, idx) =>
     renderPdfBox({
@@ -276,9 +341,9 @@ export function renderParcoursView(lang, parcoursFilter) {
       downloadName: c.downloadName,
       title: c[lang].title,
       subtitle: c[lang].sub,
-      badge: c.issuer,
+      badge: `${c.issuer} · PDF`,
       meta: c[lang].date,
-      previewLabel: tPdf.preview,
+      previewLabel: tPdf.readDoc,
       downloadLabel: tPdf.download,
       staggerIndex: idx + 5,
     })
@@ -289,7 +354,7 @@ export function renderParcoursView(lang, parcoursFilter) {
       <header class="page-header" data-stagger style="--stagger-i:0">
         <div class="page-header-copy">
           <span class="section-eyebrow">${t.eyebrow}</span>
-          <h1 class="page-title">${t.title}</h1>
+          <h1 class="page-title flowing-text">${t.title}</h1>
           <p class="page-desc">${t.desc}</p>
         </div>
         <div class="filter-bar" id="parcoursFilterBar" role="group" aria-label="Filter background">
@@ -341,8 +406,13 @@ export function renderParcoursView(lang, parcoursFilter) {
             <span class="section-eyebrow">${t.skillsEyebrow}</span>
             <h2 class="section-title">${t.skillsTitle}</h2>
           </div>
+          <div class="filter-bar" id="skillLevelFilterBar" role="group" aria-label="Filter skill maturity">
+            ${skillFilterBtns}
+          </div>
         </div>
-        <div class="bento-grid">${skillsHtml}</div>
+        <div class="bento-grid" id="skillsBentoGrid">
+          ${renderParcoursSkillsHtml(lang, skillLevel)}
+        </div>
       </section>
 
       <section class="page-block">
@@ -404,10 +474,10 @@ export function renderEpsiView(lang) {
   const targetsHtml = EPSI_MASTER_TARGETS.map((m, idx) => {
     const loc = m[lang];
     return `
-      <article class="master-card spotlight-card tilt-card" data-stagger style="--stagger-i:${idx + 6}">
+      <article class="master-card spotlight-card tilt-card conic-border" data-stagger style="--stagger-i:${idx + 6}">
         <div class="skill-card-head" style="margin-bottom:0.25rem;">
           <span class="icon-box" aria-hidden="true">${ICONS[m.icon]}</span>
-          <span class="pdf-pill">${t.targetBadge}</span>
+          <span class="pdf-pill shimmer-sweep">${t.targetBadge}</span>
         </div>
         <h3 class="skill-card-title" style="font-size:1.16rem;">${loc.title}</h3>
         <p class="skill-card-desc" style="margin-bottom:0.4rem;">${loc.desc}</p>
@@ -422,10 +492,10 @@ export function renderEpsiView(lang) {
       <header class="page-header" data-stagger style="--stagger-i:0">
         <div class="page-header-copy">
           <span class="section-eyebrow">${t.eyebrow}</span>
-          <h1 class="page-title">${t.title}</h1>
+          <h1 class="page-title flowing-text">${t.title}</h1>
           <p class="page-desc">${t.desc}</p>
         </div>
-        <span class="status-badge">
+        <span class="status-badge shimmer-sweep">
           <span class="status-dot" aria-hidden="true"></span>
           <span>RNCP 41996 · Bac+3 → Bac+5</span>
         </span>
@@ -443,12 +513,12 @@ export function renderEpsiView(lang) {
 
           <article class="esrf-quote-card spotlight-card">
             <div>
-              <span class="pdf-pill" style="margin-bottom:0.8rem;">${t.currentBadge}</span>
+              <span class="pdf-pill shimmer-sweep" style="margin-bottom:0.8rem;">${t.currentBadge}</span>
               <h2 class="skill-card-title" style="font-size:1.2rem; margin-top:0.5rem;">${t.currentTitle}</h2>
               <p class="skill-card-desc" style="margin-top:0.45rem; margin-bottom:0;">${t.currentSub}</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
-              <a href="#/esrf" class="btn btn-primary btn-sm" data-route-link="esrf">
+              <a href="#/esrf" class="btn btn-primary btn-sm shimmer-sweep" data-route-link="esrf">
                 <span>${I18N[lang].nav.esrf}</span>
                 ${ICONS.arrowRight}
               </a>
@@ -500,7 +570,7 @@ export function renderEsrfMissionsHtml(lang, filter) {
     .map((m, idx) => {
       const loc = m[lang];
       return `
-        <article class="mission-card spotlight-card tilt-card" data-stagger style="--stagger-i:${idx}">
+        <article class="mission-card spotlight-card tilt-card" data-mission-card="${m.id}" data-stagger style="--stagger-i:${idx}">
           <div>
             <div class="mission-head">
               <span class="icon-box" aria-hidden="true">${ICONS[m.icon] || ICONS.network}</span>
@@ -550,10 +620,10 @@ export function renderEsrfView(lang, esrfFilter) {
       <header class="page-header" data-stagger style="--stagger-i:0">
         <div class="page-header-copy">
           <span class="section-eyebrow">${t.eyebrow}</span>
-          <h1 class="page-title">${t.title}</h1>
+          <h1 class="page-title flowing-text">${t.title}</h1>
           <p class="page-desc">${t.desc}</p>
         </div>
-        <span class="status-badge">
+        <span class="status-badge shimmer-sweep">
           <span class="status-dot-ok" aria-hidden="true"></span>
           <span>IT Network · Grenoble</span>
         </span>
@@ -561,9 +631,9 @@ export function renderEsrfView(lang, esrfFilter) {
 
       <section class="page-block">
         <div class="esrf-hero-grid" data-stagger style="--stagger-i:1">
-          <article class="esrf-quote-card spotlight-card">
+          <article class="esrf-quote-card spotlight-card conic-border">
             <div>
-              <span class="pdf-pill">${t.roleLabel}</span>
+              <span class="pdf-pill shimmer-sweep">${t.roleLabel}</span>
               <h2 class="skill-card-title" style="font-size:1.22rem; margin:0.65rem 0 0.7rem;">${t.roleTitle}</h2>
               <p class="esrf-quote-text">${t.roleQuote}</p>
             </div>
@@ -574,6 +644,16 @@ export function renderEsrfView(lang, esrfFilter) {
 
       <section class="page-block">
         <div class="sub-header" data-stagger style="--stagger-i:2">
+          <div>
+            <span class="section-eyebrow">${t.diagramEyebrow}</span>
+            <h2 class="section-title">${t.diagramTitle}</h2>
+          </div>
+        </div>
+        ${renderEsrfDiagramSection(lang)}
+      </section>
+
+      <section class="page-block">
+        <div class="sub-header" data-stagger style="--stagger-i:3">
           <div>
             <span class="section-eyebrow">${t.missionsEyebrow}</span>
             <h2 class="section-title">${t.missionsTitle}</h2>
@@ -645,7 +725,88 @@ export function renderProjectsGridHtml(lang, filter) {
     .join('');
 }
 
-export function renderProjectsView(lang, projectFilter) {
+function renderGithubActivityCard(lang, stats) {
+  const t = I18N[lang].projects;
+  const data = stats || {
+    username: 'CyprienCAV',
+    profileUrl: SITE_CONFIG.links.github,
+    syncedAt: '2026-12-10T13:05:00Z',
+    publicRepos: 1,
+    totalStars: 0,
+    languages: [{ name: 'JavaScript', pct: 100 }],
+    recentRepos: [],
+  };
+
+  const langPalette = ['#f59e0b', '#fb923c', '#10b981', '#eab308', '#a855f7'];
+  const langs = Array.isArray(data.languages) && data.languages.length > 0 ? data.languages : [];
+  const barSegments = langs
+    .map(
+      (l, i) =>
+        `<span style="width:${Math.max(8, l.pct)}%; background:${langPalette[i % langPalette.length]};" title="${escapeHtml(l.name)} ${l.pct}%"></span>`
+    )
+    .join('');
+
+  const langLegend = langs
+    .map(
+      (l, i) => `
+      <span class="gh-stat-pill" style="display:inline-flex; align-items:center; gap:0.4rem;">
+        <span style="width:8px; height:8px; border-radius:50%; background:${langPalette[i % langPalette.length]};"></span>
+        <span>${escapeHtml(l.name)} · ${l.pct}%</span>
+      </span>`
+    )
+    .join('');
+
+  const reposHtml = (data.recentRepos || [])
+    .map(
+      (repo) => `
+      <a href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer" class="gh-repo-tile">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+          <strong class="mono" style="font-size:0.86rem; color:var(--accent-light);">${escapeHtml(repo.name)}</strong>
+          <span class="mono" style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(repo.language || 'Code')}</span>
+        </div>
+        <p style="font-size:0.81rem; color:var(--text-secondary); line-height:1.5;">${escapeHtml(repo.description || t.ghNoDesc)}</p>
+        <div class="mono" style="font-size:0.7rem; color:var(--text-muted); margin-top:auto;">
+          ★ ${repo.stars ?? 0} · ${formatSyncDate(repo.updatedAt, lang)}
+        </div>
+      </a>`
+    )
+    .join('');
+
+  return `
+    <section class="page-block" data-stagger style="--stagger-i:2">
+      <div class="sub-header">
+        <div>
+          <span class="section-eyebrow">${t.ghEyebrow}</span>
+          <h2 class="section-title">${t.ghTitle}</h2>
+        </div>
+        <a href="${escapeHtml(data.profileUrl || SITE_CONFIG.links.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          ${ICONS.github}
+          <span>${t.ghOpenProfile}</span>
+          ${ICONS.external}
+        </a>
+      </div>
+
+      <article class="gh-card spotlight-card">
+        <div class="gh-header">
+          <div class="gh-stats-strip">
+            <span class="gh-stat-pill"><span class="status-dot-ok" style="display:inline-block; margin-right:6px;"></span>@${escapeHtml(data.username)}</span>
+            <span class="gh-stat-pill">${t.ghPublicRepos} : <strong>${data.publicRepos ?? 0}</strong></span>
+            <span class="gh-stat-pill">${t.ghStars} : <strong>${data.totalStars ?? 0}</strong></span>
+          </div>
+          <span class="mono" style="font-size:0.72rem; color:var(--text-muted);">
+            ${t.ghSynced} ${formatSyncDate(data.syncedAt, lang)}
+          </span>
+        </div>
+
+        ${barSegments ? `<div class="gh-lang-bar" aria-hidden="true">${barSegments}</div>` : ''}
+        ${langLegend ? `<div class="gh-stats-strip">${langLegend}</div>` : ''}
+        ${reposHtml ? `<div class="gh-repos-grid">${reposHtml}</div>` : ''}
+      </article>
+    </section>
+  `;
+}
+
+export function renderProjectsView(lang, projectFilter, githubStats = null) {
   const t = I18N[lang].projects;
   const tPdf = I18N[lang].pdf;
   const filterKeys = ['all', 'network', 'dev', 'web3d', 'upcoming'];
@@ -670,7 +831,7 @@ export function renderProjectsView(lang, projectFilter) {
         title: p[lang].title,
         subtitle: p[lang].categoryLabel,
         badge: 'RAPPORT · PDF',
-        previewLabel: tPdf.preview,
+        previewLabel: tPdf.readDoc,
         downloadLabel: tPdf.download,
         staggerIndex: idx + 4,
       })
@@ -682,7 +843,7 @@ export function renderProjectsView(lang, projectFilter) {
       <header class="page-header" data-stagger style="--stagger-i:0">
         <div class="page-header-copy">
           <span class="section-eyebrow">${t.eyebrow}</span>
-          <h1 class="page-title">${t.title}</h1>
+          <h1 class="page-title flowing-text">${t.title}</h1>
           <p class="page-desc">${t.desc}</p>
         </div>
         <div class="filter-bar" id="projectsFilterBar" role="group" aria-label="Filter projects">
@@ -695,6 +856,8 @@ export function renderProjectsView(lang, projectFilter) {
           ${renderProjectsGridHtml(lang, projectFilter)}
         </div>
       </section>
+
+      ${renderGithubActivityCard(lang, githubStats)}
 
       <section class="page-block">
         <div class="sub-header" data-stagger style="--stagger-i:3">
@@ -712,7 +875,7 @@ export function renderProjectsView(lang, projectFilter) {
 }
 
 /* ---------- 6. PAGE VEILLE (#/veille) ---------- */
-export function renderWatchView(lang) {
+export function renderWatchView(lang, certFrData = null) {
   const t = I18N[lang].watch;
 
   const cardsHtml = TECH_WATCH.map((item, idx) => {
@@ -736,6 +899,28 @@ export function renderWatchView(lang) {
       </article>`;
   }).join('');
 
+  const certItems = Array.isArray(certFrData?.items) ? certFrData.items : [];
+  const certCardsHtml = certItems
+    .map((item, idx) => {
+      const isAlert = String(item.type || '').toUpperCase().includes('ALE');
+      return `
+        <article class="certfr-card spotlight-card" data-stagger style="--stagger-i:${idx + 2}">
+          <div>
+            <div class="certfr-meta" style="margin-bottom:0.55rem;">
+              <span class="certfr-type ${isAlert ? 'is-alert' : 'is-avis'}">${escapeHtml(item.type || 'AVIS')}</span>
+              <span style="color:var(--text-muted);">${escapeHtml(item.reference || '')} · ${escapeHtml(item.date || '')}</span>
+            </div>
+            <h3 class="certfr-title">${escapeHtml(item.title)}</h3>
+            <p class="certfr-summary" style="margin-top:0.45rem;">${escapeHtml(item.summary)}</p>
+          </div>
+          <a href="${escapeHtml(item.link || 'https://www.cert.ssi.gouv.fr/')}" target="_blank" rel="noopener noreferrer" class="certfr-link">
+            <span>${t.liveRead}</span>
+            ${ICONS.external}
+          </a>
+        </article>`;
+    })
+    .join('');
+
   const stepsHtml = t.pipelineSteps
     .map((step, idx) => {
       const sep = idx < t.pipelineSteps.length - 1 ? '<span class="pipeline-sep" aria-hidden="true">→</span>' : '';
@@ -748,10 +933,29 @@ export function renderWatchView(lang) {
       <header class="page-header" data-stagger style="--stagger-i:0">
         <div class="page-header-copy">
           <span class="section-eyebrow">${t.eyebrow}</span>
-          <h1 class="page-title">${t.title}</h1>
+          <h1 class="page-title flowing-text">${t.title}</h1>
           <p class="page-desc">${t.desc}</p>
         </div>
       </header>
+
+      ${
+        certCardsHtml
+          ? `
+        <section class="page-block">
+          <div class="sub-header" data-stagger style="--stagger-i:1">
+            <div>
+              <span class="section-eyebrow">${t.liveEyebrow}</span>
+              <h2 class="section-title">${t.liveTitle}</h2>
+            </div>
+            <span class="telemetry-pill mono">
+              <span class="status-dot-ok" aria-hidden="true"></span>
+              <span>${t.liveSynced} : ${formatSyncDate(certFrData?.syncedAt, lang)}</span>
+            </span>
+          </div>
+          <div class="certfr-grid">${certCardsHtml}</div>
+        </section>`
+          : ''
+      }
 
       <section class="page-block">
         <div class="watch-grid">${cardsHtml}</div>
@@ -784,7 +988,7 @@ export function renderContactView(lang, isFormConfigured) {
     title: t.cvBoxTitle,
     subtitle: t.cvBoxSub,
     badge: t.cvBoxBadge,
-    previewLabel: tPdf.preview,
+    previewLabel: tPdf.readDoc,
     downloadLabel: tPdf.download,
     wide: true,
     staggerIndex: 1,
@@ -795,8 +999,18 @@ export function renderContactView(lang, isFormConfigured) {
       <header class="page-header" data-stagger style="--stagger-i:0">
         <div class="page-header-copy">
           <span class="section-eyebrow">${t.eyebrow}</span>
-          <h1 class="page-title">${t.title}</h1>
+          <h1 class="page-title flowing-text">${t.title}</h1>
           <p class="page-desc">${t.desc}</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+          <button type="button" class="btn btn-primary btn-sm shimmer-sweep" data-action="open-qr">
+            ${ICONS.qr}
+            <span>${t.qrBtn}</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="download-vcard">
+            ${ICONS.userPlus}
+            <span>${t.vcardBtn}</span>
+          </button>
         </div>
       </header>
 
@@ -892,7 +1106,7 @@ export function renderContactView(lang, isFormConfigured) {
 
               <div class="form-footer">
                 <span class="form-note">${isFormConfigured ? t.form.noteDirect : t.form.noteFallback}</span>
-                <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+                <button type="submit" class="btn btn-primary shimmer-sweep" id="contactSubmitBtn">
                   ${ICONS.send}
                   <span>${t.form.submitBtn}</span>
                 </button>
@@ -905,6 +1119,99 @@ export function renderContactView(lang, isFormConfigured) {
       </section>
 
       ${renderNextPageBanner('contact', lang)}
+    </div>
+  `;
+}
+
+/* ---------- 8. DIAGNOSTIC 404 VIEW (#/<unknown-route>) ---------- */
+export function renderNotFoundView(lang, badPath = '') {
+  const t = I18N[lang].notFound;
+  const safePath = escapeHtml(badPath || 'unknown-host');
+
+  return `
+    <div class="page-view container">
+      <section class="diag-404 spotlight-card conic-border" data-stagger style="--stagger-i:0">
+        <span class="pdf-pill shimmer-sweep" style="margin-bottom:0.85rem;">${t.code}</span>
+        <h1 class="page-title flowing-text" style="margin-top:0.5rem;">${t.title}</h1>
+        <p class="page-desc" style="margin-top:0.55rem;">${t.desc}</p>
+
+        <pre class="diag-trace"><code>$ traceroute -m 4 portfolio.cyprien.local/${safePath}
+ 1  gateway.grenoble.local     0.42 ms  [OK]
+ 2  core-cisco.esrf.generic    0.85 ms  [FORWARDED]
+ 3  router-spa.portfolio       1.12 ms  [NO ROUTE TO #/${safePath}]
+ 4  * * *  TTL expired in transit — Destination Host Unreachable</code></pre>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.7rem; align-items:center;">
+          <a href="#/accueil" class="btn btn-primary shimmer-sweep" data-route-link="accueil">
+            ${ICONS.home}
+            <span>${t.ctaHome}</span>
+          </a>
+          <button type="button" class="btn btn-ghost btn-sm mono" data-action="trigger-easter-egg">
+            ${ICONS.zap}
+            <span>${t.easterBtn}</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* ---------- RECRUITER MODE « SYNTHÈSE 30s » BODY ---------- */
+export function renderRecruiterModalBody(lang) {
+  const t = I18N[lang].recruiter;
+  return `
+    <p class="page-desc" style="font-size:0.92rem; margin-bottom:0.4rem;">${t.subtitle}</p>
+    <div class="recruiter-grid">
+      <div class="recruiter-box">
+        <div class="modal-section-label">${t.currentTitle}</div>
+        <p class="modal-text" style="font-size:0.86rem;">${t.currentBody}</p>
+      </div>
+      <div class="recruiter-box">
+        <div class="modal-section-label">${t.eduTitle}</div>
+        <p class="modal-text" style="font-size:0.86rem;">${t.eduBody}</p>
+      </div>
+      <div class="recruiter-box is-full">
+        <div class="modal-section-label">${t.skillsTitle}</div>
+        <ul class="mission-points recruiter-skills-list">
+          ${t.skillsList.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="recruiter-box is-full">
+        <div class="modal-section-label">${t.certsTitle}</div>
+        <p class="modal-text" style="font-size:0.86rem;">${t.certsBody}</p>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------- VISUAL CIDR CALCULATOR RESULTS ---------- */
+export function renderCidrResultsHtml(res, lang) {
+  if (!res.ok) {
+    return `<div class="form-status is-visible is-error">${escapeHtml(res.error)}</div>`;
+  }
+  const L = I18N[lang].cidr.labels;
+  const cells = [
+    { label: L.cidr, val: res.cidr },
+    { label: L.network, val: res.network },
+    { label: L.mask, val: res.mask },
+    { label: L.wildcard, val: res.wildcard },
+    { label: L.broadcast, val: res.broadcast },
+    { label: L.range, val: `${res.firstUsable} — ${res.lastUsable}` },
+    { label: L.hosts, val: `${res.usableHostsFormatted} (${res.totalAddressesFormatted} total)` },
+    { label: L.scope, val: res.scope },
+  ];
+
+  return `
+    <div class="cidr-results-grid">
+      ${cells
+        .map(
+          (c) => `
+        <div class="cidr-cell">
+          <div class="cidr-cell-label">${escapeHtml(c.label)}</div>
+          <div class="cidr-cell-val">${escapeHtml(c.val)}</div>
+        </div>`
+        )
+        .join('')}
     </div>
   `;
 }

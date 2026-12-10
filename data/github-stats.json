@@ -1,0 +1,22 @@
+{
+  "username": "CyprienCAV",
+  "profileUrl": "https://github.com/CyprienCAV",
+  "syncedAt": "2026-12-10T13:05:00Z",
+  "publicRepos": 1,
+  "followers": 0,
+  "totalStars": 0,
+  "languages": [
+    { "name": "JavaScript", "count": 1, "pct": 100 }
+  ],
+  "recentRepos": [
+    {
+      "name": "portfolio",
+      "description": "Portfolio SysOps & Réseau — Architecture multi-pages zéro-build, Canvas synchrotron, lecteur PDF.js & veille CERT-FR.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-10T13:03:04Z",
+      "url": "https://github.com/CyprienCAV/portfolio"
+    }
+  ]
+}

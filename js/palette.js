@@ -1,10 +1,9 @@
 /**
  * ============================================================================
- * PALETTE DE COMMANDES RAPIDE (Ctrl + K / Cmd + K) — Style Linear / Raycast
+ * PALETTE DE COMMANDES RAPIDE V3 (Ctrl + K / Cmd + K)
  * ============================================================================
- * Recherche instantanée au clavier permettant de naviguer vers les 7 pages,
- * ouvrir le CV ou les certificats PDF, lancer des commandes terminal, copier
- * l'e-mail, changer la langue (FR/EN) ou basculer Clair/Sombre.
+ * Navigation 7 pages + Outils SysOps (Calculateur CIDR, Mode Recruteur 30s),
+ * Documents PDF.js, QR Code, vCard, Commandes Terminal & Mode Éco/Perf.
  */
 
 import { SITE_CONFIG } from './config.js';
@@ -28,12 +27,17 @@ export function createCommandPalette({
   listEl,
   getLang,
   onNavigate,
+  onOpenRecruiter,
+  onOpenCidr,
+  onOpenQr,
+  onDownloadVcard,
   onOpenCv,
   onOpenPdf,
   onRunTerminalCmd,
   onCopyEmail,
   onToggleLang,
   onToggleTheme,
+  onToggleEco,
 }) {
   if (!backdropEl || !inputEl || !listEl) return null;
 
@@ -57,6 +61,29 @@ export function createCommandPalette({
       action: () => onNavigate(route),
     }));
 
+    const tools = [
+      {
+        id: 'tool-recruiter',
+        group: tPal.groups.tools,
+        icon: 'sparkles',
+        title: tPal.items.recruiter.title,
+        sub: tPal.items.recruiter.sub,
+        keywords: 'recruiter recruteur rh 30s synthese summary print imprimer',
+        shortcut: '30s',
+        action: () => onOpenRecruiter(),
+      },
+      {
+        id: 'tool-cidr',
+        group: tPal.groups.tools,
+        icon: 'calc',
+        title: tPal.items.cidr.title,
+        sub: tPal.items.cidr.sub,
+        keywords: 'cidr subnet ip ipv4 mask wildcard broadcast calculateur calculator reseau',
+        shortcut: '/24',
+        action: () => onOpenCidr(),
+      },
+    ];
+
     const actions = [
       {
         id: 'act-cv-preview',
@@ -64,7 +91,7 @@ export function createCommandPalette({
         icon: 'eye',
         title: tPal.items.openCv.title,
         sub: tPal.items.openCv.sub,
-        keywords: 'cv resume pdf preview apercu',
+        keywords: 'cv resume pdf preview lire apercu',
         shortcut: 'PDF',
         action: () => onOpenCv(),
       },
@@ -84,6 +111,26 @@ export function createCommandPalette({
           a.click();
           document.body.removeChild(a);
         },
+      },
+      {
+        id: 'act-qr',
+        group: tPal.groups.actions,
+        icon: 'qr',
+        title: tPal.items.qrShare.title,
+        sub: tPal.items.qrShare.sub,
+        keywords: 'qr qrcode share partager mobile entretien scan',
+        shortcut: 'QR',
+        action: () => onOpenQr(),
+      },
+      {
+        id: 'act-vcard',
+        group: tPal.groups.actions,
+        icon: 'userPlus',
+        title: tPal.items.vcard.title,
+        sub: tPal.items.vcard.sub,
+        keywords: 'vcard vcf contact ajouter telephone carnet',
+        shortcut: 'VCF',
+        action: () => onDownloadVcard(),
       },
       {
         id: 'act-copy-email',
@@ -109,34 +156,44 @@ export function createCommandPalette({
 
     const terminalCmds = [
       {
-        id: 'term-whoami',
+        id: 'term-nmap',
         group: tPal.groups.terminal,
         icon: 'terminal',
-        title: tPal.items.termWhoami.title,
-        sub: tPal.items.termWhoami.sub,
-        keywords: 'terminal bash whoami profil profile',
+        title: tPal.items.termNmap.title,
+        sub: tPal.items.termNmap.sub,
+        keywords: 'terminal bash nmap scan ports skills',
         shortcut: '$',
-        action: () => onRunTerminalCmd('whoami'),
+        action: () => onRunTerminalCmd('nmap cyprien'),
       },
       {
-        id: 'term-skills',
+        id: 'term-trace',
         group: tPal.groups.terminal,
         icon: 'terminal',
-        title: tPal.items.termSkills.title,
-        sub: tPal.items.termSkills.sub,
-        keywords: 'terminal bash skills competences stack',
+        title: tPal.items.termTrace.title,
+        sub: tPal.items.termTrace.sub,
+        keywords: 'terminal bash traceroute master epsi parcours',
         shortcut: '$',
-        action: () => onRunTerminalCmd('skills'),
+        action: () => onRunTerminalCmd('traceroute master'),
       },
       {
-        id: 'term-esrf',
+        id: 'term-ping',
         group: tPal.groups.terminal,
         icon: 'terminal',
-        title: tPal.items.termEsrf.title,
-        sub: tPal.items.termEsrf.sub,
-        keywords: 'terminal bash esrf missions synchrotron network',
+        title: tPal.items.termPing.title,
+        sub: tPal.items.termPing.sub,
+        keywords: 'terminal bash ping esrf latency synchrotron',
         shortcut: '$',
-        action: () => onRunTerminalCmd('esrf'),
+        action: () => onRunTerminalCmd('ping esrf'),
+      },
+      {
+        id: 'term-subnet',
+        group: tPal.groups.terminal,
+        icon: 'terminal',
+        title: tPal.items.termSubnet.title,
+        sub: tPal.items.termSubnet.sub,
+        keywords: 'terminal bash subnet cidr ipv4 mask',
+        shortcut: '$',
+        action: () => onRunTerminalCmd('subnet 10.20.0.0/22'),
       },
     ];
 
@@ -161,9 +218,19 @@ export function createCommandPalette({
         shortcut: '◐',
         action: () => onToggleTheme(),
       },
+      {
+        id: 'pref-eco',
+        group: tPal.groups.prefs,
+        icon: 'zap',
+        title: tPal.items.toggleEco.title,
+        sub: tPal.items.toggleEco.sub,
+        keywords: 'eco perf performance batterie animations canvas aurora',
+        shortcut: 'ECO',
+        action: () => onToggleEco(),
+      },
     ];
 
-    return [...pages, ...actions, ...terminalCmds, ...prefs];
+    return [...tools, ...pages, ...actions, ...terminalCmds, ...prefs];
   }
 
   function renderList(query = '') {
@@ -226,9 +293,7 @@ export function createCommandPalette({
       const selected = idx === selectedIndex;
       btn.classList.toggle('is-selected', selected);
       btn.setAttribute('aria-selected', String(selected));
-      if (selected) {
-        btn.scrollIntoView({ block: 'nearest' });
-      }
+      if (selected) btn.scrollIntoView({ block: 'nearest' });
     });
   }
 
@@ -263,7 +328,6 @@ export function createCommandPalette({
   }
 
   inputEl.addEventListener('input', () => renderList(inputEl.value));
-
   inputEl.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();

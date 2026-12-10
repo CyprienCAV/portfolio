@@ -1,18 +1,17 @@
 /**
  * ============================================================================
- * EFFETS INTERACTIFS V2 — Spotlight curseur, Tilt 3D & Compteurs animés
+ * EFFETS INTERACTIFS V3 — Grille Curseur, Spotlight, Tilt 3D & Compteurs
  * ============================================================================
- * Respecte automatiquement `prefers-reduced-motion` et désactive le tilt 3D
- * sur les appareils tactiles (`pointer: coarse`).
+ * Respecte automatiquement `prefers-reduced-motion`, Mode Éco (`data-eco`)
+ * et désactive les effets curseur/tilt sur les appareils tactiles.
  */
 
-const REDUCED_MOTION = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REDUCED_MOTION = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+  document.documentElement.getAttribute('data-eco') === 'true';
+
 const IS_FINE_POINTER = () => window.matchMedia('(pointer: fine)').matches;
 
-/**
- * Initialise les événements délégués (une seule fois) pour Spotlight & Tilt 3D
- * afin de fonctionner automatiquement sur toutes les vues rendues dynamiquement.
- */
 export function initInteractiveEffects() {
   if (!IS_FINE_POINTER()) return;
 
@@ -21,24 +20,26 @@ export function initInteractiveEffects() {
     (e) => {
       if (REDUCED_MOTION()) return;
 
-      // 1. Cursor Spotlight on Bento / Document / Mission / Project cards
-      const spotCard = e.target.closest('.spotlight-card');
+      // 1. Global cursor coords for architectural grid & soft ambient halo
+      document.body.style.setProperty('--cursor-x', `${e.clientX}px`);
+      document.body.style.setProperty('--cursor-y', `${e.clientY}px`);
+
+      // 2. Cursor Spotlight on Bento / Document / Mission / Project cards
+      const spotCard = e.target.closest?.('.spotlight-card');
       if (spotCard) {
         const rect = spotCard.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        spotCard.style.setProperty('--mouse-x', `${x}px`);
-        spotCard.style.setProperty('--mouse-y', `${y}px`);
+        spotCard.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        spotCard.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
       }
 
-      // 2. Subtle 3D Tilt on tilt-card elements
-      const tiltCard = e.target.closest('.tilt-card');
+      // 3. Subtle 3D Tilt on tilt-card elements
+      const tiltCard = e.target.closest?.('.tilt-card');
       if (tiltCard) {
         const rect = tiltCard.getBoundingClientRect();
         const px = (e.clientX - rect.left) / rect.width - 0.5;
         const py = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotateY = (px * 7).toFixed(2);
-        const rotateX = (-py * 6).toFixed(2);
+        const rotateY = (px * 6.5).toFixed(2);
+        const rotateX = (-py * 5.5).toFixed(2);
         tiltCard.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
       }
     },
@@ -57,10 +58,6 @@ export function initInteractiveEffects() {
   );
 }
 
-/**
- * Anime en douceur les compteurs numériques `[data-count-to]` présents dans
- * la vue nouvellement montée.
- */
 export function animateCounters(rootEl) {
   if (!rootEl) return;
   const counters = rootEl.querySelectorAll('[data-count-to]');
@@ -76,7 +73,7 @@ export function animateCounters(rootEl) {
       return;
     }
 
-    const duration = 680;
+    const duration = 640;
     const start = performance.now();
 
     function tick(now) {
@@ -84,9 +81,7 @@ export function animateCounters(rootEl) {
       const eased = 1 - Math.pow(1 - elapsed, 3);
       const current = Math.round(target * eased);
       el.textContent = `${prefix}${current}${suffix}`;
-      if (elapsed < 1) {
-        window.requestAnimationFrame(tick);
-      }
+      if (elapsed < 1) window.requestAnimationFrame(tick);
     }
 
     window.requestAnimationFrame(tick);
