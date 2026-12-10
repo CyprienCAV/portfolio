@@ -1,18 +1,27 @@
 /**
  * ============================================================================
- * MINI-TERMINAL INTERACTIF SYSOPS — Section Hero
+ * MINI-TERMINAL INTERACTIF SYSOPS V2 (Carbone & Ambre/Cuivre)
  * ============================================================================
- * Supporte la saisie directe, les puces cliquables, l'historique (↑/↓),
- * l'autocomplétion (Tab) et la traduction instantanée FR / EN.
+ * Supporte saisie libre, puces cliquables, historique (↑/↓), autocomplétion
+ * (Tab), navigation SPA (`go esrf`, `go epsi`...) et retraduction instantanée.
  */
 
 import { SITE_CONFIG } from './config.js';
-import { I18N } from './i18n.js';
-import { CERTIFICATIONS, EXPERIENCES, PROJECTS, SKILL_CATEGORIES } from './data.js';
+import { I18N, ROUTE_ORDER } from './i18n.js';
+import {
+  CERTIFICATIONS,
+  EPSI_ROADMAP,
+  ESRF_MISSIONS,
+  EXPERIENCES,
+  PROJECTS,
+  SKILL_CATEGORIES,
+} from './data.js';
 
 const AVAILABLE_COMMANDS = [
   'help',
   'whoami',
+  'esrf',
+  'epsi',
   'skills',
   'experience',
   'projects',
@@ -42,16 +51,27 @@ export function createInteractiveTerminal({
   onOpenCv,
   onToggleTheme,
   onToggleLang,
+  onNavigate,
+  initialCommands = [],
 }) {
   if (!outputEl || !inputEl || !formEl) return null;
 
   const history = [];
-  const executedCommands = [];
+  const executedCommands = [...initialCommands];
   let historyIndex = -1;
 
-  function formatCommandResponse(cmd, lang, silent = false) {
-    const t = I18N[lang].hero.terminal;
+  function formatCommandResponse(rawCmd, lang, silent = false) {
+    const t = I18N[lang].home.terminal;
     const isFr = lang === 'fr';
+    const parts = rawCmd.trim().toLowerCase().split(/\s+/);
+    const cmd = parts[0];
+    const arg = parts[1] || '';
+
+    // Route shortcut: `go <route>` or `cd <route>`
+    if ((cmd === 'go' || cmd === 'cd') && ROUTE_ORDER.includes(arg)) {
+      if (!silent) onNavigate?.(arg);
+      return `<span class="term-ok">✓</span> ${escapeHtml(t.navDone(arg))}`;
+    }
 
     switch (cmd) {
       case 'help':
@@ -59,8 +79,26 @@ export function createInteractiveTerminal({
 
       case 'whoami':
         return isFr
-          ? `<span class="term-key">Nom</span>       : Cyprien Cavoli\n<span class="term-key">Poste</span>     : <span class="term-accent">Alternant Technicien Réseau @ ESRF</span> (Grenoble)\n<span class="term-key">Formation</span> : LP ASRBD — Parcours SysOps (EPSI, 2026–2027)\n<span class="term-key">Objectif</span>  : Administrateur Systèmes, Réseaux & Sécurité (2027)\n<span class="term-key">Statut</span>    : <span class="term-ok">● ONLINE</span> — Environnement international`
-          : `<span class="term-key">Name</span>      : Cyprien Cavoli\n<span class="term-key">Role</span>      : <span class="term-accent">Network Technician Apprentice @ ESRF</span> (Grenoble)\n<span class="term-key">Degree</span>    : BSc ASRBD — SysOps Track (EPSI, 2026–2027)\n<span class="term-key">Goal 2027</span> : Systems, Network & Security Administrator\n<span class="term-key">Status</span>    : <span class="term-ok">● ONLINE</span> — International research facility`;
+          ? `<span class="term-key">Nom</span>       : Cyprien Cavoli\n<span class="term-key">Poste</span>     : <span class="term-accent">Alternant Technicien Réseau @ ESRF</span> (Grenoble)\n<span class="term-key">Formation</span> : LP ASRBD SysOps (EPSI) → <span class="term-copper">Cap Master Bac+5</span>\n<span class="term-key">Périmètre</span> : Cisco · Lignes de lumière · Supervision · Python/Qt\n<span class="term-key">Statut</span>    : <span class="term-ok">● ONLINE</span> — Synchrotron Européen`
+          : `<span class="term-key">Name</span>      : Cyprien Cavoli\n<span class="term-key">Role</span>      : <span class="term-accent">IT Network Apprentice @ ESRF</span> (Grenoble)\n<span class="term-key">Track</span>     : BSc ASRBD SysOps (EPSI) → <span class="term-copper">Master Bac+5 Goal</span>\n<span class="term-key">Scope</span>     : Cisco · Beamlines · Monitoring · Python/Qt\n<span class="term-key">Status</span>    : <span class="term-ok">● ONLINE</span> — European Synchrotron`;
+
+      case 'esrf':
+        return ESRF_MISSIONS.map((m) => {
+          const loc = m[lang];
+          return `<span class="term-accent">[${m.num}]</span> <span class="term-key">${escapeHtml(loc.title)}</span>\n      ${escapeHtml(loc.badges.join(' · '))}`;
+        }).join('\n');
+
+      case 'epsi':
+        return EPSI_ROADMAP.map((s) => {
+          const loc = s[lang];
+          const mark =
+            s.status === 'active'
+              ? '<span class="term-accent">▶</span>'
+              : s.status === 'target'
+                ? '<span class="term-copper">◎</span>'
+                : '<span class="term-ok">✓</span>';
+          return `${mark} <span class="term-key">${escapeHtml(loc.period)}</span> — ${escapeHtml(loc.title)} (${escapeHtml(loc.school)})`;
+        }).join('\n');
 
       case 'skills':
         return SKILL_CATEGORIES.map((cat) => {
@@ -68,16 +106,14 @@ export function createInteractiveTerminal({
           return `<span class="term-accent">[${cat.code}]</span> <span class="term-key">${escapeHtml(loc.title)}</span>\n  ${escapeHtml(loc.tags.join(' · '))}`;
         }).join('\n');
 
-      case 'experience': {
-        const itExps = EXPERIENCES.filter((e) => e.isIT);
-        return itExps
+      case 'experience':
+        return EXPERIENCES.filter((e) => e.isIT)
           .map((e) => {
             const loc = e[lang];
             const dot = e.isCurrent ? '<span class="term-ok">●</span>' : '<span class="term-accent">○</span>';
             return `${dot} <span class="term-key">${escapeHtml(loc.period)}</span> — ${escapeHtml(loc.role)}\n  ${escapeHtml(loc.org)}`;
           })
           .join('\n');
-      }
 
       case 'projects':
         return PROJECTS.filter((p) => !p.upcoming)
@@ -110,12 +146,12 @@ export function createInteractiveTerminal({
 
       case 'lang': {
         const nextLang = silent ? lang : onToggleLang?.();
-        const nextT = I18N[nextLang || lang].hero.terminal;
+        const nextT = I18N[nextLang || lang].home.terminal;
         return `<span class="term-ok">✓</span> ${escapeHtml(nextT.langSwitched)}`;
       }
 
       default:
-        return `<span class="term-warn">${escapeHtml(t.unknownCmd(cmd))}</span>`;
+        return `<span class="term-warn">${escapeHtml(t.unknownCmd(rawCmd))}</span>`;
     }
   }
 
@@ -135,7 +171,7 @@ export function createInteractiveTerminal({
 
   function renderAllEntries() {
     const lang = getLang();
-    const t = I18N[lang].hero.terminal;
+    const t = I18N[lang].home.terminal;
     outputEl.innerHTML = '';
 
     if (executedCommands.length === 0) {
@@ -181,14 +217,12 @@ export function createInteractiveTerminal({
     runCommand(val);
   });
 
-  // Focus input when clicking terminal output area (unless selecting text)
   outputEl.addEventListener('click', () => {
     if (!window.getSelection()?.toString()) {
       inputEl.focus();
     }
   });
 
-  // Command history (Up / Down) & Tab autocomplete
   inputEl.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowUp') {
       if (history.length > 0) {
@@ -217,7 +251,6 @@ export function createInteractiveTerminal({
     }
   });
 
-  // Clickable command chips
   chipsContainer?.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-term-cmd]');
     if (!chip) return;
@@ -233,9 +266,10 @@ export function createInteractiveTerminal({
   return {
     refreshLanguage() {
       const lang = getLang();
-      inputEl.placeholder = I18N[lang].hero.terminal.placeholder;
+      inputEl.placeholder = I18N[lang].home.terminal.placeholder;
       renderAllEntries();
     },
     runCommand,
+    getExecutedCommands: () => [...executedCommands],
   };
 }

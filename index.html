@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cyprien Cavoli — Technicien Réseau &amp; Alternant SysOps</title>
-  <meta name="description" content="Portfolio de Cyprien Cavoli, étudiant en Licence Professionnelle ASRBD (SysOps) à l'EPSI Grenoble et alternant Technicien Réseau à l'ESRF.">
+  <title>Accueil — Cyprien Cavoli</title>
+  <meta name="description" content="Portfolio multi-pages de Cyprien Cavoli — Alternant Technicien Réseau à l'ESRF Grenoble et étudiant en Licence Pro ASRBD (SysOps) à l'EPSI.">
   <meta name="author" content="Cyprien Cavoli">
-  <meta name="theme-color" content="#060913">
+  <meta name="theme-color" content="#09090b">
 
-  <!-- Open Graph / Social Sharing -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Cyprien Cavoli — Technicien Réseau &amp; Alternant SysOps">
-  <meta property="og:description" content="Étudiant en Licence Professionnelle ASRBD (Bac+3) à l'EPSI Grenoble et alternant au sein de l'équipe réseau de l'ESRF.">
+  <meta property="og:description" content="Portfolio multi-pages : ESRF, EPSI, Parcours, Projets techniques, Veille &amp; Contact.">
   <meta property="og:url" content="https://cypriencav.github.io/portfolio/">
 
-  <!-- Geometric Monogram C Favicon -->
+  <!-- Amber / Copper Geometric Monogram C Favicon -->
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./favicon.svg">
 
-  <!-- Prevent flash of wrong theme before CSS paint -->
+  <!-- Prevent flash of wrong theme/language before first paint -->
   <script>
     (function () {
       try {
@@ -34,56 +34,75 @@
     })();
   </script>
 
-  <!-- Fonts: Plus Jakarta Sans + Inter + JetBrains Mono -->
+  <!-- Typography: Plus Jakarta Sans + Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Modular Design System -->
+  <!-- Modular Design System V2 -->
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/layout.css">
   <link rel="stylesheet" href="./css/components.css">
 </head>
-<body id="top">
-  <a href="#mainContent" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
+<body>
+  <a href="#appView" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
 
-  <!-- ==================== STICKY GLASS NAVIGATION ==================== -->
-  <header class="site-header" id="siteHeader">
-    <div class="container navbar">
-      <!-- Brand: Geometric Monogram C + Cyprien Cavoli -->
-      <a href="#top" class="nav-brand" aria-label="Cyprien Cavoli — Accueil" data-i18n-aria="nav.brandAria">
+  <!-- Signature Synchrotron Amber / Copper Background Canvas -->
+  <canvas class="beam-canvas" id="beamCanvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== FLOATING GLASS NAVBAR ==================== -->
+  <div class="nav-shell">
+    <header class="floating-nav" id="floatingNav">
+      <!-- Monogram C + Name -->
+      <a href="#/accueil" class="nav-brand" aria-label="Cyprien Cavoli — Accueil" data-i18n-aria="nav.brandAria">
         <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
           <defs>
-            <linearGradient id="navCGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38bdf8"/>
-              <stop offset="100%" stop-color="#0ea5e9"/>
+            <linearGradient id="navAmberC" x1="14" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="52%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#d97706"/>
             </linearGradient>
           </defs>
-          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0f1c" stroke="#38bdf8" stroke-opacity="0.36" stroke-width="2.2"/>
-          <path d="M44.5 21.5L38 15H25L17 23V41L25 49H38L44.5 42.5" stroke="url(#navCGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="46" cy="20" r="2.75" fill="#38bdf8"/>
-          <circle cx="46" cy="44" r="2.75" fill="#0ea5e9"/>
-          <circle cx="32" cy="32" r="2.8" fill="#38bdf8"/>
-          <line x1="35" y1="32" x2="47" y2="32" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#111115" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="2.2"/>
+          <path d="M44.5 21.5L38 15H25L17 23V41L25 49H38L44.5 42.5" stroke="url(#navAmberC)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="20" r="2.75" fill="#fbbf24"/>
+          <circle cx="46" cy="44" r="2.75" fill="#fb923c"/>
+          <circle cx="32" cy="32" r="2.8" fill="#f59e0b"/>
+          <line x1="35" y1="32" x2="47" y2="32" stroke="#fbbf24" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <span class="nav-brand-name">Cyprien Cavoli</span>
       </a>
 
-      <!-- Anchor Navigation -->
+      <!-- 7 Dedicated Route Tabs -->
       <nav aria-label="Navigation principale" data-i18n-aria="nav.mainNavAria">
         <ul class="nav-links">
-          <li><a href="#apropos" class="nav-link" data-section="apropos" data-i18n="nav.about">À propos</a></li>
-          <li><a href="#parcours" class="nav-link" data-section="parcours" data-i18n="nav.background">Parcours</a></li>
-          <li><a href="#projets" class="nav-link" data-section="projets" data-i18n="nav.projects">Projets</a></li>
-          <li><a href="#veille" class="nav-link" data-section="veille" data-i18n="nav.watch">Veille</a></li>
-          <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#/accueil" class="nav-link" data-nav-route="accueil" data-i18n="nav.accueil">Accueil</a></li>
+          <li><a href="#/parcours" class="nav-link" data-nav-route="parcours" data-i18n="nav.parcours">Parcours</a></li>
+          <li><a href="#/epsi" class="nav-link" data-nav-route="epsi" data-i18n="nav.epsi">EPSI</a></li>
+          <li><a href="#/esrf" class="nav-link" data-nav-route="esrf" data-i18n="nav.esrf">ESRF</a></li>
+          <li><a href="#/projets" class="nav-link" data-nav-route="projets" data-i18n="nav.projets">Projets</a></li>
+          <li><a href="#/veille" class="nav-link" data-nav-route="veille" data-i18n="nav.veille">Veille</a></li>
+          <li><a href="#/contact" class="nav-link" data-nav-route="contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
 
-      <!-- Quick Controls: CV, FR/EN, Theme, Mobile Hamburger -->
+      <!-- Controls: Command Palette Ctrl+K, FR/EN, Theme, Mobile Hamburger -->
       <div class="nav-actions">
-        <button type="button" class="btn btn-nav-cv" data-action="open-cv" data-i18n="nav.cv">CV</button>
+        <button
+          type="button"
+          class="cmd-trigger-btn"
+          id="paletteTriggerBtn"
+          data-action="open-palette"
+          aria-label="Ouvrir la palette de commandes (Ctrl+K)"
+          data-i18n-aria="nav.openPaletteAria"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span class="nav-cmd-label" data-i18n="nav.cmdLabel">Rechercher</span>
+          <kbd class="kbd-badge">Ctrl K</kbd>
+        </button>
 
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-option is-active" data-lang-choice="fr" aria-label="Français">FR</button>
@@ -115,466 +134,77 @@
           </svg>
         </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- ==================== MOBILE NAVIGATION DRAWER ==================== -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="mobile-drawer-panel">
       <nav aria-label="Navigation mobile" data-i18n-aria="nav.mobileNavAria">
         <ul class="mobile-nav-list">
-          <li><a href="#apropos" class="mobile-nav-link" data-section="apropos" data-i18n="nav.about">À propos</a></li>
-          <li><a href="#parcours" class="mobile-nav-link" data-section="parcours" data-i18n="nav.background">Parcours</a></li>
-          <li><a href="#projets" class="mobile-nav-link" data-section="projets" data-i18n="nav.projects">Projets</a></li>
-          <li><a href="#veille" class="mobile-nav-link" data-section="veille" data-i18n="nav.watch">Veille</a></li>
-          <li><a href="#contact" class="mobile-nav-link" data-section="contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#/accueil" class="mobile-nav-link" data-nav-route="accueil" data-i18n="nav.accueil">Accueil</a></li>
+          <li><a href="#/parcours" class="mobile-nav-link" data-nav-route="parcours" data-i18n="nav.parcours">Parcours</a></li>
+          <li><a href="#/epsi" class="mobile-nav-link" data-nav-route="epsi" data-i18n="nav.epsi">EPSI</a></li>
+          <li><a href="#/esrf" class="mobile-nav-link" data-nav-route="esrf" data-i18n="nav.esrf">ESRF</a></li>
+          <li><a href="#/projets" class="mobile-nav-link" data-nav-route="projets" data-i18n="nav.projets">Projets</a></li>
+          <li><a href="#/veille" class="mobile-nav-link" data-nav-route="veille" data-i18n="nav.veille">Veille</a></li>
+          <li><a href="#/contact" class="mobile-nav-link" data-nav-route="contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
       <div class="mobile-drawer-actions">
         <button type="button" class="btn btn-primary btn-sm" data-action="open-cv" data-close-drawer>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span data-i18n="contact.cvPreview">Prévisualiser le CV</span>
+          <span data-i18n="pdf.preview">Aperçu</span> CV (PDF)
         </button>
-        <a href="./assets/cv/cv-cyprien-cavoli.pdf" download="CV-Cyprien-Cavoli.pdf" data-cv-download class="btn btn-secondary btn-sm">
-          <span data-i18n="contact.cvDownload">Télécharger le CV (PDF)</span>
-        </a>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="open-palette" data-close-drawer>
+          Ctrl + K
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
-  <main id="mainContent">
-
-    <!-- ==================== B. HERO SECTION ==================== -->
-    <section class="hero" aria-label="Présentation">
-      <canvas class="hero-canvas" id="heroTopologyCanvas" aria-hidden="true"></canvas>
-
-      <div class="container hero-inner">
-        <!-- Hero Left Copy -->
-        <div class="hero-copy">
-          <div class="status-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.status">En alternance @ ESRF — Grenoble</span>
-          </div>
-
-          <h1 class="hero-name">Cyprien Cavoli</h1>
-
-          <p class="hero-role">
-            <span data-i18n="hero.roleMain">Technicien Réseau &amp; Alternant SysOps</span>
-            <span class="hero-role-accent" data-i18n="hero.roleAccent">— Futur Administrateur Systèmes, Réseaux &amp; Sécurité</span>
-          </p>
-
-          <p class="hero-subtitle" data-i18n="hero.subtitle">
-            Étudiant en Licence Professionnelle ASRBD (Bac+3) à l'EPSI Grenoble et alternant au sein de l'équipe réseau de l'ESRF (European Synchrotron Radiation Facility).
-          </p>
-
-          <div class="hero-cta-group">
-            <a href="#projets" class="btn btn-primary" id="heroCtaProjects">
-              <span data-i18n="hero.ctaProjects">Découvrir mes projets</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-
-            <button type="button" class="btn btn-secondary" id="heroCtaCv" data-action="open-cv">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span data-i18n="hero.ctaCv">Consulter / Télécharger mon CV</span>
-            </button>
-
-            <a href="#contact" class="btn btn-ghost" id="heroCtaContact">
-              <span data-i18n="hero.ctaContact">Me contacter</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Hero Right Interactive SysOps Terminal + Quick Telemetry -->
-        <div class="hero-visual">
-          <div class="terminal-window" aria-label="Terminal SysOps interactif" data-i18n-aria="nav.terminalAria">
-            <div class="terminal-header">
-              <div class="terminal-dots" aria-hidden="true">
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-                <span class="terminal-dot"></span>
-              </div>
-              <span class="terminal-title" data-i18n="hero.terminal.title">sysops@esrf-net — bash</span>
-              <span class="terminal-link-pill">
-                <span class="watch-feed-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.terminal.linkPill">LINK UP · 10GbE</span>
-              </span>
-            </div>
-
-            <div class="terminal-body" id="terminalOutput" role="log" aria-live="polite"></div>
-
-            <form class="terminal-input-row" id="terminalForm" autocomplete="off">
-              <label for="terminalInput" class="sr-only">Commande terminal</label>
-              <span class="term-prompt" aria-hidden="true">cyprien@esrf-net:~$</span>
-              <input
-                type="text"
-                id="terminalInput"
-                class="terminal-input"
-                spellcheck="false"
-                autocapitalize="off"
-                placeholder="help, skills, experience..."
-                data-i18n-placeholder="hero.terminal.placeholder"
-              >
-            </form>
-
-            <div class="terminal-chips" id="terminalChips">
-              <span class="terminal-chips-label" data-i18n="hero.terminal.quickLabel">Essayer :</span>
-              <button type="button" class="term-chip" data-term-cmd="whoami">whoami</button>
-              <button type="button" class="term-chip" data-term-cmd="skills">skills</button>
-              <button type="button" class="term-chip" data-term-cmd="experience">experience</button>
-              <button type="button" class="term-chip" data-term-cmd="contact">contact</button>
-              <button type="button" class="term-chip" data-term-cmd="help">help</button>
-            </div>
-          </div>
-
-          <div class="hero-telemetry">
-            <div class="telemetry-tile">
-              <span class="telemetry-label" data-i18n="hero.telemetry.orgLabel">Environnement</span>
-              <span class="telemetry-value" data-i18n="hero.telemetry.orgValue">ESRF Grenoble</span>
-              <span class="telemetry-sub" data-i18n="hero.telemetry.orgSub">Équipe Réseau</span>
-            </div>
-            <div class="telemetry-tile">
-              <span class="telemetry-label" data-i18n="hero.telemetry.degreeLabel">Formation</span>
-              <span class="telemetry-value" data-i18n="hero.telemetry.degreeValue">LP ASRBD (Bac+3)</span>
-              <span class="telemetry-sub" data-i18n="hero.telemetry.degreeSub">Parcours SysOps</span>
-            </div>
-            <div class="telemetry-tile">
-              <span class="telemetry-label" data-i18n="hero.telemetry.certsLabel">Certifications</span>
-              <span class="telemetry-value" data-i18n="hero.telemetry.certsValue">3× Cisco NetAcad</span>
-              <span class="telemetry-sub" data-i18n="hero.telemetry.certsSub">Réseau · Cyber · Python</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== C. À PROPOS, COMPÉTENCES & CERTIFICATIONS (BENTO) ==================== -->
-    <section class="section" id="apropos" data-reveal>
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-copy">
-            <span class="section-eyebrow" data-i18n="about.eyebrow">Profil &amp; Compétences</span>
-            <h2 class="section-title" data-i18n="about.title">À propos &amp; Stack Technique</h2>
-            <p class="section-desc" data-i18n="about.desc">
-              Une approche orientée fiabilité, sécurité et exploitation d'infrastructures critiques — du câblage datacenter jusqu'à l'automatisation SysOps.
-            </p>
-          </div>
-        </div>
-
-        <!-- Concise Positioning + Key Facts (Zero portrait/face) -->
-        <div class="about-lead-strip">
-          <div class="bento-card about-bio-card">
-            <p data-i18n-html="about.bio1"></p>
-            <p data-i18n-html="about.bio2"></p>
-          </div>
-          <div class="bento-card about-facts-card" id="aboutFactsGrid"></div>
-        </div>
-
-        <!-- Skills & Certifications Bento Grid (populated by js/app.js) -->
-        <div class="bento-grid" id="skillsBentoGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== D. PARCOURS : EXPÉRIENCES & FORMATIONS ==================== -->
-    <section class="section section-alt" id="parcours" data-reveal>
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-copy">
-            <span class="section-eyebrow" data-i18n="background.eyebrow">Trajectoire</span>
-            <h2 class="section-title" data-i18n="background.title">Parcours Professionnel &amp; Formations</h2>
-            <p class="section-desc" data-i18n="background.desc">
-              De mes premiers stages en administration réseau grand compte jusqu'à l'exploitation de l'infrastructure du synchrotron européen.
-            </p>
-          </div>
-
-          <div class="filter-bar" id="parcoursFilterBar" role="group" aria-label="Filtrer le parcours" data-i18n-aria="nav.filterParcoursAria"></div>
-        </div>
-
-        <div class="parcours-grid">
-          <div>
-            <h3 class="timeline-column-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-              <span data-i18n="background.expHeading">Expériences professionnelles</span>
-            </h3>
-            <ol class="timeline-list" id="experienceTimeline"></ol>
-          </div>
-
-          <div>
-            <h3 class="timeline-column-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
-              <span data-i18n="background.eduHeading">Diplômes &amp; Formations</span>
-            </h3>
-            <ol class="timeline-list" id="educationTimeline"></ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== E. PROJETS & RÉALISATIONS ==================== -->
-    <section class="section" id="projets" data-reveal>
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-copy">
-            <span class="section-eyebrow" data-i18n="projects.eyebrow">Réalisations techniques</span>
-            <h2 class="section-title" data-i18n="projects.title">Projets &amp; Architectures</h2>
-            <p class="section-desc" data-i18n="projects.desc">
-              Projets concrets en réseaux, systèmes, sécurité et automatisation — sélectionnez une carte pour consulter son architecture détaillée.
-            </p>
-          </div>
-
-          <div class="filter-bar" id="projectsFilterBar" role="group" aria-label="Filtrer les projets" data-i18n-aria="nav.filterProjectsAria"></div>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== F. VEILLE TECHNOLOGIQUE ==================== -->
-    <section class="section section-alt" id="veille" data-reveal>
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-copy">
-            <span class="section-eyebrow" data-i18n="watch.eyebrow">Monitoring continu</span>
-            <h2 class="section-title" data-i18n="watch.title">Veille Technologique</h2>
-            <p class="section-desc" data-i18n="watch.desc">
-              Tableau de bord synthétique de mes axes de veille actifs pour anticiper les vulnérabilités et suivre l'évolution des infrastructures modernes.
-            </p>
-          </div>
-        </div>
-
-        <div class="watch-grid" id="watchGrid"></div>
-
-        <div class="watch-pipeline">
-          <span class="watch-pipeline-label" data-i18n="watch.pipelineLabel">Workflow de veille</span>
-          <div class="watch-pipeline-steps" id="watchPipelineSteps"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== G. CV INTERACTIF & CONTACT ==================== -->
-    <section class="section" id="contact" data-reveal>
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-copy">
-            <span class="section-eyebrow" data-i18n="contact.eyebrow">CV &amp; Contact</span>
-            <h2 class="section-title" data-i18n="contact.title">Échangeons sur vos projets</h2>
-            <p class="section-desc" data-i18n="contact.desc">
-              Disponible pour échanger autour des métiers SysOps, infrastructures réseaux ou opportunités à l'horizon 2027.
-            </p>
-          </div>
-        </div>
-
-        <!-- Interactive CV Showcase Banner -->
-        <div class="cv-showcase">
-          <div class="cv-showcase-copy">
-            <h3 data-i18n="contact.cvTitle">Curriculum Vitæ — Cyprien Cavoli</h3>
-            <p data-i18n="contact.cvSubtitle">Consultez mon CV directement sur la page ou téléchargez la version PDF prête à imprimer.</p>
-          </div>
-          <div class="cv-showcase-actions">
-            <button type="button" class="btn btn-primary" id="cvPreviewBtn" data-action="open-cv">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span data-i18n="contact.cvPreview">Prévisualiser le CV</span>
-            </button>
-            <a href="./assets/cv/cv-cyprien-cavoli.pdf" download="CV-Cyprien-Cavoli.pdf" data-cv-download class="btn btn-secondary" id="cvDownloadBtn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="contact.cvDownload">Télécharger le CV (PDF)</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Direct Cards + Contact Form -->
-        <div class="contact-grid">
-          <div class="contact-cards-stack">
-            <!-- Email + Copy Button -->
-            <div class="contact-card">
-              <div class="contact-card-left">
-                <div class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-                </div>
-                <div>
-                  <div class="contact-card-label" data-i18n="contact.cards.emailLabel">E-mail direct</div>
-                  <a href="mailto:cyprien.cavoli@gmail.com" class="contact-card-value">cyprien.cavoli@gmail.com</a>
-                </div>
-              </div>
-              <div class="contact-card-actions">
-                <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn" data-action="copy-email">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span data-i18n="contact.cards.copyBtn">Copier l'adresse</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- LinkedIn -->
-            <div class="contact-card">
-              <div class="contact-card-left">
-                <div class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                </div>
-                <div>
-                  <div class="contact-card-label" data-i18n="contact.cards.linkedinLabel">Réseau professionnel</div>
-                  <div class="contact-card-value">linkedin.com/in/cyprien-cavoli</div>
-                </div>
-              </div>
-              <div class="contact-card-actions">
-                <a href="https://www.linkedin.com/in/cyprien-cavoli/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
-                  <span data-i18n="contact.cards.openLink">Ouvrir</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- GitHub -->
-            <div class="contact-card">
-              <div class="contact-card-left">
-                <div class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                </div>
-                <div>
-                  <div class="contact-card-label" data-i18n="contact.cards.githubLabel">Code &amp; Dépôts</div>
-                  <div class="contact-card-value">github.com/cypriencav</div>
-                </div>
-              </div>
-              <div class="contact-card-actions">
-                <a href="https://github.com/cypriencav" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
-                  <span data-i18n="contact.cards.openLink">Ouvrir</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </a>
-              </div>
-            </div>
-
-            <!-- Location & Mobility -->
-            <div class="contact-card">
-              <div class="contact-card-left">
-                <div class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
-                <div>
-                  <div class="contact-card-label" data-i18n="contact.cards.locationLabel">Localisation &amp; Mobilité</div>
-                  <div class="contact-card-value" data-i18n="contact.cards.locationValue">Grenoble, France</div>
-                  <div class="contact-card-sub" data-i18n="contact.cards.locationSub">Mobilité : Transports en commun — Présentiel ou Télétravail</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Serverless Contact Form -->
-          <div class="contact-form-card">
-            <h3 class="contact-form-title" data-i18n="contact.form.title">Envoyer un message</h3>
-            <p class="contact-form-subtitle" data-i18n="contact.form.subtitle">
-              Réponse rapide assurée pour toute prise de contact professionnelle ou technique.
-            </p>
-
-            <form id="contactForm" novalidate>
-              <!-- Honeypot anti-spam -->
-              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
-
-              <div class="form-grid">
-                <div class="form-group">
-                  <label class="form-label" for="contactName" data-i18n="contact.form.nameLabel">Nom complet</label>
-                  <input
-                    type="text"
-                    id="contactName"
-                    name="name"
-                    class="form-control"
-                    required
-                    placeholder="Jean Dupont"
-                    data-i18n-placeholder="contact.form.namePlaceholder"
-                  >
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="contactEmail" data-i18n="contact.form.emailLabel">Adresse e-mail</label>
-                  <input
-                    type="email"
-                    id="contactEmail"
-                    name="email"
-                    class="form-control"
-                    required
-                    placeholder="jean.dupont@entreprise.fr"
-                    data-i18n-placeholder="contact.form.emailPlaceholder"
-                  >
-                </div>
-
-                <div class="form-group is-full">
-                  <label class="form-label" for="contactSubject" data-i18n="contact.form.subjectLabel">Sujet</label>
-                  <input
-                    type="text"
-                    id="contactSubject"
-                    name="subject"
-                    class="form-control"
-                    required
-                    placeholder="Opportunité SysOps / Question technique"
-                    data-i18n-placeholder="contact.form.subjectPlaceholder"
-                  >
-                </div>
-
-                <div class="form-group is-full">
-                  <label class="form-label" for="contactMessage" data-i18n="contact.form.messageLabel">Message</label>
-                  <textarea
-                    id="contactMessage"
-                    name="message"
-                    class="form-control"
-                    required
-                    placeholder="Bonjour Cyprien, je vous contacte au sujet de..."
-                    data-i18n-placeholder="contact.form.messagePlaceholder"
-                  ></textarea>
-                </div>
-              </div>
-
-              <div class="form-footer">
-                <span class="form-note" id="contactFormNote"></span>
-                <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                  <span data-i18n="contact.form.submitBtn">Envoyer le message</span>
-                </button>
-              </div>
-
-              <div class="form-status" id="contactFormStatus" role="status" aria-live="polite"></div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+  <!-- ==================== SPA VIEW MOUNT POINT ==================== -->
+  <main class="app-main" id="appView" tabindex="-1"></main>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
         <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0f1c" stroke="#38bdf8" stroke-opacity="0.34" stroke-width="2.2"/>
-          <path d="M44.5 21.5L38 15H25L17 23V41L25 49H38L44.5 42.5" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="46" cy="20" r="2.75" fill="#38bdf8"/>
-          <circle cx="46" cy="44" r="2.75" fill="#0ea5e9"/>
-          <circle cx="32" cy="32" r="2.8" fill="#38bdf8"/>
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#111115" stroke="#f59e0b" stroke-opacity="0.38" stroke-width="2.2"/>
+          <path d="M44.5 21.5L38 15H25L17 23V41L25 49H38L44.5 42.5" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="20" r="2.75" fill="#fbbf24"/>
+          <circle cx="46" cy="44" r="2.75" fill="#fb923c"/>
+          <circle cx="32" cy="32" r="2.8" fill="#f59e0b"/>
         </svg>
         <div>
-          <div style="font-weight:700; font-size:0.94rem;">Cyprien Cavoli</div>
-          <div class="footer-meta" data-i18n="footer.role">Technicien Réseau &amp; Alternant SysOps · Grenoble</div>
+          <div style="font-weight:700; font-size:0.92rem;">Cyprien Cavoli</div>
+          <div class="footer-meta" data-i18n="footer.role">Technicien Réseau @ ESRF · LP ASRBD EPSI Grenoble</div>
         </div>
       </div>
 
       <div class="footer-links">
-        <a href="#apropos" data-i18n="nav.about">À propos</a>
-        <a href="#parcours" data-i18n="nav.background">Parcours</a>
-        <a href="#projets" data-i18n="nav.projects">Projets</a>
-        <a href="#veille" data-i18n="nav.watch">Veille</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <a href="#/accueil" data-i18n="nav.accueil">Accueil</a>
+        <a href="#/parcours" data-i18n="nav.parcours">Parcours</a>
+        <a href="#/epsi" data-i18n="nav.epsi">EPSI</a>
+        <a href="#/esrf" data-i18n="nav.esrf">ESRF</a>
+        <a href="#/projets" data-i18n="nav.projets">Projets</a>
+        <a href="#/veille" data-i18n="nav.veille">Veille</a>
+        <a href="#/contact" data-i18n="nav.contact">Contact</a>
       </div>
 
       <div>
         <div class="footer-status">
-          <span class="watch-feed-dot" aria-hidden="true"></span>
+          <span class="status-dot-ok" aria-hidden="true"></span>
           <span data-i18n="footer.status">SYS.STATUS: ONLINE · GRENOBLE_FR</span>
         </div>
-        <div class="footer-meta" style="margin-top:0.25rem; font-size:0.78rem;" data-i18n="footer.rights">
+        <div class="footer-meta" style="margin-top:0.2rem; font-size:0.76rem;" data-i18n="footer.rights">
           © 2026 Cyprien Cavoli. Tous droits réservés.
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL : DÉTAILS DU PROJET ==================== -->
+  <!-- ==================== MODAL : DOCUMENTATION PROJET (À ONGLETS) ==================== -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -586,15 +216,16 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
+      <div class="modal-tabs" id="projectModalTabs" role="tablist"></div>
       <div class="modal-body" id="projectModalBody"></div>
       <div class="modal-footer">
-        <div id="projectModalActions"></div>
-        <button type="button" class="btn btn-secondary btn-sm" data-close-project-modal data-i18n="modal.close">Fermer</button>
+        <div id="projectModalActions" style="display:flex; gap:0.5rem; flex-wrap:wrap;"></div>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-project-modal data-i18n="pdf.close">Fermer</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL : VISIONNEUSE PDF (CV / CERTIFS / RAPPORTS) ==================== -->
+  <!-- ==================== MODAL : VISIONNEUSE PDF MODERNISÉE ==================== -->
   <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-pdf-dialog">
       <div class="modal-header">
@@ -604,11 +235,11 @@
         <div class="modal-header-actions">
           <a href="#" id="pdfNewTabLink" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            <span class="btn-label-hide-sm" data-i18n="modal.openNewTab">Nouvel onglet</span>
+            <span class="btn-label-hide-sm" data-i18n="pdf.openNewTab">Nouvel onglet</span>
           </a>
           <a href="#" id="pdfDownloadLink" download class="btn btn-primary btn-sm">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span class="btn-label-hide-sm" data-i18n="modal.downloadPdf">Télécharger PDF</span>
+            <span class="btn-label-hide-sm" data-i18n="pdf.download">Télécharger</span>
           </a>
           <button type="button" class="modal-close" data-close-pdf-modal aria-label="Fermer">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -617,11 +248,53 @@
       </div>
 
       <div class="modal-pdf-body">
-        <iframe id="pdfModalFrame" class="modal-pdf-frame" title="Visionneuse PDF"></iframe>
-        <div class="modal-pdf-fallback">
-          <span data-i18n="modal.pdfFallbackText">Si le PDF ne s'affiche pas sur votre navigateur mobile, utilisez le téléchargement direct.</span>
-          <a href="#" id="pdfFallbackDownload" download class="btn btn-secondary btn-sm" data-i18n="modal.downloadPdf">Télécharger PDF</a>
+        <div class="pdf-loader" id="pdfModalLoader">
+          <span class="pdf-spinner" aria-hidden="true"></span>
+          <span data-i18n="pdf.loading">Chargement du document PDF…</span>
         </div>
+
+        <iframe id="pdfModalFrame" class="modal-pdf-frame" title="Visionneuse PDF"></iframe>
+
+        <!-- Smart Mobile PDF Panel -->
+        <div class="pdf-mobile-card" id="pdfMobileCard">
+          <div class="pdf-thumb" aria-hidden="true" style="width:74px; height:92px;">
+            <div class="pdf-thumb-lines"><span></span><span></span><span></span></div>
+            <span class="pdf-thumb-tag">PDF</span>
+          </div>
+          <p class="page-desc" style="max-width:38ch; font-size:0.9rem;" data-i18n="pdf.mobileNotice">
+            Sur navigateur mobile, l'affichage direct en plein écran offre une lecture nettement plus fluide qu'un cadre intégré.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:center;">
+            <a href="#" id="pdfMobileOpenLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="pdf.mobileOpenFull">Ouvrir en plein écran</a>
+            <a href="#" id="pdfMobileDownloadLink" download class="btn btn-secondary" data-i18n="pdf.download">Télécharger</a>
+          </div>
+          <button type="button" id="pdfMobileTryInline" class="btn btn-ghost btn-sm" data-i18n="pdf.mobileTryInline">
+            Essayer l’aperçu intégré
+          </button>
+        </div>
+
+        <div class="modal-pdf-fallback">
+          <span data-i18n="pdf.fallbackHint">Problème d'affichage ? Ouvrez le document dans un nouvel onglet ou téléchargez-le.</span>
+          <a href="#" id="pdfFallbackDownload" download class="btn btn-secondary btn-sm" data-i18n="pdf.download">Télécharger</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PALETTE DE COMMANDES (Ctrl + K) ==================== -->
+  <div class="palette-backdrop" id="commandPalette" role="dialog" aria-modal="true" aria-label="Command Palette" aria-hidden="true">
+    <div class="palette-dialog">
+      <div class="palette-search-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="paletteInput" class="palette-input" autocomplete="off" spellcheck="false" placeholder="Aller à une page, ouvrir un PDF, lancer une commande…">
+        <kbd class="kbd-badge">ESC</kbd>
+      </div>
+      <div class="palette-list" id="paletteList" role="listbox"></div>
+      <div class="palette-footer">
+        <span data-i18n="palette.footerNav">↑↓ Naviguer · ↵ Valider · Esc Fermer</span>
+        <span data-i18n="palette.footerBrand">Palette rapide</span>
       </div>
     </div>
   </div>

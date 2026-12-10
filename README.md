@@ -1,39 +1,26 @@
-# Portfolio — Cyprien Cavoli
+# Portfolio V2 — Cyprien Cavoli
 
-Portfolio professionnel moderne dédié aux infrastructures réseaux, systèmes, sécurité et automatisation SysOps.  
+Application web **multi-pages** (SPA hash-routed zéro-build) dédiée à mon parcours, ma formation à l'**EPSI Grenoble**, mon alternance **IT Network à l'ESRF**, mes projets techniques et ma veille technologique.  
 En ligne sur GitHub Pages : **https://cypriencav.github.io/portfolio/**
 
-## Architecture
+## Routes disponibles (7 pages distinctes)
 
-Architecture statique **zéro-build** (HTML5 sémantique, CSS modulaire avec variables de thème, JavaScript ES Modules) conçue pour un déploiement immédiat et fiable sur GitHub Pages (`/portfolio/`), sans aucune dépendance CDN bloquante ni erreur de routage.
+- `#/accueil` — Hero, terminal SysOps interactif, chiffres clés et accès directs
+- `#/parcours` — Expériences filtrables (`Tout` / `IT & Réseau`), formations, Bento compétences & 3 certificats Cisco PDF
+- `#/epsi` — Présentation de l'EPSI Grenoble, Licence Pro ASRBD SysOps (RNCP 41996) et feuille de route vers le Master Bac+5
+- `#/esrf` — Présentation du Synchrotron Européen et mise en scène interactive des 8 missions IT Network
+- `#/projets` — 5 projets techniques (documentation à onglets EPSI Bot & SpaceFarm + Boîtes à PDF GSB/Python/Excel) et 3 projets à venir
+- `#/veille` — Tableau de bord de veille technologique (CERT-FR/ANSSI, Réseaux HA/Fibre, Virtualisation/SysOps)
+- `#/contact` — Boîte à PDF du CV, accès directs avec copie d'e-mail et formulaire Web3Forms (fallback `mailto:`)
 
-```text
-portfolio/
-├── index.html                   # Page principale sémantique & responsive
-├── 404.html                     # Redirection douce vers /portfolio/
-├── favicon.svg                  # Monogramme géométrique « C »
-├── .nojekyll                    # Désactive le pré-traitement Jekyll sur GitHub Pages
-├── css/
-│   ├── tokens.css               # Design tokens (Dark Mode par défaut + Light Mode)
-│   ├── base.css                 # Reset, typographie, accessibilité, animations
-│   ├── layout.css               # Navbar sticky, grilles Bento, timelines, footer
-│   └── components.css           # Terminal, cartes, filtres, modales, formulaire, toast
-├── js/
-│   ├── config.js                # Configuration centralisée (CV, liens, clé Web3Forms/Formspree)
-│   ├── i18n.js                  # Traductions complètes FR / EN
-│   ├── data.js                  # Données bilingues (compétences, certifs, parcours, projets, veille)
-│   ├── topology.js              # Canvas topologique réseau léger en arrière-plan
-│   ├── terminal.js              # Mini-terminal SysOps interactif
-│   └── app.js                   # Contrôleur principal (thème, langue, modales, formulaire)
-└── assets/
-    ├── cv/
-    │   └── cv-cyprien-cavoli.pdf
-    ├── certifications/          # 3 certificats officiels Cisco NetAcad
-    └── projets/                 # Rapports techniques PDF des projets
-```
+## Architecture technique
 
-## Finaliser la mise en ligne
+- **Zéro-build natif GitHub Pages** (HTML5 + CSS modulaire + JS ES Modules, chemins relatifs `./`, `.nojekyll`, `404.html`).
+- **Direction artistique** : Noir profond Carbone (`#09090b`) & Ambre / Cuivre lumineux (`#f59e0b`, `#fb923c`) par défaut + Mode Clair soigné.
+- **Navigation & Ergonomie** : Floating Glass Navbar, Palette de commandes rapide **`Ctrl + K` / `⌘ + K`**, navigation guidée *« Page suivante → »*, bilingue **FR / EN** instantané.
+- **Animations** : Canvas signature *« Faisceau Ambre & Cuivre »*, Spotlight curseur sur les cartes Bento, micro-interactions Tilt 3D, transitions de pages et cascade *stagger* (avec support `prefers-reduced-motion`).
 
-1. **Mettre à jour votre CV PDF** : remplacez le fichier [`assets/cv/cv-cyprien-cavoli.pdf`](assets/cv/cv-cyprien-cavoli.pdf) par votre dernière version (en conservant exactement ce nom de fichier).
-2. **Activer l'envoi direct du formulaire de contact** : ouvrez [`js/config.js`](js/config.js) et remplacez `accessKey: 'YOUR_ACCESS_KEY'` par votre clé [Web3Forms](https://web3forms.com/) (ou passez `provider: 'formspree'` avec votre ID [Formspree](https://formspree.io/)). Tant que la clé n'est pas renseignée, le formulaire bascule automatiquement vers un e-mail `mailto:` pré-rempli.
-3. **Compléter les projets à venir (2026–2027)** : mettez simplement à jour les entrées correspondantes dans [`js/data.js`](js/data.js).
+## Configuration rapide
+
+1. **CV PDF** : remplacer [`assets/cv/cv-cyprien-cavoli.pdf`](assets/cv/cv-cyprien-cavoli.pdf).
+2. **Formulaire de contact Web3Forms / Formspree** : coller votre clé API dans [`js/config.js`](js/config.js) (`accessKey: 'YOUR_ACCESS_KEY'`).
