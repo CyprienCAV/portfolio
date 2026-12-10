@@ -1,0 +1,144 @@
+/* ==========================================================================
+   DESIGN TOKENS — Cyprien Cavoli Portfolio (SysOps / Linear-Vercel Aesthetic)
+   Dark Mode is the default. Light Mode is toggled via [data-theme="light"].
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core Backgrounds */
+  --bg-primary: #060913;
+  --bg-secondary: #0a0f1c;
+  --bg-elevated: #0e1628;
+  --bg-card: rgba(12, 19, 34, 0.74);
+  --bg-card-hover: rgba(16, 26, 46, 0.88);
+  --bg-glass: rgba(6, 9, 19, 0.78);
+  --bg-input: rgba(10, 15, 28, 0.9);
+  --bg-tag: rgba(148, 163, 184, 0.08);
+  --bg-tag-hover: rgba(56, 189, 248, 0.14);
+
+  /* Typography Colors */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #060913;
+
+  /* Brand Accents — Electric Sky & Cyan (No violet/purple) */
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.10);
+  --accent-softer: rgba(56, 189, 248, 0.05);
+  --accent-border: rgba(56, 189, 248, 0.30);
+
+  /* System Status Colors */
+  --status-ok: #10b981;
+  --status-ok-bg: rgba(16, 185, 129, 0.12);
+  --status-ok-border: rgba(16, 185, 129, 0.28);
+  --status-warn: #f59e0b;
+  --status-warn-bg: rgba(245, 158, 11, 0.12);
+  --status-err: #ef4444;
+  --status-err-bg: rgba(239, 68, 68, 0.12);
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-dashed: rgba(56, 189, 248, 0.32);
+
+  /* Elevation & Specular Depth */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ambient-glow: radial-gradient(60% 45% at 50% 0%, rgba(14, 165, 233, 0.14) 0%, rgba(6, 9, 19, 0) 100%);
+
+  /* Terminal Surface (Always dark-slate for crisp terminal readability) */
+  --term-bg: #080d1a;
+  --term-header: #0d1527;
+  --term-border: rgba(255, 255, 255, 0.10);
+  --term-text: #e2e8f0;
+  --term-muted: #94a3b8;
+  --term-prompt: #38bdf8;
+  --term-success: #34d399;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Core Backgrounds */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: #ffffff;
+  --bg-glass: rgba(248, 250, 252, 0.86);
+  --bg-input: #ffffff;
+  --bg-tag: rgba(15, 23, 42, 0.05);
+  --bg-tag-hover: rgba(2, 132, 199, 0.10);
+
+  /* Typography Colors */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Brand Accents — High-Contrast Architectural Blue */
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-hover: #0ea5e9;
+  --accent-soft: rgba(2, 132, 199, 0.09);
+  --accent-softer: rgba(2, 132, 199, 0.04);
+  --accent-border: rgba(2, 132, 199, 0.30);
+
+  /* System Status Colors */
+  --status-ok: #059669;
+  --status-ok-bg: rgba(5, 150, 105, 0.10);
+  --status-ok-border: rgba(5, 150, 105, 0.25);
+  --status-warn: #d97706;
+  --status-warn-bg: rgba(217, 119, 6, 0.10);
+  --status-err: #dc2626;
+  --status-err-bg: rgba(220, 38, 38, 0.10);
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-medium: rgba(15, 23, 42, 0.16);
+  --border-dashed: rgba(2, 132, 199, 0.38);
+
+  /* Elevation & Specular Depth */
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+  --card-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ambient-glow: radial-gradient(60% 45% at 50% 0%, rgba(14, 165, 233, 0.09) 0%, rgba(248, 250, 252, 0) 100%);
+
+  /* Terminal stays high-craft dark obsidian in Light mode for iconic contrast */
+  --term-bg: #0b1222;
+  --term-header: #111b31;
+  --term-border: rgba(15, 23, 42, 0.16);
+  --term-text: #e2e8f0;
+  --term-muted: #94a3b8;
+  --term-prompt: #38bdf8;
+  --term-success: #34d399;
+}
+
+/* Shared Design Scales */
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --nav-height: 68px;
+  --container-max: 1220px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 160ms var(--ease-out);
+  --t-base: 240ms var(--ease-out);
+  --t-slow: 420ms var(--ease-out);
+}
