@@ -1,0 +1,998 @@
+/* ==========================================================================
+   V3 COMPONENTS & LIVING UI STYLES
+   Custom PDF.js Reader, Real Thumbnails, Draw.io ESRF Diagram, Live CERT-FR
+   & GitHub Cards, Skill Maturity Badges, Recruiter 30s Mode, CIDR Calculator,
+   QR Modal, Diagnostic 404, Easter Egg HUD & Footer Telemetry Bar
+   ========================================================================== */
+
+/* ---------- Navbar Recruiter « Synthèse 30s » Trigger ---------- */
+.recruiter-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  height: 36px;
+  padding-inline: 0.72rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-light);
+  font-size: 0.77rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all var(--t-fast);
+}
+
+[data-theme="light"] .recruiter-nav-btn {
+  color: var(--accent);
+}
+
+.recruiter-nav-btn:hover {
+  background: var(--accent-gradient);
+  color: var(--text-inverse);
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+.recruiter-nav-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.recruiter-nav-btn .recruiter-btn-compact {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  .recruiter-nav-btn .recruiter-btn-full {
+    display: none;
+  }
+  .recruiter-nav-btn .recruiter-btn-compact {
+    display: inline;
+  }
+}
+
+@media (max-width: 720px) {
+  .recruiter-nav-btn {
+    display: none;
+  }
+}
+
+/* ---------- Upgraded Boîte à PDF with Real PDF.js Page-1 Thumbnail ---------- */
+.pdf-thumb-stage {
+  position: relative;
+  width: 74px;
+  height: 98px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-secondary) 100%);
+  border: 1px solid var(--accent-border);
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-thumb-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: #ffffff;
+}
+
+.pdf-box.is-thumb-ready .pdf-thumb-canvas {
+  opacity: 1;
+}
+
+.pdf-thumb-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    var(--bg-elevated) 20%,
+    var(--accent-soft) 48%,
+    var(--bg-elevated) 76%
+  );
+  background-size: 220% 100%;
+  animation: skeletonShimmer 1.45s linear infinite;
+  transition: opacity 0.25s ease;
+}
+
+@keyframes skeletonShimmer {
+  to { background-position: -220% 0; }
+}
+
+.pdf-box.is-thumb-ready .pdf-thumb-skeleton,
+.pdf-box.is-thumb-fallback .pdf-thumb-skeleton {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pdf-thumb-vector {
+  position: absolute;
+  inset: 0;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.pdf-box.is-thumb-fallback .pdf-thumb-vector {
+  opacity: 1;
+}
+
+.pdf-thumb-pages-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  padding: 0.12rem 0.32rem;
+  border-radius: 4px;
+  background: rgba(9, 9, 11, 0.86);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* ---------- 100% Custom PDF.js Modal Reader ---------- */
+.pdf-custom-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.85rem;
+  padding: 0.72rem 1.15rem;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.pdf-tb-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.pdf-tb-btn {
+  height: 32px;
+  min-width: 32px;
+  padding-inline: 0.55rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+
+.pdf-tb-btn:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  color: var(--accent-light);
+  background: var(--accent-soft);
+}
+
+[data-theme="light"] .pdf-tb-btn:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.pdf-tb-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.pdf-tb-readout {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  padding-inline: 0.45rem;
+  min-width: 58px;
+  text-align: center;
+}
+
+.pdf-reader-layout {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #101014;
+}
+
+[data-theme="light"] .pdf-reader-layout {
+  background: #e7e5e4;
+}
+
+.pdf-thumbs-rail {
+  width: 126px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  padding: 0.75rem 0.65rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pdf-thumbs-rail.is-hidden {
+  display: none;
+}
+
+.pdf-rail-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.pdf-rail-thumb.is-active,
+.pdf-rail-thumb:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pdf-rail-canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.pdf-rail-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.pdf-canvas-stage {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.pdf-main-canvas {
+  border-radius: 8px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
+  background: #ffffff;
+  max-width: none;
+}
+
+.pdf-offline-fallback {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.25rem 1.5rem;
+  gap: 1rem;
+  background: var(--bg-secondary);
+}
+
+.pdf-offline-fallback.is-visible {
+  display: flex;
+}
+
+@media (max-width: 720px) {
+  .pdf-reader-layout {
+    flex-direction: column-reverse;
+  }
+
+  .pdf-thumbs-rail {
+    width: 100%;
+    height: 92px;
+    border-right: none;
+    border-top: 1px solid var(--border-subtle);
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .pdf-rail-thumb {
+    width: 62px;
+    flex-shrink: 0;
+  }
+
+  .pdf-canvas-stage {
+    padding: 0.75rem;
+  }
+}
+
+/* ---------- Interactive Draw.io ESRF Network Architecture Diagram ---------- */
+.dio-shell {
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-inset), var(--shadow-md);
+  overflow: hidden;
+}
+
+.dio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.15rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dio-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dio-toolbar-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dio-toolbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dio-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+  min-height: 440px;
+}
+
+.dio-viewport {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  cursor: grab;
+  touch-action: none;
+  min-height: 360px;
+}
+
+.dio-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.dio-svg {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  display: block;
+}
+
+.dio-zone {
+  fill: var(--accent-softer);
+  stroke: var(--accent-border);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 5;
+}
+
+.dio-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+.dio-box {
+  fill: var(--bg-elevated);
+  stroke: var(--border-medium);
+  stroke-width: 1.5;
+  transition: stroke 0.2s ease, filter 0.2s ease;
+}
+
+.dio-box-bar {
+  fill: var(--accent);
+  opacity: 0.82;
+}
+
+.dio-node-optic .dio-box-bar { fill: var(--accent-copper); }
+.dio-node-ops .dio-box-bar { fill: var(--status-ok); }
+.dio-node-tools .dio-box-bar { fill: var(--accent-light); }
+
+.dio-title {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--text-primary);
+}
+
+.dio-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--text-secondary);
+}
+
+.dio-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.dio-node:hover .dio-box,
+.dio-node.is-selected .dio-box,
+.dio-node:focus-visible .dio-box {
+  stroke: var(--accent-light);
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.35));
+}
+
+.dio-edge-path {
+  fill: none;
+  stroke: var(--border-medium);
+  stroke-width: 2;
+  transition: stroke 0.22s ease, stroke-width 0.22s ease;
+}
+
+.dio-edge.is-linked .dio-edge-path {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+
+.dio-edge-pulse {
+  fill: none;
+  stroke: var(--accent-light);
+  stroke-width: 2.6;
+  stroke-dasharray: 10 92;
+  stroke-linecap: round;
+  opacity: 0.45;
+  animation: fiberFlow 2.6s linear infinite;
+}
+
+.dio-edge.is-linked .dio-edge-pulse {
+  opacity: 1;
+  stroke-width: 3.2;
+}
+
+@keyframes fiberFlow {
+  from { stroke-dashoffset: 102; }
+  to { stroke-dashoffset: 0; }
+}
+
+.dio-pan-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  background: var(--bg-glass);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  pointer-events: none;
+}
+
+.dio-inspector {
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dio-inspector-title {
+  font-size: 1.06rem;
+  font-weight: 750;
+  color: var(--text-primary);
+  margin: 0.5rem 0 0.2rem;
+}
+
+.dio-inspector-sub {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-light);
+}
+
+[data-theme="light"] .dio-inspector-sub {
+  color: var(--accent);
+}
+
+.dio-inspector-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-y: auto;
+}
+
+.dio-inspector-mission {
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.dio-inspector-m-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.42rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.mission-card.is-highlighted {
+  border-color: var(--accent-light) !important;
+  box-shadow: 0 0 0 2px var(--accent-soft), 0 0 34px rgba(245, 158, 11, 0.28) !important;
+}
+
+@media (max-width: 980px) {
+  .dio-workspace {
+    grid-template-columns: 1fr;
+  }
+  .dio-inspector {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+/* ---------- Realistic Skill Maturity Badges (Zero % Bars) ---------- */
+.skill-item-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-tag);
+  border: 1px solid var(--border-subtle);
+  padding: 0.32rem 0.62rem;
+  border-radius: var(--radius-xs);
+  transition: border-color var(--t-fast), background-color var(--t-fast), transform var(--t-fast);
+}
+
+.skill-item-chip:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+.level-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.skill-item-chip.level-prod {
+  border-color: rgba(245, 158, 11, 0.34);
+  background: rgba(245, 158, 11, 0.095);
+}
+
+.skill-item-chip.level-prod .level-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+}
+
+.skill-item-chip.level-proj {
+  border-color: rgba(251, 146, 60, 0.26);
+  background: rgba(251, 146, 60, 0.065);
+}
+
+.skill-item-chip.level-proj .level-dot {
+  background: var(--accent-copper);
+}
+
+.skill-item-chip.level-master {
+  border-style: dashed;
+  border-color: var(--border-dashed);
+  background: transparent;
+}
+
+.skill-item-chip.level-master .level-dot {
+  background: transparent;
+  border: 1.5px solid var(--accent-light);
+}
+
+.skill-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-bottom: 1.15rem;
+}
+
+/* ---------- Live CERT-FR Feed (#/veille) ---------- */
+.certfr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.certfr-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-inset), var(--shadow-sm);
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+
+.certfr-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.certfr-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+}
+
+.certfr-type {
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+}
+
+.certfr-type.is-alert {
+  background: var(--status-err-bg);
+  color: var(--status-err);
+  border: 1px solid rgba(244, 63, 94, 0.34);
+}
+
+.certfr-type.is-avis {
+  background: var(--accent-soft);
+  color: var(--accent-light);
+  border: 1px solid var(--accent-border);
+}
+
+[data-theme="light"] .certfr-type.is-avis {
+  color: var(--accent);
+}
+
+.certfr-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.38;
+}
+
+.certfr-summary {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.54;
+}
+
+.certfr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-light);
+  width: fit-content;
+}
+
+.certfr-link svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.certfr-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-theme="light"] .certfr-link {
+  color: var(--accent);
+}
+
+@media (max-width: 1020px) {
+  .certfr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .certfr-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Live GitHub Activity Card (#/projets) ---------- */
+.gh-card {
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-inset), var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.gh-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.gh-stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.gh-stat-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tag);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.gh-lang-bar {
+  display: flex;
+  height: 8px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--bg-tag);
+  gap: 2px;
+}
+
+.gh-repos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.gh-repo-tile {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color var(--t-fast);
+}
+
+.gh-repo-tile:hover {
+  border-color: var(--accent-border);
+}
+
+@media (max-width: 680px) {
+  .gh-repos-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Recruiter Mode « Synthèse 30s » Modal ---------- */
+.recruiter-dialog {
+  max-width: 820px;
+}
+
+.recruiter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.recruiter-box {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.recruiter-box.is-full {
+  grid-column: 1 / -1;
+}
+
+.recruiter-skills-list {
+  margin-top: 0.35rem;
+  columns: 2;
+  column-gap: 1.5rem;
+}
+
+.recruiter-skills-list li {
+  break-inside: avoid;
+}
+
+@media (max-width: 680px) {
+  .recruiter-grid { grid-template-columns: 1fr; }
+  .recruiter-skills-list { columns: 1; }
+}
+
+/* ---------- CIDR Calculator Modal & QR Share Modal ---------- */
+.cidr-input-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.cidr-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.cidr-cell {
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.cidr-cell-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.18rem;
+}
+
+.cidr-cell-val {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.qr-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.qr-frame {
+  padding: 14px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2px solid var(--accent-border);
+  box-shadow: var(--shadow-md), 0 0 32px rgba(245, 158, 11, 0.18);
+}
+
+@media (max-width: 560px) {
+  .cidr-results-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Diagnostic 404 & Synchrotron Easter Egg HUD ---------- */
+.diag-404 {
+  max-width: 720px;
+  margin: 2.5rem auto;
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+  border-radius: var(--radius-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--card-inset), var(--shadow-lg);
+}
+
+.diag-trace {
+  margin: 1.25rem 0 1.6rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--term-bg);
+  border: 1px solid var(--term-border);
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.7;
+  color: var(--term-muted);
+  overflow-x: auto;
+}
+
+.ee-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translate(-50%, 140%);
+  z-index: 230;
+  width: min(94vw, 680px);
+  padding: 0.95rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background: rgba(14, 14, 18, 0.94);
+  border: 1.5px solid #fbbf24;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(245, 158, 11, 0.34);
+  color: #fafafa;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.38s var(--ease-out);
+  pointer-events: none;
+}
+
+.ee-banner.is-active {
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+/* ---------- SysOps Footer Telemetry Strip ---------- */
+.footer-telemetry {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.telemetry-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+}
+
+.telemetry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-tag);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.eco-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: border-color var(--t-fast), background-color var(--t-fast), color var(--t-fast);
+}
+
+.eco-toggle-btn:hover,
+.eco-toggle-btn[aria-pressed="true"] {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-light);
+}
+
+[data-theme="light"] .eco-toggle-btn[aria-pressed="true"] {
+  color: var(--accent);
+}

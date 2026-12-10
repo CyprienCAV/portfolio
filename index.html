@@ -1,24 +1,41 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark" data-eco="false">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Accueil — Cyprien Cavoli</title>
-  <meta name="description" content="Portfolio multi-pages de Cyprien Cavoli — Alternant Technicien Réseau à l'ESRF Grenoble et étudiant en Licence Pro ASRBD (SysOps) à l'EPSI.">
+  <meta name="description" content="Portfolio multi-pages V3 de Cyprien Cavoli — Alternant Technicien Réseau à l'ESRF Grenoble et étudiant en Licence Pro ASRBD (SysOps) à l'EPSI.">
   <meta name="author" content="Cyprien Cavoli">
   <meta name="theme-color" content="#09090b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cyprien Cavoli">
 
-  <!-- Open Graph -->
+  <!-- Open Graph (LinkedIn / Discord / Slack) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cyprien Cavoli — Technicien Réseau &amp; Alternant SysOps">
-  <meta property="og:description" content="Portfolio multi-pages : ESRF, EPSI, Parcours, Projets techniques, Veille &amp; Contact.">
+  <meta property="og:site_name" content="Cyprien Cavoli — Portfolio SysOps">
+  <meta property="og:title" content="Cyprien Cavoli — Technicien Réseau @ ESRF · Licence Pro SysOps EPSI">
+  <meta property="og:description" content="Portfolio multi-pages V3 : Schéma interactif draw.io ESRF, lecteur PDF.js custom, veille CERT-FR auto-synchronisée, terminal SysOps &amp; calculateur CIDR.">
   <meta property="og:url" content="https://cypriencav.github.io/portfolio/">
+  <meta property="og:image" content="https://cypriencav.github.io/portfolio/assets/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cyprien Cavoli — Technicien Réseau @ ESRF • Licence Pro SysOps EPSI">
 
-  <!-- Amber / Copper Geometric Monogram C Favicon -->
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cyprien Cavoli — Technicien Réseau @ ESRF · SysOps EPSI">
+  <meta name="twitter:description" content="Architecture réseau ESRF, parcours EPSI Bac+5, projets techniques, veille CERT-FR live &amp; lecteur PDF.js custom.">
+  <meta name="twitter:image" content="https://cypriencav.github.io/portfolio/assets/og-card.png">
+
+  <!-- PWA Manifest & Amber / Copper Geometric Monogram C Icons -->
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="apple-touch-icon" href="./favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
 
-  <!-- Prevent flash of wrong theme/language before first paint -->
+  <!-- Prevent flash of wrong theme, language, or Eco mode before first paint -->
   <script>
     (function () {
       try {
@@ -30,6 +47,12 @@
         if (savedLang === 'en' || savedLang === 'fr') {
           document.documentElement.lang = savedLang;
         }
+        var savedEco = localStorage.getItem('portfolio-eco');
+        if (savedEco === 'true' || savedEco === 'false') {
+          document.documentElement.setAttribute('data-eco', savedEco);
+        } else if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.setAttribute('data-eco', 'true');
+        }
       } catch (e) {}
     })();
   </script>
@@ -39,17 +62,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Modular Design System V2 -->
+  <!-- Modular Design System V3 -->
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/layout.css">
   <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/v3.css">
+  <link rel="stylesheet" href="./css/print.css" media="print">
 </head>
-<body>
+<body data-route="accueil">
   <a href="#appView" class="skip-link" data-i18n="skipLink">Aller au contenu principal</a>
 
-  <!-- Signature Synchrotron Amber / Copper Background Canvas -->
+  <!-- Top Luminous Route Transition Progress Bar -->
+  <div class="route-progress" id="routeProgressBar" aria-hidden="true"></div>
+
+  <!-- Living Background Layer 1: Aurora Mesh Gradient -->
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+
+  <!-- Living Background Layer 2: Synchrotron Beams, Optical Packets & Click Ripples -->
   <canvas class="beam-canvas" id="beamCanvas" aria-hidden="true"></canvas>
+
+  <!-- Living Background Layer 3: Cursor-Reactive Architectural Grid & Ambient Halo (Desktop) -->
+  <div class="cursor-grid-layer" aria-hidden="true"></div>
+  <div class="cursor-glow-layer" aria-hidden="true"></div>
 
   <!-- ==================== FLOATING GLASS NAVBAR ==================== -->
   <div class="nav-shell">
@@ -87,8 +126,22 @@
         </ul>
       </nav>
 
-      <!-- Controls: Command Palette Ctrl+K, FR/EN, Theme, Mobile Hamburger -->
+      <!-- Controls: Synthèse 30s, Command Palette Ctrl+K, FR/EN, Theme, Mobile Hamburger -->
       <div class="nav-actions">
+        <button
+          type="button"
+          class="recruiter-nav-btn"
+          id="recruiterTriggerBtn"
+          data-action="open-recruiter"
+          aria-label="Synthèse 30s"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/>
+          </svg>
+          <span class="recruiter-btn-full" data-i18n="nav.recruiterFull">Synthèse 30s</span>
+          <span class="recruiter-btn-compact" data-i18n="nav.recruiterShort">30s</span>
+        </button>
+
         <button
           type="button"
           class="cmd-trigger-btn"
@@ -152,10 +205,13 @@
         </ul>
       </nav>
       <div class="mobile-drawer-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-action="open-cv" data-close-drawer>
-          <span data-i18n="pdf.preview">Aperçu</span> CV (PDF)
+        <button type="button" class="btn btn-primary btn-sm" data-action="open-recruiter" data-close-drawer>
+          <span data-i18n="nav.recruiterFull">Synthèse 30s</span>
         </button>
-        <button type="button" class="btn btn-secondary btn-sm" data-action="open-palette" data-close-drawer>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="open-cv" data-close-drawer>
+          <span data-i18n="pdf.readDoc">Lire le document</span> (CV)
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="open-palette" data-close-drawer>
           Ctrl + K
         </button>
       </div>
@@ -165,46 +221,68 @@
   <!-- ==================== SPA VIEW MOUNT POINT ==================== -->
   <main class="app-main" id="appView" tabindex="-1"></main>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== FOOTER + SYSOPS TELEMETRY BAR ==================== -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="60" height="60" rx="14" fill="#111115" stroke="#f59e0b" stroke-opacity="0.38" stroke-width="2.2"/>
-          <path d="M44.5 21.5L38 15H25L17 23V41L25 49H38L44.5 42.5" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="46" cy="20" r="2.75" fill="#fbbf24"/>
-          <circle cx="46" cy="44" r="2.75" fill="#fb923c"/>
-          <circle cx="32" cy="32" r="2.8" fill="#f59e0b"/>
-        </svg>
-        <div>
-          <div style="font-weight:700; font-size:0.92rem;">Cyprien Cavoli</div>
-          <div class="footer-meta" data-i18n="footer.role">Technicien Réseau @ ESRF · LP ASRBD EPSI Grenoble</div>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#111115" stroke="#f59e0b" stroke-opacity="0.38" stroke-width="2.2"/>
+            <path d="M44.5 21.5L38 15H25L17 23V41L25 49H38L44.5 42.5" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="46" cy="20" r="2.75" fill="#fbbf24"/>
+            <circle cx="46" cy="44" r="2.75" fill="#fb923c"/>
+            <circle cx="32" cy="32" r="2.8" fill="#f59e0b"/>
+          </svg>
+          <div>
+            <div style="font-weight:700; font-size:0.92rem;">Cyprien Cavoli</div>
+            <div class="footer-meta" data-i18n="footer.role">Technicien Réseau @ ESRF · LP ASRBD EPSI Grenoble</div>
+          </div>
         </div>
-      </div>
 
-      <div class="footer-links">
-        <a href="#/accueil" data-i18n="nav.accueil">Accueil</a>
-        <a href="#/parcours" data-i18n="nav.parcours">Parcours</a>
-        <a href="#/epsi" data-i18n="nav.epsi">EPSI</a>
-        <a href="#/esrf" data-i18n="nav.esrf">ESRF</a>
-        <a href="#/projets" data-i18n="nav.projets">Projets</a>
-        <a href="#/veille" data-i18n="nav.veille">Veille</a>
-        <a href="#/contact" data-i18n="nav.contact">Contact</a>
-      </div>
-
-      <div>
-        <div class="footer-status">
-          <span class="status-dot-ok" aria-hidden="true"></span>
-          <span data-i18n="footer.status">SYS.STATUS: ONLINE · GRENOBLE_FR</span>
+        <div class="footer-links">
+          <a href="#/accueil" data-i18n="nav.accueil">Accueil</a>
+          <a href="#/parcours" data-i18n="nav.parcours">Parcours</a>
+          <a href="#/epsi" data-i18n="nav.epsi">EPSI</a>
+          <a href="#/esrf" data-i18n="nav.esrf">ESRF</a>
+          <a href="#/projets" data-i18n="nav.projets">Projets</a>
+          <a href="#/veille" data-i18n="nav.veille">Veille</a>
+          <a href="#/contact" data-i18n="nav.contact">Contact</a>
         </div>
-        <div class="footer-meta" style="margin-top:0.2rem; font-size:0.76rem;" data-i18n="footer.rights">
+
+        <div class="footer-meta" style="font-size:0.78rem;" data-i18n="footer.rights">
           © 2026 Cyprien Cavoli. Tous droits réservés.
         </div>
+      </div>
+
+      <!-- SysOps Micro-Telemetry Strip + Mode Éco / Perf Toggle -->
+      <div class="footer-telemetry" aria-label="SysOps Telemetry">
+        <div class="telemetry-items">
+          <span class="telemetry-pill">
+            <span class="status-dot-ok" aria-hidden="true"></span>
+            <span data-i18n="footer.status">ONLINE</span>
+          </span>
+          <span class="telemetry-pill" id="telemetryRenderMs">Rendu: — ms</span>
+          <span class="telemetry-pill" id="telemetryRoute">#/accueil</span>
+          <span class="telemetry-pill" data-i18n="footer.version">v3.0</span>
+        </div>
+
+        <button
+          type="button"
+          class="eco-toggle-btn"
+          id="ecoToggleBtn"
+          data-action="toggle-eco"
+          aria-pressed="false"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span data-eco-label>Mode Perf : ON</span>
+        </button>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL : DOCUMENTATION PROJET (À ONGLETS) ==================== -->
+  <!-- ==================== MODAL 1 : DOCUMENTATION PROJET (À ONGLETS) ==================== -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -225,7 +303,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL : VISIONNEUSE PDF MODERNISÉE ==================== -->
+  <!-- ==================== MODAL 2 : LECTEUR PDF 100 % CUSTOM (PDF.JS) ==================== -->
   <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-pdf-dialog">
       <div class="modal-header">
@@ -237,7 +315,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             <span class="btn-label-hide-sm" data-i18n="pdf.openNewTab">Nouvel onglet</span>
           </a>
-          <a href="#" id="pdfDownloadLink" download class="btn btn-primary btn-sm">
+          <a href="#" id="pdfDownloadLink" download class="btn btn-primary btn-sm shimmer-sweep">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span class="btn-label-hide-sm" data-i18n="pdf.download">Télécharger</span>
           </a>
@@ -247,36 +325,152 @@
         </div>
       </div>
 
-      <div class="modal-pdf-body">
+      <!-- Frosted Amber/Copper Custom PDF.js Toolbar -->
+      <div class="pdf-custom-toolbar">
+        <div class="pdf-tb-group">
+          <button type="button" class="pdf-tb-btn" id="pdfPrevPage" aria-label="Page précédente">◀</button>
+          <span class="pdf-tb-readout" id="pdfPageInfo">—</span>
+          <button type="button" class="pdf-tb-btn" id="pdfNextPage" aria-label="Page suivante">▶</button>
+        </div>
+
+        <div class="pdf-tb-group">
+          <button type="button" class="pdf-tb-btn" id="pdfZoomOut" aria-label="Zoom arrière">−</button>
+          <span class="pdf-tb-readout" id="pdfZoomInfo">100%</span>
+          <button type="button" class="pdf-tb-btn" id="pdfZoomIn" aria-label="Zoom avant">+</button>
+          <button type="button" class="pdf-tb-btn" id="pdfFitWidth" data-i18n="pdf.fitWidth">Ajuster</button>
+        </div>
+
+        <div class="pdf-tb-group">
+          <button type="button" class="pdf-tb-btn" id="pdfRotateBtn" title="Rotation 90°">↻ 90°</button>
+          <button type="button" class="pdf-tb-btn" id="pdfFullscreenBtn" data-i18n="pdf.fullscreen">Plein écran</button>
+        </div>
+      </div>
+
+      <div class="pdf-reader-layout">
         <div class="pdf-loader" id="pdfModalLoader">
           <span class="pdf-spinner" aria-hidden="true"></span>
-          <span data-i18n="pdf.loading">Chargement du document PDF…</span>
+          <span data-i18n="pdf.loading">Rendu PDF.js haute netteté en cours…</span>
         </div>
 
-        <iframe id="pdfModalFrame" class="modal-pdf-frame" title="Visionneuse PDF"></iframe>
+        <aside class="pdf-thumbs-rail is-hidden" id="pdfThumbsRail" aria-label="Pages"></aside>
 
-        <!-- Smart Mobile PDF Panel -->
-        <div class="pdf-mobile-card" id="pdfMobileCard">
-          <div class="pdf-thumb" aria-hidden="true" style="width:74px; height:92px;">
-            <div class="pdf-thumb-lines"><span></span><span></span><span></span></div>
-            <span class="pdf-thumb-tag">PDF</span>
+        <div class="pdf-canvas-stage" id="pdfCanvasStage">
+          <canvas class="pdf-main-canvas" id="pdfMainCanvas"></canvas>
+        </div>
+
+        <!-- Clean Offline / Network-Restricted Fallback -->
+        <div class="pdf-offline-fallback" id="pdfOfflineFallback">
+          <div class="pdf-thumb-stage" aria-hidden="true" style="width:78px; height:102px;">
+            <div class="pdf-thumb-vector" style="opacity:1;">
+              <div class="pdf-thumb-lines"><span></span><span></span><span></span></div>
+              <span class="pdf-thumb-tag">PDF</span>
+            </div>
           </div>
-          <p class="page-desc" style="max-width:38ch; font-size:0.9rem;" data-i18n="pdf.mobileNotice">
-            Sur navigateur mobile, l'affichage direct en plein écran offre une lecture nettement plus fluide qu'un cadre intégré.
+          <p class="page-desc" style="max-width:42ch; font-size:0.9rem;" data-i18n="pdf.offlineNotice">
+            Le moteur de rendu PDF.js n'est pas joignable hors-ligne sur ce réseau. Ouvrez le document directement ou téléchargez-le.
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:center;">
-            <a href="#" id="pdfMobileOpenLink" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="pdf.mobileOpenFull">Ouvrir en plein écran</a>
-            <a href="#" id="pdfMobileDownloadLink" download class="btn btn-secondary" data-i18n="pdf.download">Télécharger</a>
+            <a href="#" id="pdfFallbackOpen" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="pdf.openDirect">Ouvrir le PDF</a>
+            <a href="#" id="pdfFallbackDownload" download class="btn btn-secondary btn-sm" data-i18n="pdf.download">Télécharger</a>
           </div>
-          <button type="button" id="pdfMobileTryInline" class="btn btn-ghost btn-sm" data-i18n="pdf.mobileTryInline">
-            Essayer l’aperçu intégré
-          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3 : MODE RECRUTEUR « SYNTHÈSE 30s » ==================== -->
+  <div class="modal-backdrop" id="recruiterModal" role="dialog" aria-modal="true" aria-labelledby="recruiterModalTitle" aria-hidden="true">
+    <div class="modal-dialog recruiter-dialog">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="pdf-pill shimmer-sweep" id="recruiterModalBadge" style="margin-bottom:0.45rem;"></span>
+          <h2 class="modal-title" id="recruiterModalTitle">Cyprien Cavoli — Profil Synthétique</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-recruiter-modal aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="recruiterModalBody"></div>
+      <div class="modal-footer">
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm shimmer-sweep" data-action="open-cv" data-i18n="recruiter.btnCv">Lire le CV</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="download-vcard" data-i18n="recruiter.btnVcard">Télécharger vCard</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="print-recruiter" data-i18n="recruiter.btnPrint">Imprimer cette synthèse</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="recruiter-contact" data-i18n="recruiter.btnContact">Contacter</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-recruiter-modal data-i18n="pdf.close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4 : CALCULATEUR CIDR / SOUS-RÉSEAU IPV4 ==================== -->
+  <div class="modal-backdrop" id="cidrModal" role="dialog" aria-modal="true" aria-labelledby="cidrModalTitle" aria-hidden="true">
+    <div class="modal-dialog" style="max-width:680px;">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="pdf-pill" data-i18n="cidr.badge" style="margin-bottom:0.45rem;">OUTIL SYSOPS · IPV4 / CIDR</span>
+          <h2 class="modal-title" id="cidrModalTitle" data-i18n="cidr.title">Mini-calculateur CIDR / Sous-réseau</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-cidr-modal aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="cidrForm" class="cidr-input-row" autocomplete="off">
+          <label for="cidrInput" class="sr-only">IPv4 / CIDR</label>
+          <input
+            type="text"
+            id="cidrInput"
+            class="form-control mono"
+            value="10.20.0.0/22"
+            data-i18n-placeholder="cidr.placeholder"
+            placeholder="Ex: 10.20.0.0/22 ou 192.168.1.45/26"
+          >
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="cidr.computeBtn">Calculer</button>
+        </form>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1.1rem;">
+          <button type="button" class="term-chip" data-cidr-preset="10.20.0.0/22">10.20.0.0/22</button>
+          <button type="button" class="term-chip" data-cidr-preset="192.168.1.45/26">192.168.1.45/26</button>
+          <button type="button" class="term-chip" data-cidr-preset="172.16.32.0/21">172.16.32.0/21</button>
+          <button type="button" class="term-chip" data-cidr-preset="198.51.100.14/28">198.51.100.14/28</button>
         </div>
 
-        <div class="modal-pdf-fallback">
-          <span data-i18n="pdf.fallbackHint">Problème d'affichage ? Ouvrez le document dans un nouvel onglet ou téléchargez-le.</span>
-          <a href="#" id="pdfFallbackDownload" download class="btn btn-secondary btn-sm" data-i18n="pdf.download">Télécharger</a>
+        <div id="cidrResults" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">RFC 1918 · IPv4 Pure JS</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-cidr-modal data-i18n="pdf.close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5 : QR CODE PARTAGE LOCAL (SVG) ==================== -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" aria-hidden="true">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <h2 class="modal-title" id="qrModalTitle" data-i18n="contact.qrModalTitle">Partager le portfolio — QR Code</h2>
         </div>
+        <button type="button" class="modal-close" data-close-qr-modal aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-stage">
+          <div class="qr-frame" id="qrSvgContainer"></div>
+          <code class="mono" style="font-size:0.78rem; color:var(--accent-light);">https://cypriencav.github.io/portfolio/</code>
+          <p class="page-desc" style="font-size:0.86rem; max-width:34ch;" data-i18n="contact.qrModalDesc">
+            Scannez ce QR Code vectoriel (généré 100 % localement) pour ouvrir le portfolio sur smartphone en entretien.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          <button type="button" class="btn btn-primary btn-sm" data-action="copy-portfolio-url" data-i18n="contact.qrCopyUrl">Copier l'URL</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-action="download-qr" data-i18n="contact.qrDownloadSvg">Télécharger le QR (SVG)</button>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-qr-modal data-i18n="pdf.close">Fermer</button>
       </div>
     </div>
   </div>
@@ -288,16 +482,26 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
-        <input type="text" id="paletteInput" class="palette-input" autocomplete="off" spellcheck="false" placeholder="Aller à une page, ouvrir un PDF, lancer une commande…">
+        <input type="text" id="paletteInput" class="palette-input" autocomplete="off" spellcheck="false" placeholder="Page, PDF, cidr, recruteur, commande terminal…">
         <kbd class="kbd-badge">ESC</kbd>
       </div>
       <div class="palette-list" id="paletteList" role="listbox"></div>
       <div class="palette-footer">
         <span data-i18n="palette.footerNav">↑↓ Naviguer · ↵ Valider · Esc Fermer</span>
-        <span data-i18n="palette.footerBrand">Palette rapide</span>
+        <span data-i18n="palette.footerBrand">Palette V3</span>
       </div>
     </div>
   </div>
+
+  <!-- ==================== SYNCHROTRON EASTER EGG HUD BANNER ==================== -->
+  <aside class="ee-banner" id="easterEggBanner" role="status" aria-live="polite" aria-hidden="true">
+    <div style="flex:1; min-width:220px;">
+      <div class="mono" style="font-size:0.7rem; font-weight:700; color:#fbbf24; letter-spacing:0.08em;" data-ee-title></div>
+      <div style="font-size:0.84rem; color:#fafafa; margin-top:0.2rem;" data-ee-msg></div>
+      <div class="mono" style="font-size:0.68rem; color:#fb923c; margin-top:0.35rem;" data-ee-stats></div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" data-ee-exit></button>
+  </aside>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div class="toast" id="toastNotification" role="status" aria-live="polite">

@@ -1,0 +1,39 @@
+name: Sync CERT-FR & GitHub Feeds
+
+on:
+  schedule:
+    # Exécution quotidienne à 07h30 UTC
+    - cron: '30 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch CERT-FR RSS & GitHub public stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-feeds.mjs
+
+      - name: Commit updated JSON feeds if changed
+        run: |
+          if git diff --quiet data/cert-fr.json data/github-stats.json; then
+            echo "No feed changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cert-fr.json data/github-stats.json
+          git commit -m "chore(feeds): auto-sync CERT-FR bulletins & GitHub stats"
+          git push

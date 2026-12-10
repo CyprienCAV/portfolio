@@ -1,0 +1,54 @@
+{
+  "source": "https://www.cert.ssi.gouv.fr/feed/",
+  "syncedAt": "2026-12-10T07:30:00Z",
+  "items": [
+    {
+      "reference": "CERTFR-2026-ALE-014",
+      "type": "ALERTE",
+      "title": "Vulnérabilités critiques dans les équipements d'infrastructure réseau et pare-feu",
+      "date": "2026-12-09",
+      "summary": "Plusieurs failles permettent une exécution de code à distance ou un contournement d'authentification sur des interfaces d'administration exposées. Application immédiate des correctifs recommandée.",
+      "link": "https://www.cert.ssi.gouv.fr/alerte/"
+    },
+    {
+      "reference": "CERTFR-2026-AVI-1042",
+      "type": "AVIS",
+      "title": "Multiples vulnérabilités dans Cisco IOS et IOS XE",
+      "date": "2026-12-08",
+      "summary": "Correctifs publiés pour la commutation et le routage Cisco concernant des risques de déni de service et d'élévation de privilèges via l'interface web ou SNMP.",
+      "link": "https://www.cert.ssi.gouv.fr/avis/"
+    },
+    {
+      "reference": "CERTFR-2026-AVI-1038",
+      "type": "AVIS",
+      "title": "Multiples vulnérabilités dans le noyau Linux (Debian / Ubuntu)",
+      "date": "2026-12-07",
+      "summary": "Corrections de sécurité couvrant la pile réseau TCP/IP et la gestion mémoire du noyau sur les distributions serveurs et embarquées.",
+      "link": "https://www.cert.ssi.gouv.fr/avis/"
+    },
+    {
+      "reference": "CERTFR-2026-AVI-1031",
+      "type": "AVIS",
+      "title": "Multiples vulnérabilités dans Microsoft Windows Server et Active Directory",
+      "date": "2026-12-06",
+      "summary": "Mises à jour cumulatives traitant l'élévation de privilèges Kerberos/LDAP et le durcissement des services d'annuaire d'entreprise.",
+      "link": "https://www.cert.ssi.gouv.fr/avis/"
+    },
+    {
+      "reference": "CERTFR-2026-AVI-1025",
+      "type": "AVIS",
+      "title": "Vulnérabilités dans OpenSSH et composants cryptographiques TLS",
+      "date": "2026-12-05",
+      "summary": "Recommandation de mise à niveau des serveurs SSH et bibliothèques OpenSSL utilisés pour l'administration sécurisée et les tunnels VPN.",
+      "link": "https://www.cert.ssi.gouv.fr/avis/"
+    },
+    {
+      "reference": "CERTFR-2026-AVI-1019",
+      "type": "AVIS",
+      "title": "Vulnérabilités dans les plateformes de supervision et conteneurisation",
+      "date": "2026-12-04",
+      "summary": "Correctifs ciblant la gestion des accès web et les agents de télémétrie déployés sur les infrastructures virtualisées.",
+      "link": "https://www.cert.ssi.gouv.fr/avis/"
+    }
+  ]
+}

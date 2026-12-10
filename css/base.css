@@ -1,5 +1,6 @@
 /* ==========================================================================
-   BASE STYLES V2 — Reset, Typography, Page Transitions, Stagger & Accessibility
+   BASE STYLES V3 — Living 3-Layer Background, Flowing Gradients, Conic Beam
+   Borders, Shimmer Sweep, Route Progress Bar & Eco/Perf Mode
    ========================================================================== */
 
 *,
@@ -31,6 +32,8 @@ body {
   background-attachment: fixed;
   overflow-x: hidden;
   transition: background-color var(--t-base), color var(--t-base);
+  --cursor-x: 50vw;
+  --cursor-y: 30vh;
 }
 
 body.modal-open {
@@ -66,7 +69,6 @@ ol {
   list-style: none;
 }
 
-/* Focus accessibility */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -78,7 +80,6 @@ ol {
   color: var(--accent-light);
 }
 
-/* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -97,7 +98,6 @@ ol {
   background: var(--accent-border);
 }
 
-/* Skip to content */
 .skip-link {
   position: fixed;
   top: -100px;
@@ -132,7 +132,66 @@ ol {
   border: 0;
 }
 
-/* ---------- Signature Background Canvas ---------- */
+/* ---------- Layer 1: Living Aurora Mesh Gradient ---------- */
+.aurora-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  will-change: transform;
+  transition: background-color 0.9s ease;
+}
+
+.aurora-orb-1 {
+  width: min(58vw, 720px);
+  height: min(58vw, 720px);
+  top: -16%;
+  right: -8%;
+  background: var(--aurora-1);
+  animation: auroraDrift1 22s ease-in-out infinite alternate;
+}
+
+.aurora-orb-2 {
+  width: min(52vw, 640px);
+  height: min(52vw, 640px);
+  bottom: -18%;
+  left: -10%;
+  background: var(--aurora-2);
+  animation: auroraDrift2 27s ease-in-out infinite alternate;
+}
+
+.aurora-orb-3 {
+  width: min(40vw, 480px);
+  height: min(40vw, 480px);
+  top: 34%;
+  left: 38%;
+  background: var(--aurora-3);
+  animation: auroraDrift3 31s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift1 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-6vw, 7vh, 0) scale(1.12); }
+}
+
+@keyframes auroraDrift2 {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(7vw, -6vh, 0) scale(1.08); }
+}
+
+@keyframes auroraDrift3 {
+  from { transform: translate3d(0, 0, 0) scale(0.96); }
+  to { transform: translate3d(-5vw, -5vh, 0) scale(1.14); }
+}
+
+/* ---------- Layer 2: Synchrotron Beam & Click-Ripple Canvas ---------- */
 .beam-canvas {
   position: fixed;
   inset: 0;
@@ -142,38 +201,149 @@ ol {
   z-index: 0;
 }
 
-/* ---------- SPA Route Transitions ---------- */
+/* ---------- Layer 3: Cursor-Reactive Architectural Grid & Soft Halo (Desktop) ---------- */
+.cursor-grid-layer,
+.cursor-glow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  display: none;
+}
+
+@media (pointer: fine) {
+  .cursor-grid-layer {
+    display: block;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(300px circle at var(--cursor-x) var(--cursor-y), rgba(0, 0, 0, 0.9) 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(300px circle at var(--cursor-x) var(--cursor-y), rgba(0, 0, 0, 0.9) 0%, transparent 72%);
+  }
+
+  .cursor-glow-layer {
+    display: block;
+    background: radial-gradient(460px circle at var(--cursor-x) var(--cursor-y), var(--cursor-halo), transparent 68%);
+  }
+}
+
+/* ---------- Top Luminous Route Transition Progress Bar ---------- */
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 100%;
+  z-index: 260;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 14px var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.route-progress.is-running {
+  opacity: 1;
+  animation: routeSweep 0.48s var(--ease-out) forwards;
+}
+
+@keyframes routeSweep {
+  0% { transform: scaleX(0.05); opacity: 1; }
+  65% { transform: scaleX(0.84); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ---------- Flowing Gradient Text ---------- */
+.flowing-text,
+.metric-value.flowing-text {
+  background: var(--flow-gradient);
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: flowingGradient 7.5s linear infinite;
+}
+
+@keyframes flowingGradient {
+  to { background-position: 240% center; }
+}
+
+/* ---------- Animated Conic Beam Border ---------- */
+.conic-border {
+  position: relative;
+}
+
+.conic-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 64%,
+    var(--accent-light) 82%,
+    var(--accent-copper) 93%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.78;
+  animation: rotateBeam 5.5s linear infinite;
+}
+
+@keyframes rotateBeam {
+  to { --beam-angle: 360deg; }
+}
+
+/* ---------- Periodic Diagonal Shimmer Sweep ---------- */
+.shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-sweep::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  animation: shimmerPass 5.8s ease-in-out infinite;
+}
+
+@keyframes shimmerPass {
+  0%, 74% { left: -130%; }
+  100% { left: 165%; }
+}
+
+/* ---------- SPA View Transitions & Cascade Stagger ---------- */
 @keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pageLeave {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-9px); }
 }
 
 @keyframes staggerIn {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(15px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .page-view {
@@ -181,40 +351,66 @@ ol {
 }
 
 .page-view.is-leaving {
-  animation: pageLeave 0.16s ease-in forwards;
+  animation: pageLeave 0.15s ease-in forwards;
 }
 
-/* Cascade stagger items inside each view */
 [data-stagger] {
   opacity: 0;
-  animation: staggerIn 0.44s var(--ease-out) both;
-  animation-delay: calc(var(--stagger-i, 0) * 46ms);
+  animation: staggerIn 0.42s var(--ease-out) both;
+  animation-delay: calc(var(--stagger-i, 0) * 44ms);
 }
 
 @keyframes pulse-dot {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
-  }
-  55% {
-    box-shadow: 0 0 0 7px rgba(245, 158, 11, 0);
-  }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+  55% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
 }
 
 @keyframes pulse-ok {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
-  }
-  55% {
-    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0);
-  }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  55% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 
+/* ---------- Mode Éco / Perf (Battery & Low-GPU Mode) + Reduced Motion ---------- */
+[data-eco="true"] .aurora-layer,
+[data-eco="true"] .beam-canvas,
+[data-eco="true"] .cursor-grid-layer,
+[data-eco="true"] .cursor-glow-layer {
+  display: none !important;
+}
+
+[data-eco="true"] .flowing-text,
+[data-eco="true"] .conic-border::after,
+[data-eco="true"] .shimmer-sweep::before,
+[data-eco="true"] .status-dot,
+[data-eco="true"] .status-dot-ok,
+[data-eco="true"] .dio-edge-pulse {
+  animation: none !important;
+}
+
+[data-eco="true"] .conic-border::after,
+[data-eco="true"] .shimmer-sweep::before {
+  opacity: 0 !important;
+}
+
+[data-eco="true"] .bento-card,
+[data-eco="true"] .floating-nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .aurora-orb,
+  .flowing-text,
+  .conic-border::after,
+  .shimmer-sweep::before,
+  .dio-edge-pulse {
+    animation: none !important;
+  }
   .page-view,
   [data-stagger] {
     opacity: 1 !important;
@@ -222,8 +418,6 @@ ol {
     animation: none !important;
   }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
