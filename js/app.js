@@ -1,44 +1,32 @@
 /**
  * ============================================================================
- * APPLICATION PRINCIPALE — Portfolio Cyprien Cavoli
+ * CONTRÔLEUR PRINCIPAL SPA V2 — Routeur Hash, Modales, Palette Ctrl+K,
+ * Visionneuse PDF modernisée, Thème Carbone/Ambre & Traduction FR/EN
  * ============================================================================
- * Gère : Thème Clair/Sombre, Traduction instantanée FR/EN, rendu dynamique des
- * sections, filtres interactifs, modales Projets & Visionneuse PDF, copie
- * d'e-mail avec Toast, et formulaire de contact sans backend (Web3Forms /
- * Formspree + fallback mailto:).
  */
 
 import { SITE_CONFIG } from './config.js';
-import { I18N } from './i18n.js';
-import {
-  CERTIFICATIONS,
-  EDUCATION,
-  EXPERIENCES,
-  PROJECTS,
-  SKILL_CATEGORIES,
-  TECH_WATCH,
-} from './data.js';
-import { initTopologyCanvas } from './topology.js';
+import { I18N, ROUTE_ORDER } from './i18n.js';
+import { PROJECTS } from './data.js';
+import { ICONS, renderPdfBox } from './icons.js';
+import { initBeamCanvas } from './beam-canvas.js';
+import { animateCounters, initInteractiveEffects } from './effects.js';
 import { createInteractiveTerminal } from './terminal.js';
+import { createCommandPalette } from './palette.js';
+import {
+  renderContactView,
+  renderEpsiView,
+  renderEsrfMissionsHtml,
+  renderEsrfView,
+  renderHomeView,
+  renderParcoursExperiencesHtml,
+  renderParcoursView,
+  renderProjectsGridHtml,
+  renderProjectsView,
+  renderWatchView,
+} from './views.js';
 
-/* ---------- SVG Icon Library (Zero external icon CDN) ---------- */
-const ICONS = {
-  network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4m0 0H5v4m7-4h7v4"/></svg>`,
-  server: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6" cy="6.5" r="1" fill="currentColor"/><circle cx="6" cy="17.5" r="1" fill="currentColor"/><path d="M11 6.5h7M11 17.5h7"/></svg>`,
-  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
-  code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
-  terminal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
-  arrowRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
-  external: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
-  fileText: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
-  award: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
-  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
-  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
-  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
-  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-};
-
-/* ---------- Safe Storage Helpers ---------- */
+/* ---------- Safe LocalStorage Helpers ---------- */
 function readStorage(key, fallback) {
   try {
     return window.localStorage.getItem(key) || fallback;
@@ -51,7 +39,7 @@ function writeStorage(key, value) {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    // Storage disabled in private context — safely ignore
+    // Private browsing mode fallback
   }
 }
 
@@ -59,50 +47,186 @@ function getByPath(obj, path) {
   return path.split('.').reduce((acc, part) => (acc ? acc[part] : undefined), obj);
 }
 
-/* ---------- Application State ---------- */
+/* ---------- App State ---------- */
 const state = {
+  route: 'accueil',
   lang: readStorage('portfolio-lang', 'fr') === 'en' ? 'en' : 'fr',
   theme: readStorage('portfolio-theme', 'dark') === 'light' ? 'light' : 'dark',
-  parcoursFilter: 'all', // 'all' | 'it'
-  projectFilter: 'all', // 'all' | 'network' | 'systems' | 'dev' | 'upcoming'
+  parcoursFilter: 'all',
+  esrfFilter: 'all',
+  projectFilter: 'all',
   activeProjectId: null,
-  activePdf: null, // { path, title, downloadName }
+  activeProjectTab: 'context',
+  terminalHistoryCache: [],
 };
 
-let topologyController = null;
+let beamController = null;
 let terminalController = null;
+let paletteController = null;
 let toastTimer = null;
+let pdfLoadTimer = null;
+let pendingTerminalCmd = null;
 
-/* ---------- Toast Notification ---------- */
+/* ---------- Toast ---------- */
 function showToast(message) {
   const toastEl = document.getElementById('toastNotification');
-  const toastMsg = document.getElementById('toastMessage');
-  if (!toastEl || !toastMsg) return;
-
-  toastMsg.textContent = message;
+  const msgEl = document.getElementById('toastMessage');
+  if (!toastEl || !msgEl) return;
+  msgEl.textContent = message;
   toastEl.classList.add('is-visible');
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => {
-    toastEl.classList.remove('is-visible');
-  }, 3200);
+  toastTimer = window.setTimeout(() => toastEl.classList.remove('is-visible'), 3200);
 }
 
-/* ---------- Theme Controller ---------- */
+/* ---------- Hash Parsing & Navigation ---------- */
+function parseRouteFromHash() {
+  const raw = (window.location.hash || '').replace(/^#\/?/, '').split('?')[0].trim().toLowerCase();
+  return ROUTE_ORDER.includes(raw) ? raw : 'accueil';
+}
+
+function isFormKeyConfigured() {
+  const key = (SITE_CONFIG.contactForm.accessKey || '').trim();
+  return key.length > 0 && key !== 'YOUR_ACCESS_KEY';
+}
+
+function updateActiveNavLinks() {
+  document.querySelectorAll('[data-nav-route]').forEach((el) => {
+    const isActive = el.getAttribute('data-nav-route') === state.route;
+    el.classList.toggle('is-active', isActive);
+    if (isActive) {
+      el.setAttribute('aria-current', 'page');
+    } else {
+      el.removeAttribute('aria-current');
+    }
+  });
+}
+
+function updateDocumentMeta() {
+  const dict = I18N[state.lang].meta;
+  document.title = dict.pageTitles[state.route] || dict.siteTitle;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', dict.description);
+}
+
+function mountCurrentView({ animateTransition = false } = {}) {
+  const appView = document.getElementById('appView');
+  if (!appView) return;
+
+  // Preserve executed terminal commands if leaving Accueil
+  if (terminalController) {
+    state.terminalHistoryCache = terminalController.getExecutedCommands();
+    terminalController = null;
+  }
+
+  const doRender = () => {
+    let html = '';
+    switch (state.route) {
+      case 'parcours':
+        html = renderParcoursView(state.lang, state.parcoursFilter);
+        break;
+      case 'epsi':
+        html = renderEpsiView(state.lang);
+        break;
+      case 'esrf':
+        html = renderEsrfView(state.lang, state.esrfFilter);
+        break;
+      case 'projets':
+        html = renderProjectsView(state.lang, state.projectFilter);
+        break;
+      case 'veille':
+        html = renderWatchView(state.lang);
+        break;
+      case 'contact':
+        html = renderContactView(state.lang, isFormKeyConfigured());
+        break;
+      case 'accueil':
+      default:
+        html = renderHomeView(state.lang);
+        break;
+    }
+
+    appView.innerHTML = html;
+    updateActiveNavLinks();
+    updateDocumentMeta();
+
+    // Scroll cleanly to top on route change
+    if (animateTransition) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // Bind per-view interactive widgets
+    animateCounters(appView);
+
+    if (state.route === 'accueil') {
+      terminalController = createInteractiveTerminal({
+        outputEl: document.getElementById('terminalOutput'),
+        inputEl: document.getElementById('terminalInput'),
+        formEl: document.getElementById('terminalForm'),
+        chipsContainer: document.getElementById('terminalChips'),
+        getLang: () => state.lang,
+        onOpenCv: openCvPreview,
+        onToggleTheme: () => toggleTheme(false),
+        onToggleLang: () => toggleLanguage(false),
+        onNavigate: (r) => navigateTo(r),
+        initialCommands: state.terminalHistoryCache,
+      });
+
+      if (pendingTerminalCmd && terminalController) {
+        const cmdToRun = pendingTerminalCmd;
+        pendingTerminalCmd = null;
+        terminalController.runCommand(cmdToRun);
+      }
+    }
+
+    if (state.route === 'contact') {
+      bindContactForm();
+    }
+  };
+
+  const existing = appView.querySelector('.page-view');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (animateTransition && existing && !reduced) {
+    existing.classList.add('is-leaving');
+    window.setTimeout(doRender, 150);
+  } else {
+    doRender();
+  }
+}
+
+function navigateTo(route, { runTerminal = null } = {}) {
+  const target = ROUTE_ORDER.includes(route) ? route : 'accueil';
+  if (runTerminal) pendingTerminalCmd = runTerminal;
+
+  const targetHash = `#/${target}`;
+  if (window.location.hash !== targetHash) {
+    window.location.hash = targetHash;
+  } else if (state.route !== target) {
+    state.route = target;
+    mountCurrentView({ animateTransition: true });
+  } else if (pendingTerminalCmd && terminalController) {
+    const cmd = pendingTerminalCmd;
+    pendingTerminalCmd = null;
+    terminalController.runCommand(cmd);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+/* ---------- Theme & Language Controllers ---------- */
 function applyTheme(theme, notify = false) {
   state.theme = theme === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', state.theme);
   writeStorage('portfolio-theme', state.theme);
 
-  const t = I18N[state.lang].nav;
-  const themeBtns = document.querySelectorAll('[data-action="toggle-theme"]');
-  themeBtns.forEach((btn) => {
+  const tNav = I18N[state.lang].nav;
+  document.querySelectorAll('[data-action="toggle-theme"]').forEach((btn) => {
     btn.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
-    const label = state.theme === 'dark' ? t.toggleThemeLight : t.toggleThemeDark;
+    const label = state.theme === 'dark' ? tNav.toggleThemeLight : tNav.toggleThemeDark;
     btn.setAttribute('aria-label', label);
     btn.setAttribute('title', label);
   });
 
-  topologyController?.redraw();
+  beamController?.redraw();
 
   if (notify) {
     showToast(
@@ -119,83 +243,41 @@ function toggleTheme(notify = true) {
   return next;
 }
 
-/* ---------- Language Controller (FR / EN) ---------- */
+function applyShellTranslations() {
+  const dict = I18N[state.lang];
+  document.documentElement.lang = state.lang;
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const val = getByPath(dict, el.getAttribute('data-i18n'));
+    if (typeof val === 'string') el.textContent = val;
+  });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const val = getByPath(dict, el.getAttribute('data-i18n-aria'));
+    if (typeof val === 'string') el.setAttribute('aria-label', val);
+  });
+
+  document.querySelectorAll('[data-lang-choice]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.getAttribute('data-lang-choice') === state.lang);
+  });
+
+  applyTheme(state.theme, false);
+}
+
 function applyLanguage(lang, notify = false) {
   state.lang = lang === 'en' ? 'en' : 'fr';
-  document.documentElement.lang = state.lang;
   writeStorage('portfolio-lang', state.lang);
 
-  const dict = I18N[state.lang];
+  applyShellTranslations();
+  mountCurrentView({ animateTransition: false });
+  paletteController?.refresh();
 
-  // Update <title> and <meta name="description">
-  document.title = dict.meta.title;
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc) metaDesc.setAttribute('content', dict.meta.description);
-
-  // Update all [data-i18n] elements
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    const val = getByPath(dict, key);
-    if (typeof val === 'string') {
-      el.textContent = val;
-    }
-  });
-
-  // Update HTML-containing [data-i18n-html] elements
-  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-html');
-    const val = getByPath(dict, key);
-    if (typeof val === 'string') {
-      el.innerHTML = val;
-    }
-  });
-
-  // Update placeholders
-  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    const val = getByPath(dict, key);
-    if (typeof val === 'string') {
-      el.setAttribute('placeholder', val);
-    }
-  });
-
-  // Update aria-labels
-  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
-    const key = el.getAttribute('data-i18n-aria');
-    const val = getByPath(dict, key);
-    if (typeof val === 'string') {
-      el.setAttribute('aria-label', val);
-    }
-  });
-
-  // Update active state on FR / EN toggles
-  document.querySelectorAll('[data-lang-choice]').forEach((el) => {
-    const choice = el.getAttribute('data-lang-choice');
-    el.classList.toggle('is-active', choice === state.lang);
-  });
-
-  // Refresh theme toggle tooltips in current language
-  applyTheme(state.theme, false);
-
-  // Re-render all dynamic sections
-  renderAboutFacts();
-  renderSkillsAndCerts();
-  renderParcours();
-  renderProjectFilters();
-  renderProjects();
-  renderTechWatch();
-  updateFormModeNote();
-
-  // Refresh interactive terminal strings
-  terminalController?.refreshLanguage();
-
-  // If a project modal is currently open, re-render it in the new language
   if (state.activeProjectId) {
-    renderProjectModalContent(state.activeProjectId);
+    renderProjectModal(state.activeProjectId);
   }
 
   if (notify) {
-    showToast(dict.toast.langChanged);
+    showToast(I18N[state.lang].toast.langChanged);
   }
 }
 
@@ -205,355 +287,183 @@ function toggleLanguage(notify = true) {
   return next;
 }
 
-/* ---------- Section Renderers ---------- */
-function renderAboutFacts() {
-  const container = document.getElementById('aboutFactsGrid');
-  if (!container) return;
-  const facts = I18N[state.lang].about.facts;
-  container.innerHTML = facts
-    .map(
-      (item) => `
-      <div class="fact-item">
-        <div class="fact-label">${item.label}</div>
-        <div class="fact-value">${item.value}</div>
-      </div>`
-    )
-    .join('');
-}
-
-function renderSkillsAndCerts() {
-  const bentoEl = document.getElementById('skillsBentoGrid');
-  if (!bentoEl) return;
-
-  const lang = state.lang;
-  const tAbout = I18N[lang].about;
-
-  const skillCardsHtml = SKILL_CATEGORIES.map((cat) => {
-    const loc = cat[lang];
-    const schematicHtml = cat.hasSchematic
-      ? `
-        <div class="network-schematic" aria-hidden="true">
-          <span class="schematic-node"><span class="watch-feed-dot"></span>WAN / Optics</span>
-          <span class="schematic-arrow">→</span>
-          <span class="schematic-node">OPNsense FW</span>
-          <span class="schematic-arrow">→</span>
-          <span class="schematic-node">VLANs · InfiniBand</span>
-          <span class="schematic-arrow">→</span>
-          <span class="schematic-node">${lang === 'en' ? 'Monitoring' : 'Supervision'}</span>
-        </div>`
-      : '';
-
-    return `
-      <article class="bento-card ${cat.span}">
-        <div class="skill-card-head">
-          <div class="skill-card-icon-wrap" aria-hidden="true">${ICONS[cat.icon] || ICONS.network}</div>
-          <span class="skill-card-code">${cat.code}</span>
-        </div>
-        <h3 class="skill-card-title">${loc.title}</h3>
-        <p class="skill-card-desc">${loc.desc}</p>
-        <ul class="tag-list">
-          ${loc.tags.map((tag) => `<li class="tech-tag">${tag}</li>`).join('')}
-        </ul>
-        ${schematicHtml}
-      </article>
-    `;
-  }).join('');
-
-  const certsHtml = `
-    <article class="bento-card bento-span-12">
-      <div class="certs-header">
-        <div style="display:flex; align-items:center; gap:0.75rem;">
-          <div class="skill-card-icon-wrap" aria-hidden="true">${ICONS.award}</div>
-          <div>
-            <h3 class="skill-card-title" style="margin-bottom:0.1rem;">${tAbout.certsTitle}</h3>
-            <span class="mono" style="font-size:0.74rem; color:var(--text-muted);">${tAbout.certsBadge}</span>
-          </div>
-        </div>
-      </div>
-      <div class="certs-grid">
-        ${CERTIFICATIONS.map((cert) => {
-          const loc = cert[lang];
-          return `
-            <button type="button" class="cert-card" data-open-pdf="${cert.pdfPath}" data-pdf-title="${loc.title}">
-              <div>
-                <div class="cert-top">
-                  <span class="cert-issuer-pill">${cert.issuer}</span>
-                  <span class="cert-date">${loc.date}</span>
-                </div>
-                <h4 class="cert-title" style="margin-top:0.75rem;">${loc.title}</h4>
-                <p class="cert-sub">${loc.sub}</p>
-              </div>
-              <span class="cert-cta">
-                ${tAbout.viewCert}
-                ${ICONS.external}
-              </span>
-            </button>
-          `;
-        }).join('')}
-      </div>
-    </article>
-  `;
-
-  bentoEl.innerHTML = skillCardsHtml + certsHtml;
-}
-
-function renderParcours() {
-  const expList = document.getElementById('experienceTimeline');
-  const eduList = document.getElementById('educationTimeline');
-  const filterBar = document.getElementById('parcoursFilterBar');
-  if (!expList || !eduList) return;
-
-  const lang = state.lang;
-  const tBg = I18N[lang].background;
-
-  // Update filter buttons
-  if (filterBar) {
-    const itCount = EXPERIENCES.filter((e) => e.isIT).length;
-    filterBar.innerHTML = `
-      <button type="button" class="filter-btn ${state.parcoursFilter === 'all' ? 'is-active' : ''}" data-parcours-filter="all" aria-pressed="${state.parcoursFilter === 'all'}">
-        <span>${tBg.filterAll}</span>
-        <span class="filter-count">${EXPERIENCES.length}</span>
-      </button>
-      <button type="button" class="filter-btn ${state.parcoursFilter === 'it' ? 'is-active' : ''}" data-parcours-filter="it" aria-pressed="${state.parcoursFilter === 'it'}">
-        <span>${tBg.filterIt}</span>
-        <span class="filter-count">${itCount}</span>
-      </button>
-    `;
-  }
-
-  const visibleExps =
-    state.parcoursFilter === 'it' ? EXPERIENCES.filter((e) => e.isIT) : EXPERIENCES;
-
-  expList.innerHTML = visibleExps
-    .map((item) => {
-      const loc = item[lang];
-      let badgeHtml = '';
-      if (item.isCurrent) {
-        badgeHtml = `<span class="timeline-badge is-live">● ${tBg.badgeCurrent}</span>`;
-      } else if (item.isIT) {
-        badgeHtml = `<span class="timeline-badge is-mention">${tBg.badgeIt}</span>`;
-      } else {
-        badgeHtml = `<span class="timeline-badge">${tBg.badgeOther}</span>`;
-      }
-
-      return `
-        <li class="timeline-item ${item.isCurrent ? 'is-current' : ''}">
-          <div class="timeline-meta">
-            <span class="timeline-period">${loc.period}</span>
-            ${badgeHtml}
-          </div>
-          <h4 class="timeline-role">${loc.role}</h4>
-          <p class="timeline-org">${loc.org}</p>
-          <p class="timeline-desc">${loc.desc}</p>
-        </li>
-      `;
-    })
-    .join('');
-
-  eduList.innerHTML = EDUCATION.map((item) => {
-    const loc = item[lang];
-    let badgeHtml = '';
-    if (item.badgeType === 'live') {
-      badgeHtml = `<span class="timeline-badge is-live">● ${tBg.badgeCurrent}</span>`;
-    } else if (item.badgeType === 'obtained') {
-      badgeHtml = `<span class="timeline-badge is-mention">${tBg.badgeObtained}</span>`;
-    } else if (item.badgeType === 'mention') {
-      badgeHtml = `<span class="timeline-badge is-mention">${tBg.badgeMention}</span>`;
-    }
-
-    return `
-      <li class="timeline-item ${item.isCurrent ? 'is-current' : ''}">
-        <div class="timeline-meta">
-          <span class="timeline-period">${loc.period}</span>
-          ${badgeHtml}
-        </div>
-        <h4 class="timeline-role">${loc.degree}</h4>
-        <p class="timeline-org">${loc.school}</p>
-        <p class="timeline-desc">${loc.desc}</p>
-      </li>
-    `;
-  }).join('');
-}
-
-function renderProjectFilters() {
-  const filterBar = document.getElementById('projectsFilterBar');
-  if (!filterBar) return;
-
-  const tFilters = I18N[state.lang].projects.filters;
-  const keys = ['all', 'network', 'systems', 'dev', 'upcoming'];
-
-  filterBar.innerHTML = keys
-    .map((key) => {
-      const count =
-        key === 'all'
-          ? PROJECTS.length
-          : PROJECTS.filter((p) => p.categories.includes(key)).length;
-      const active = state.projectFilter === key;
-      return `
-        <button type="button" class="filter-btn ${active ? 'is-active' : ''}" data-project-filter="${key}" aria-pressed="${active}">
-          <span>${tFilters[key]}</span>
-          <span class="filter-count">${count}</span>
-        </button>
-      `;
-    })
-    .join('');
-}
-
-function renderProjects() {
-  const grid = document.getElementById('projectsGrid');
-  if (!grid) return;
-
-  const lang = state.lang;
-  const tProj = I18N[lang].projects;
-
-  const filtered =
-    state.projectFilter === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.categories.includes(state.projectFilter));
-
-  grid.innerHTML = filtered
-    .map((project) => {
-      const loc = project[lang];
-      const tags = lang === 'en' && project.enTags ? project.enTags : project.tags;
-      const reportBadge = project.reportUrl
-        ? `<span class="project-report-dot">${tProj.reportBadge}</span>`
-        : '';
-
-      return `
-        <article
-          class="project-card ${project.upcoming ? 'is-upcoming' : ''}"
-          tabindex="0"
-          role="button"
-          data-open-project="${project.id}"
-          aria-label="${loc.title}"
-        >
-          <div>
-            <div class="project-card-top">
-              <span class="project-cat-badge">${loc.categoryLabel}</span>
-              ${reportBadge}
-            </div>
-            <h3 class="project-title">${loc.title}</h3>
-            <p class="project-summary">${loc.summary}</p>
-          </div>
-          <div class="project-footer">
-            <ul class="tag-list">
-              ${tags.map((tag) => `<li class="tech-tag">${tag}</li>`).join('')}
-            </ul>
-            <span class="project-open-hint">
-              ${project.upcoming ? tProj.viewRoadmap : tProj.viewDetails}
-              ${ICONS.arrowRight}
-            </span>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-}
-
-function renderTechWatch() {
-  const grid = document.getElementById('watchGrid');
-  const pipeline = document.getElementById('watchPipelineSteps');
-  if (!grid || !pipeline) return;
-
-  const lang = state.lang;
-  const tWatch = I18N[lang].watch;
-
-  grid.innerHTML = TECH_WATCH.map((item) => {
-    const loc = item[lang];
-    return `
-      <article class="watch-card">
-        <div>
-          <div class="watch-status-row">
-            <div class="skill-card-icon-wrap" aria-hidden="true">${ICONS[item.icon] || ICONS.shield}</div>
-            <span class="watch-feed-pill">
-              <span class="watch-feed-dot"></span>
-              ${tWatch.feedActive} · ${item.code}
-            </span>
-          </div>
-          <h3 class="watch-title">${loc.title}</h3>
-          <p class="watch-desc">${loc.desc}</p>
-        </div>
-        <ul class="tag-list">
-          ${loc.sources.map((src) => `<li class="tech-tag">${src}</li>`).join('')}
-        </ul>
-      </article>
-    `;
-  }).join('');
-
-  pipeline.innerHTML = tWatch.pipelineSteps
-    .map((step, idx) => {
-      const sep = idx < tWatch.pipelineSteps.length - 1 ? '<span class="pipeline-sep" aria-hidden="true">→</span>' : '';
-      return `<span class="pipeline-step">${step}</span>${sep}`;
-    })
-    .join('');
-}
-
-/* ---------- Modal System (Project Details + PDF Viewer) ---------- */
+/* ---------- Modals: Project Tabbed Documentation & Modern PDF Viewer ---------- */
 function lockBodyScroll() {
-  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+  const sw = window.innerWidth - document.documentElement.clientWidth;
   document.body.classList.add('modal-open');
-  if (scrollbarWidth > 0) {
-    document.body.style.paddingRight = `${scrollbarWidth}px`;
-  }
+  if (sw > 0) document.body.style.paddingRight = `${sw}px`;
 }
 
 function unlockBodyScroll() {
-  const anyOpen = document.querySelector('.modal-backdrop.is-open');
-  if (!anyOpen) {
+  const anyModal =
+    document.querySelector('.modal-backdrop.is-open') ||
+    document.querySelector('.palette-backdrop.is-open');
+  if (!anyModal) {
     document.body.classList.remove('modal-open');
     document.body.style.paddingRight = '';
   }
 }
 
-function renderProjectModalContent(projectId) {
+function renderProjectModal(projectId) {
   const project = PROJECTS.find((p) => p.id === projectId);
   if (!project) return;
 
   const lang = state.lang;
   const loc = project[lang];
   const tags = lang === 'en' && project.enTags ? project.enTags : project.tags;
-  const tModal = I18N[lang].modal;
+  const tProj = I18N[lang].projects;
+  const tPdf = I18N[lang].pdf;
 
   const badgeEl = document.getElementById('projectModalBadge');
   const titleEl = document.getElementById('projectModalTitle');
+  const tabsEl = document.getElementById('projectModalTabs');
   const bodyEl = document.getElementById('projectModalBody');
   const footerActions = document.getElementById('projectModalActions');
 
-  if (badgeEl) {
-    badgeEl.textContent = loc.categoryLabel;
-    badgeEl.className = `project-cat-badge`;
-  }
+  if (badgeEl) badgeEl.textContent = loc.categoryLabel;
   if (titleEl) titleEl.textContent = loc.title;
 
+  const tabs = [
+    { id: 'context', label: tProj.modalTabs.context },
+    { id: 'architecture', label: tProj.modalTabs.architecture },
+    { id: 'stack', label: tProj.modalTabs.stack },
+    { id: 'takeaways', label: tProj.modalTabs.takeaways },
+  ];
+
+  // Rich tabbed navigation for detailed projects (EPSI Bot & SpaceFarm), clean single-flow for PDF / upcoming
+  if (tabsEl) {
+    if (project.hasRichDocs) {
+      tabsEl.style.display = 'flex';
+      tabsEl.innerHTML = tabs
+        .map(
+          (tab) => `
+          <button
+            type="button"
+            class="modal-tab-btn ${state.activeProjectTab === tab.id ? 'is-active' : ''}"
+            data-project-tab="${tab.id}"
+            role="tab"
+            aria-selected="${state.activeProjectTab === tab.id}"
+          >${tab.label}</button>`
+        )
+        .join('');
+    } else {
+      tabsEl.style.display = 'none';
+      tabsEl.innerHTML = '';
+    }
+  }
+
+  const featuresHtml = `
+    <div class="modal-feature-list">
+      ${loc.features
+        .map(
+          (f) => `
+        <div class="modal-feature-item">
+          <div class="modal-feature-title">${f.title}</div>
+          <p class="modal-feature-desc">${f.desc}</p>
+        </div>`
+        )
+        .join('')}
+    </div>
+  `;
+
+  const stackHtml = `
+    <ul class="tag-list">
+      ${tags.map((tag) => `<li class="tech-tag">${tag}</li>`).join('')}
+    </ul>
+  `;
+
+  const pdfSectionHtml = project.reportUrl
+    ? `
+      <div class="modal-section" style="margin-top:1.35rem;">
+        <div class="modal-section-label">PDF</div>
+        ${renderPdfBox({
+          path: project.reportUrl,
+          downloadName: project.reportDownloadName,
+          title: loc.title,
+          subtitle: loc.categoryLabel,
+          badge: 'RAPPORT · PDF',
+          previewLabel: tPdf.preview,
+          downloadLabel: tPdf.download,
+          wide: true,
+        })}
+      </div>`
+    : '';
+
   if (bodyEl) {
-    bodyEl.innerHTML = `
-      <div class="modal-section">
-        <div class="modal-section-label">${tModal.objective}</div>
-        <p class="modal-text">${loc.objective}</p>
-      </div>
-      <div class="modal-section">
-        <div class="modal-section-label">${tModal.architecture}</div>
-        <ul class="modal-bullets">
-          ${loc.highlights.map((h) => `<li>${h}</li>`).join('')}
-        </ul>
-      </div>
-      <div class="modal-section">
-        <div class="modal-section-label">${tModal.stack}</div>
-        <ul class="tag-list">
-          ${tags.map((tag) => `<li class="tech-tag">${tag}</li>`).join('')}
-        </ul>
-      </div>
-    `;
+    if (project.hasRichDocs) {
+      if (state.activeProjectTab === 'context') {
+        bodyEl.innerHTML = `
+          <div class="modal-section">
+            <div class="modal-section-label">${tProj.modalTabs.context}</div>
+            <p class="modal-text">${loc.context}</p>
+          </div>
+          <div class="modal-section">
+            <div class="modal-section-label">${tProj.modalTabs.stack}</div>
+            ${stackHtml}
+          </div>`;
+      } else if (state.activeProjectTab === 'architecture') {
+        bodyEl.innerHTML = `
+          <div class="modal-section">
+            <div class="modal-section-label">${tProj.modalTabs.architecture}</div>
+            ${featuresHtml}
+          </div>`;
+      } else if (state.activeProjectTab === 'stack') {
+        bodyEl.innerHTML = `
+          <div class="modal-section">
+            <div class="modal-section-label">${tProj.modalTabs.stack}</div>
+            ${stackHtml}
+          </div>
+          <div class="modal-section">
+            <div class="modal-section-label">${tProj.modalTabs.context}</div>
+            <p class="modal-text">${loc.summary}</p>
+          </div>`;
+      } else {
+        bodyEl.innerHTML = `
+          <div class="modal-section">
+            <div class="modal-section-label">${tProj.modalTabs.takeaways}</div>
+            <p class="modal-text">${loc.takeaways}</p>
+          </div>`;
+      }
+    } else {
+      bodyEl.innerHTML = `
+        <div class="modal-section">
+          <div class="modal-section-label">${tProj.modalTabs.context}</div>
+          <p class="modal-text">${loc.context}</p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">${tProj.modalTabs.architecture}</div>
+          ${featuresHtml}
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">${tProj.modalTabs.stack}</div>
+          ${stackHtml}
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-label">${tProj.modalTabs.takeaways}</div>
+          <p class="modal-text">${loc.takeaways}</p>
+        </div>
+        ${pdfSectionHtml}
+      `;
+    }
   }
 
   if (footerActions) {
-    footerActions.innerHTML = project.reportUrl
-      ? `
-        <button type="button" class="btn btn-primary btn-sm" data-open-pdf="${project.reportUrl}" data-pdf-title="${loc.title}">
-          ${ICONS.fileText}
-          <span>${tModal.openReport}</span>
-        </button>`
-      : '';
+    let actions = '';
+    if (project.repoUrl) {
+      actions += `
+        <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          ${ICONS.github}
+          <span>${tProj.githubRepoBtn}</span>
+        </a>`;
+    }
+    if (project.reportUrl) {
+      actions += `
+        <button type="button" class="btn btn-primary btn-sm" data-open-pdf="${project.reportUrl}" data-pdf-title="${loc.title}" data-pdf-download="${project.reportDownloadName || ''}">
+          ${ICONS.eye}
+          <span>${tPdf.preview} PDF</span>
+        </button>`;
+    }
+    footerActions.innerHTML = actions;
   }
 }
 
@@ -561,7 +471,8 @@ function openProjectModal(projectId) {
   const modal = document.getElementById('projectModal');
   if (!modal) return;
   state.activeProjectId = projectId;
-  renderProjectModalContent(projectId);
+  state.activeProjectTab = 'context';
+  renderProjectModal(projectId);
   modal.classList.add('is-open');
   modal.setAttribute('aria-hidden', 'false');
   lockBodyScroll();
@@ -577,28 +488,67 @@ function closeProjectModal() {
   unlockBodyScroll();
 }
 
+function isLikelyMobilePdfBlocked() {
+  const narrow = window.innerWidth <= 680;
+  const mobileUA = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+  return narrow || mobileUA;
+}
+
 function openPdfModal(path, title, downloadName = '') {
   const modal = document.getElementById('pdfModal');
   const frame = document.getElementById('pdfModalFrame');
+  const loader = document.getElementById('pdfModalLoader');
+  const mobileCard = document.getElementById('pdfMobileCard');
   const titleEl = document.getElementById('pdfModalTitle');
   const newTabLink = document.getElementById('pdfNewTabLink');
   const downloadLink = document.getElementById('pdfDownloadLink');
+  const mobileOpenLink = document.getElementById('pdfMobileOpenLink');
+  const mobileDownloadLink = document.getElementById('pdfMobileDownloadLink');
   const fallbackDownload = document.getElementById('pdfFallbackDownload');
 
   if (!modal || !frame) return;
 
-  state.activePdf = { path, title, downloadName };
+  const safeDownload = downloadName || path.split('/').pop() || 'document.pdf';
   if (titleEl) titleEl.textContent = title;
-  frame.src = `${path}#view=FitH`;
-
   if (newTabLink) newTabLink.href = path;
   if (downloadLink) {
     downloadLink.href = path;
-    downloadLink.setAttribute('download', downloadName || path.split('/').pop() || 'document.pdf');
+    downloadLink.setAttribute('download', safeDownload);
+  }
+  if (mobileOpenLink) mobileOpenLink.href = path;
+  if (mobileDownloadLink) {
+    mobileDownloadLink.href = path;
+    mobileDownloadLink.setAttribute('download', safeDownload);
   }
   if (fallbackDownload) {
     fallbackDownload.href = path;
-    fallbackDownload.setAttribute('download', downloadName || path.split('/').pop() || 'document.pdf');
+    fallbackDownload.setAttribute('download', safeDownload);
+  }
+
+  const loadInlineFrame = () => {
+    if (mobileCard) mobileCard.classList.remove('is-forced-show');
+    frame.style.display = 'block';
+    loader?.classList.remove('is-hidden');
+
+    const hideLoader = () => loader?.classList.add('is-hidden');
+    frame.onload = hideLoader;
+    window.clearTimeout(pdfLoadTimer);
+    pdfLoadTimer = window.setTimeout(hideLoader, 1600);
+    frame.src = `${path}#view=FitH`;
+  };
+
+  if (isLikelyMobilePdfBlocked() && mobileCard) {
+    frame.src = 'about:blank';
+    frame.style.display = 'none';
+    loader?.classList.add('is-hidden');
+    mobileCard.classList.add('is-forced-show');
+
+    const tryInlineBtn = document.getElementById('pdfMobileTryInline');
+    if (tryInlineBtn) {
+      tryInlineBtn.onclick = loadInlineFrame;
+    }
+  } else {
+    loadInlineFrame();
   }
 
   modal.classList.add('is-open');
@@ -613,20 +563,23 @@ function closePdfModal() {
   if (!modal) return;
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
+  window.clearTimeout(pdfLoadTimer);
   if (frame) frame.src = 'about:blank';
-  state.activePdf = null;
   unlockBodyScroll();
 }
 
 function openCvPreview() {
-  const title = I18N[state.lang].contact.cvTitle;
-  openPdfModal(SITE_CONFIG.cv.path, title, SITE_CONFIG.cv.downloadFilename);
+  openPdfModal(
+    SITE_CONFIG.cv.path,
+    I18N[state.lang].contact.cvBoxTitle,
+    SITE_CONFIG.cv.downloadFilename
+  );
 }
 
-/* ---------- Copy Email with Toast ---------- */
-async function copyEmailAddress(buttonEl) {
+/* ---------- Copy Email ---------- */
+async function copyEmailAddress(buttonEl = null) {
   const email = SITE_CONFIG.email;
-  const tContact = I18N[state.lang].contact.cards;
+  const tCards = I18N[state.lang].contact.cards;
   const tToast = I18N[state.lang].toast;
 
   let copied = false;
@@ -638,18 +591,17 @@ async function copyEmailAddress(buttonEl) {
       copied = false;
     }
   }
-
   if (!copied) {
     try {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = email;
-      tempInput.setAttribute('readonly', '');
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
       copied = document.execCommand('copy');
-      document.body.removeChild(tempInput);
+      document.body.removeChild(ta);
     } catch {
       copied = false;
     }
@@ -658,10 +610,10 @@ async function copyEmailAddress(buttonEl) {
   if (copied) {
     showToast(tToast.emailCopied);
     if (buttonEl) {
-      const labelSpan = buttonEl.querySelector('span');
-      if (labelSpan) labelSpan.textContent = tContact.copiedBtn;
+      const label = buttonEl.querySelector('span');
+      if (label) label.textContent = tCards.copiedBtn;
       window.setTimeout(() => {
-        if (labelSpan) labelSpan.textContent = I18N[state.lang].contact.cards.copyBtn;
+        if (label) label.textContent = I18N[state.lang].contact.cards.copyBtn;
       }, 2200);
     }
   } else {
@@ -669,97 +621,77 @@ async function copyEmailAddress(buttonEl) {
   }
 }
 
-/* ---------- Serverless Contact Form + Automatic mailto: Fallback ---------- */
-function isFormKeyConfigured() {
-  const key = (SITE_CONFIG.contactForm.accessKey || '').trim();
-  return key.length > 0 && key !== 'YOUR_ACCESS_KEY';
-}
-
-function updateFormModeNote() {
-  const noteEl = document.getElementById('contactFormNote');
-  if (!noteEl) return;
-  const tForm = I18N[state.lang].contact.form;
-  noteEl.textContent = isFormKeyConfigured() ? tForm.noteDirect : tForm.noteFallback;
-}
-
-function setFormFeedback(type, message) {
-  const statusEl = document.getElementById('contactFormStatus');
-  if (!statusEl) return;
-  statusEl.className = `form-status is-visible ${type === 'error' ? 'is-error' : 'is-success'}`;
-  statusEl.textContent = message;
-}
-
-function initContactForm() {
+/* ---------- Contact Form (Web3Forms / Formspree + mailto: fallback) ---------- */
+function bindContactForm() {
   const form = document.getElementById('contactForm');
   const submitBtn = document.getElementById('contactSubmitBtn');
+  const statusEl = document.getElementById('contactFormStatus');
   if (!form || !submitBtn) return;
+
+  const setStatus = (type, msg) => {
+    if (!statusEl) return;
+    statusEl.className = `form-status is-visible ${type === 'error' ? 'is-error' : 'is-success'}`;
+    statusEl.textContent = msg;
+  };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const tForm = I18N[state.lang].contact.form;
+    const fd = new FormData(form);
+    if (fd.get('botcheck')) return;
 
-    const formData = new FormData(form);
-    // Honeypot spam check
-    if (formData.get('botcheck')) return;
-
-    const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const subject = String(formData.get('subject') || '').trim();
-    const message = String(formData.get('message') || '').trim();
+    const name = String(fd.get('name') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const subject = String(fd.get('subject') || '').trim();
+    const message = String(fd.get('message') || '').trim();
 
     if (!name || !email || !subject || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setFormFeedback('error', tForm.errorValidation);
+      setStatus('error', tForm.errorValidation);
       return;
     }
 
-    // Automatic mailto: fallback while accessKey is still placeholder
     if (!isFormKeyConfigured()) {
       const bodyText = `${message}\n\n---\n${name} (${email})`;
-      const mailtoUrl = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-      window.location.href = mailtoUrl;
-      setFormFeedback('success', tForm.successFallback);
+      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      setStatus('success', tForm.successFallback);
       showToast(tForm.successFallback);
       return;
     }
 
-    // Serverless API Submission (Web3Forms or Formspree)
     const originalHtml = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span><span>${tForm.sendingBtn}</span>`;
 
     try {
       const { provider, accessKey } = SITE_CONFIG.contactForm;
-      let response;
-
-      if (provider === 'formspree') {
-        response = await fetch(`https://formspree.io/f/${encodeURIComponent(accessKey)}`, {
-          method: 'POST',
-          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, subject, message }),
-        });
-      } else {
-        response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            access_key: accessKey,
-            from_name: name,
-            email,
-            subject: `[Portfolio] ${subject}`,
-            message,
-          }),
-        });
-      }
+      const response =
+        provider === 'formspree'
+          ? await fetch(`https://formspree.io/f/${encodeURIComponent(accessKey)}`, {
+              method: 'POST',
+              headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+              body: JSON.stringify({ name, email, subject, message }),
+            })
+          : await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                access_key: accessKey,
+                from_name: name,
+                email,
+                subject: `[Portfolio] ${subject}`,
+                message,
+              }),
+            });
 
       if (response.ok) {
         form.reset();
-        setFormFeedback('success', tForm.successDirect);
+        setStatus('success', tForm.successDirect);
         showToast(tForm.successDirect);
       } else {
-        setFormFeedback('error', tForm.errorGeneric);
+        setStatus('error', tForm.errorGeneric);
       }
     } catch {
-      setFormFeedback('error', tForm.errorGeneric);
+      setStatus('error', tForm.errorGeneric);
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalHtml;
@@ -767,22 +699,21 @@ function initContactForm() {
   });
 }
 
-/* ---------- Navigation, Mobile Drawer, Scroll Spy & Reveal ---------- */
-function initNavigation() {
-  const header = document.getElementById('siteHeader');
+/* ---------- Mobile Drawer & Scroll State ---------- */
+function initShellNavigation() {
+  const navBar = document.getElementById('floatingNav');
   const mobileToggle = document.getElementById('mobileMenuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
 
-  function setDrawerOpen(open) {
+  const setDrawerOpen = (open) => {
     if (!mobileDrawer || !mobileToggle) return;
     mobileDrawer.classList.toggle('is-open', open);
     mobileDrawer.setAttribute('aria-hidden', String(!open));
     mobileToggle.setAttribute('aria-expanded', String(open));
-  }
+  };
 
   mobileToggle?.addEventListener('click', () => {
-    const isOpen = mobileDrawer?.classList.contains('is-open');
-    setDrawerOpen(!isOpen);
+    setDrawerOpen(!mobileDrawer?.classList.contains('is-open'));
   });
 
   mobileDrawer?.addEventListener('click', (e) => {
@@ -791,76 +722,24 @@ function initNavigation() {
     }
   });
 
-  // Sticky navbar elevation on scroll
-  const onScroll = () => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 12);
-  };
+  const onScroll = () => navBar?.classList.toggle('is-scrolled', window.scrollY > 14);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  // Active section Scroll-Spy
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-link[data-section], .mobile-nav-link[data-section]');
-
-  const spyObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.getAttribute('id');
-        navLinks.forEach((link) => {
-          link.classList.toggle('is-active', link.getAttribute('data-section') === id);
-        });
-      });
-    },
-    { rootMargin: '-32% 0px -55% 0px', threshold: 0 }
-  );
-
-  sections.forEach((sec) => spyObserver.observe(sec));
-
-  // Scroll Reveal animations (low threshold + generous rootMargin so tall sections reveal immediately)
-  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
-  );
-
-  const revealIfInView = () => {
-    const vh = window.innerHeight || 900;
-    revealEls.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top < vh + 120 && rect.bottom > -120) {
-        el.classList.add('is-visible');
-        revealObserver.unobserve(el);
-      }
-    });
-  };
-
-  revealEls.forEach((el) => revealObserver.observe(el));
-  window.addEventListener('scroll', revealIfInView, { passive: true });
-  window.addEventListener('hashchange', revealIfInView);
-  revealIfInView();
 
   return { setDrawerOpen };
 }
 
 /* ---------- Global Event Delegation ---------- */
 function bindGlobalEvents(navCtrl) {
-  // Static CV download links from config
-  document.querySelectorAll('[data-cv-download]').forEach((link) => {
-    link.setAttribute('href', SITE_CONFIG.cv.path);
-    link.setAttribute('download', SITE_CONFIG.cv.downloadFilename);
-  });
-
   document.addEventListener('click', (e) => {
-    // Open CV preview modal
+    // Open Command Palette
+    if (e.target.closest('[data-action="open-palette"]')) {
+      navCtrl?.setDrawerOpen(false);
+      paletteController?.open();
+      return;
+    }
+
+    // Open CV PDF preview
     if (e.target.closest('[data-action="open-cv"]')) {
       e.preventDefault();
       navCtrl?.setDrawerOpen(false);
@@ -868,19 +747,17 @@ function bindGlobalEvents(navCtrl) {
       return;
     }
 
-    // Theme toggle
+    // Toggle theme
     if (e.target.closest('[data-action="toggle-theme"]')) {
       toggleTheme(true);
       return;
     }
 
-    // Language switch button
+    // Switch FR / EN
     const langBtn = e.target.closest('[data-lang-choice]');
     if (langBtn) {
-      const targetLang = langBtn.getAttribute('data-lang-choice');
-      if (targetLang && targetLang !== state.lang) {
-        applyLanguage(targetLang, true);
-      }
+      const target = langBtn.getAttribute('data-lang-choice');
+      if (target && target !== state.lang) applyLanguage(target, true);
       return;
     }
 
@@ -891,55 +768,101 @@ function bindGlobalEvents(navCtrl) {
       return;
     }
 
-    // Parcours filter
+    // Open PDF modal (CV, Cisco certs, Project PDF reports)
+    const pdfBtn = e.target.closest('[data-open-pdf]');
+    if (pdfBtn) {
+      const path = pdfBtn.getAttribute('data-open-pdf');
+      const title = pdfBtn.getAttribute('data-pdf-title') || 'Document PDF';
+      const downloadName = pdfBtn.getAttribute('data-pdf-download') || '';
+      if (path) openPdfModal(path, title, downloadName);
+      return;
+    }
+
+    // Parcours filter (in-place update)
     const parcoursBtn = e.target.closest('[data-parcours-filter]');
     if (parcoursBtn) {
       state.parcoursFilter = parcoursBtn.getAttribute('data-parcours-filter') || 'all';
-      renderParcours();
+      document.querySelectorAll('[data-parcours-filter]').forEach((b) => {
+        const active = b.getAttribute('data-parcours-filter') === state.parcoursFilter;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const listEl = document.getElementById('experienceTimeline');
+      if (listEl) listEl.innerHTML = renderParcoursExperiencesHtml(state.lang, state.parcoursFilter);
       return;
     }
 
-    // Project category filter
+    // ESRF mission pole filter (in-place update)
+    const esrfBtn = e.target.closest('[data-esrf-filter]');
+    if (esrfBtn) {
+      state.esrfFilter = esrfBtn.getAttribute('data-esrf-filter') || 'all';
+      document.querySelectorAll('[data-esrf-filter]').forEach((b) => {
+        const active = b.getAttribute('data-esrf-filter') === state.esrfFilter;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const gridEl = document.getElementById('esrfMissionsGrid');
+      if (gridEl) gridEl.innerHTML = renderEsrfMissionsHtml(state.lang, state.esrfFilter);
+      return;
+    }
+
+    // Projects category filter (in-place update)
     const projFilterBtn = e.target.closest('[data-project-filter]');
     if (projFilterBtn) {
       state.projectFilter = projFilterBtn.getAttribute('data-project-filter') || 'all';
-      renderProjectFilters();
-      renderProjects();
+      document.querySelectorAll('[data-project-filter]').forEach((b) => {
+        const active = b.getAttribute('data-project-filter') === state.projectFilter;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const gridEl = document.getElementById('projectsGrid');
+      if (gridEl) gridEl.innerHTML = renderProjectsGridHtml(state.lang, state.projectFilter);
       return;
     }
 
-    // Open PDF modal (certs or project reports)
-    const pdfTrigger = e.target.closest('[data-open-pdf]');
-    if (pdfTrigger) {
-      const path = pdfTrigger.getAttribute('data-open-pdf');
-      const title = pdfTrigger.getAttribute('data-pdf-title') || 'Document PDF';
-      if (path) openPdfModal(path, title);
+    // Project modal tabs
+    const tabBtn = e.target.closest('[data-project-tab]');
+    if (tabBtn && state.activeProjectId) {
+      state.activeProjectTab = tabBtn.getAttribute('data-project-tab') || 'context';
+      renderProjectModal(state.activeProjectId);
       return;
     }
 
-    // Open project detail modal
+    // Open project modal
     const projectCard = e.target.closest('[data-open-project]');
     if (projectCard) {
-      const projectId = projectCard.getAttribute('data-open-project');
-      if (projectId) openProjectModal(projectId);
+      const id = projectCard.getAttribute('data-open-project');
+      if (id) openProjectModal(id);
       return;
     }
 
-    // Close modals via close button or backdrop
+    // Close modals
     if (e.target.closest('[data-close-project-modal]') || e.target.id === 'projectModal') {
       closeProjectModal();
       return;
     }
-
     if (e.target.closest('[data-close-pdf-modal]') || e.target.id === 'pdfModal') {
       closePdfModal();
     }
   });
 
-  // Keyboard support for project cards & Escape key
+  // Global Keyboard Shortcuts: Ctrl+K / Cmd+K, Escape, Enter on Project Card
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (paletteController?.isOpen()) {
+        paletteController.close();
+      } else {
+        navCtrl?.setDrawerOpen(false);
+        paletteController?.open();
+      }
+      return;
+    }
+
     if (e.key === 'Escape') {
-      if (document.getElementById('pdfModal')?.classList.contains('is-open')) {
+      if (paletteController?.isOpen()) {
+        paletteController.close();
+      } else if (document.getElementById('pdfModal')?.classList.contains('is-open')) {
         closePdfModal();
       } else if (document.getElementById('projectModal')?.classList.contains('is-open')) {
         closeProjectModal();
@@ -955,28 +878,47 @@ function bindGlobalEvents(navCtrl) {
       if (id) openProjectModal(id);
     }
   });
+
+  // Hash Router Listener
+  window.addEventListener('hashchange', () => {
+    const nextRoute = parseRouteFromHash();
+    if (nextRoute !== state.route) {
+      state.route = nextRoute;
+      mountCurrentView({ animateTransition: true });
+    }
+  });
 }
 
 /* ---------- Bootstrap ---------- */
 document.addEventListener('DOMContentLoaded', () => {
-  const navCtrl = initNavigation();
-  topologyController = initTopologyCanvas('heroTopologyCanvas');
+  const navCtrl = initShellNavigation();
+  initInteractiveEffects();
+  beamController = initBeamCanvas('beamCanvas');
 
-  terminalController = createInteractiveTerminal({
-    outputEl: document.getElementById('terminalOutput'),
-    inputEl: document.getElementById('terminalInput'),
-    formEl: document.getElementById('terminalForm'),
-    chipsContainer: document.getElementById('terminalChips'),
+  paletteController = createCommandPalette({
+    backdropEl: document.getElementById('commandPalette'),
+    inputEl: document.getElementById('paletteInput'),
+    listEl: document.getElementById('paletteList'),
     getLang: () => state.lang,
+    onNavigate: (route) => navigateTo(route),
     onOpenCv: openCvPreview,
-    onToggleTheme: () => toggleTheme(false),
-    onToggleLang: () => toggleLanguage(false),
+    onOpenPdf: (path, title, dl) => openPdfModal(path, title, dl),
+    onRunTerminalCmd: (cmd) => navigateTo('accueil', { runTerminal: cmd }),
+    onCopyEmail: () => copyEmailAddress(null),
+    onToggleLang: () => toggleLanguage(true),
+    onToggleTheme: () => toggleTheme(true),
   });
 
   bindGlobalEvents(navCtrl);
-  initContactForm();
 
-  // Initial theme & language render
-  applyTheme(state.theme, false);
-  applyLanguage(state.lang, false);
+  // Normalize initial hash cleanly to #/accueil if missing
+  if (!window.location.hash || !ROUTE_ORDER.includes(parseRouteFromHash())) {
+    state.route = 'accueil';
+    window.history.replaceState(null, '', '#/accueil');
+  } else {
+    state.route = parseRouteFromHash();
+  }
+
+  applyShellTranslations();
+  mountCurrentView({ animateTransition: false });
 });

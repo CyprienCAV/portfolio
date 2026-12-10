@@ -1,9 +1,7 @@
 /**
  * ============================================================================
- * DONNÉES STRUCTURÉES BILINGUES — Compétences, Certifs, Parcours, Projets, Veille
+ * DONNÉES STRUCTURÉES BILINGUES V2 — Parcours, EPSI, ESRF, Projets & Veille
  * ============================================================================
- * Pour ajouter ou mettre à jour un projet plus tard (notamment les 3 cartes
- * "À venir"), il suffit d'éditer l'objet correspondant dans `PROJECTS`.
  */
 
 export const SKILL_CATEGORIES = [
@@ -15,28 +13,28 @@ export const SKILL_CATEGORIES = [
     hasSchematic: true,
     fr: {
       title: 'Réseaux & Infrastructures',
-      desc: 'Conception, segmentation, supervision et exploitation physique & logique des infrastructures réseau et datacenter.',
+      desc: 'Administration Cisco, câblage cuivre & fibre optique, segmentation VLAN, PoE, supervision et exploitation en environnement critique.',
       tags: [
-        'Ethernet',
-        'Fibre optique',
-        'InfiniBand',
-        'Wi-Fi',
+        'Cisco (Console Série / Switch)',
+        'Ethernet & PoE',
+        'Fibre optique (Multimode / Rad-Hard)',
+        'InfiniBand & Wi-Fi',
         'Segmentation VLAN',
-        'Supervision & Exploitation',
+        'DHCP / NTP / GORGY Timing',
         'Routage / Pare-feu (OPNsense)',
         'Baies & Racks Data-Center',
       ],
     },
     en: {
       title: 'Networking & Infrastructure',
-      desc: 'Design, segmentation, monitoring, and physical/logical operations of enterprise and datacenter network fabrics.',
+      desc: 'Cisco administration, copper & fiber optics, VLAN segmentation, PoE, continuous monitoring, and operations in critical environments.',
       tags: [
-        'Ethernet',
-        'Fiber Optics',
-        'InfiniBand',
-        'Wi-Fi',
+        'Cisco (Serial Console / Switches)',
+        'Ethernet & PoE',
+        'Fiber Optics (Multimode / Rad-Hard)',
+        'InfiniBand & Wi-Fi',
         'VLAN Segmentation',
-        'Network Monitoring & Ops',
+        'DHCP / NTP / GORGY Timing',
         'Routing / Firewall (OPNsense)',
         'Data-Center Racks & Patching',
       ],
@@ -49,38 +47,30 @@ export const SKILL_CATEGORIES = [
     icon: 'server',
     fr: {
       title: 'Systèmes & Virtualisation',
-      desc: "Administration multi-OS, gestion d'annuaire, stockage redondé et plateformes d'hypervision.",
+      desc: "Administration multi-OS, annuaire Active Directory, stockage redondé RAID, supervision et plateformes d'hypervision.",
       tags: [
         'Windows Server 2016/2019/2022',
         'Active Directory',
         'DNS / DHCP / GPO',
-        'RAID',
-        'Windows 10/11',
-        'Linux (Ubuntu / Debian)',
-        'Proxmox',
-        'VMware',
-        'Hyper-V',
-        'VirtualBox',
-        'SCCM',
-        'Outils ITSM',
+        'RAID & Quotas',
+        'Linux (Ubuntu / Debian / Raspberry Pi)',
+        'Proxmox / VMware / Hyper-V',
+        'Zabbix / SmokePing / Netdata',
+        'SCCM & Outils ITSM',
       ],
     },
     en: {
       title: 'Systems & Virtualization',
-      desc: 'Cross-platform server administration, directory services, redundant storage, and hypervisor management.',
+      desc: 'Cross-platform server administration, Active Directory, redundant RAID storage, telemetry, and virtualization hypervisors.',
       tags: [
         'Windows Server 2016/2019/2022',
         'Active Directory',
         'DNS / DHCP / GPO',
-        'RAID',
-        'Windows 10/11',
-        'Linux (Ubuntu / Debian)',
-        'Proxmox',
-        'VMware',
-        'Hyper-V',
-        'VirtualBox',
-        'SCCM',
-        'ITSM Tools',
+        'RAID & Quotas',
+        'Linux (Ubuntu / Debian / Raspberry Pi)',
+        'Proxmox / VMware / Hyper-V',
+        'Zabbix / SmokePing / Netdata',
+        'SCCM & ITSM Tools',
       ],
     },
   },
@@ -91,24 +81,26 @@ export const SKILL_CATEGORIES = [
     icon: 'shield',
     fr: {
       title: 'Sécurité & Sûreté',
-      desc: 'Convergence entre sûreté physique électronique, durcissement système et veille cyber active.',
+      desc: 'Convergence entre sûreté physique électronique, durcissement système, conformité RGPD et veille vulnérabilités active.',
       tags: [
         "Contrôle d'accès",
         'Vidéosurveillance',
         'Systèmes intégrés',
         "Durcissement d'infrastructure",
-        'Veille vulnérabilités (CERT-FR / ANSSI)',
+        'Conformité RGPD',
+        'Veille CERT-FR / ANSSI',
       ],
     },
     en: {
       title: 'Security & Physical Safety',
-      desc: 'Bridging physical electronic security systems, infrastructure hardening, and proactive vulnerability tracking.',
+      desc: 'Bridging physical electronic security systems, infrastructure hardening, GDPR compliance, and proactive vulnerability tracking.',
       tags: [
         'Access Control',
         'Video Surveillance',
         'Integrated Systems',
         'Infrastructure Hardening',
-        'Threat Watch (CERT-FR / ANSSI)',
+        'GDPR Compliance',
+        'CERT-FR / ANSSI Threat Watch',
       ],
     },
   },
@@ -118,14 +110,30 @@ export const SKILL_CATEGORIES = [
     code: 'DEV.AUTO',
     icon: 'code',
     fr: {
-      title: 'Développement & Automatisation',
-      desc: "Scripting d'exploitation, outillage interne, intégration d'API et interfaces web de supervision.",
-      tags: ['Python', 'Scripting', 'PHP', 'MySQL', 'HTML5 / CSS3', 'Git / GitHub'],
+      title: 'Développement, Outillage & 3D',
+      desc: "Développement d'applications de bureau internes, bots d'automatisation, dashboards web et modélisation technique.",
+      tags: [
+        'Python & Qt (Desktop)',
+        'Discord API',
+        'Node.js & Scripting',
+        'PHP & MySQL',
+        'HTML5 / CSS3',
+        'Git / GitHub',
+        'OpenSCAD & Blender',
+      ],
     },
     en: {
-      title: 'Development & Automation',
-      desc: 'Operational scripting, internal tooling, API integrations, and web monitoring interfaces.',
-      tags: ['Python', 'Scripting', 'PHP', 'MySQL', 'HTML5 / CSS3', 'Git / GitHub'],
+      title: 'Development, Tooling & 3D',
+      desc: 'Internal desktop utilities, automation bots, relational web dashboards, and 3D technical modeling.',
+      tags: [
+        'Python & Qt (Desktop)',
+        'Discord API',
+        'Node.js & Scripting',
+        'PHP & MySQL',
+        'HTML5 / CSS3',
+        'Git / GitHub',
+        'OpenSCAD & Blender',
+      ],
     },
   },
 ];
@@ -133,47 +141,50 @@ export const SKILL_CATEGORIES = [
 export const CERTIFICATIONS = [
   {
     id: 'cisco-networking',
-    issuer: 'Cisco NetAcad',
+    issuer: 'Cisco NetAcad · PDF',
     pdfPath: './assets/certifications/cisco-networking-basics.pdf',
+    downloadName: 'Cisco-Networking-Basics-Cyprien-Cavoli.pdf',
     fr: {
-      title: 'Cisco Certificate of Course Completion — Networking Basics',
+      title: 'Cisco — Networking Basics',
       date: 'Nov. 2024',
-      sub: 'Protocoles TCP/IP, adressage, commutation & routage fondamental.',
+      sub: 'Protocoles TCP/IP, adressage, commutation et fondations réseau.',
     },
     en: {
-      title: 'Cisco Certificate of Course Completion — Networking Basics',
+      title: 'Cisco — Networking Basics',
       date: 'Nov 2024',
-      sub: 'TCP/IP protocols, IP addressing, switching, and core routing fundamentals.',
+      sub: 'TCP/IP protocols, IP addressing, switching, and core networking.',
     },
   },
   {
     id: 'cisco-cyber',
-    issuer: 'Cisco NetAcad',
+    issuer: 'Cisco NetAcad · PDF',
     pdfPath: './assets/certifications/cisco-intro-cybersecurity.pdf',
+    downloadName: 'Cisco-Introduction-Cybersecurity-Cyprien-Cavoli.pdf',
     fr: {
-      title: 'Cisco Certificate of Course Completion — Introduction to Cybersecurity',
+      title: 'Cisco — Introduction to Cybersecurity',
       date: 'Déc. 2024',
-      sub: 'Principes de cyberdéfense, gestion des menaces et bonnes pratiques sécurité.',
+      sub: 'Principes de cyberdéfense, menaces et hygiène sécurité opérationnelle.',
     },
     en: {
-      title: 'Cisco Certificate of Course Completion — Introduction to Cybersecurity',
+      title: 'Cisco — Introduction to Cybersecurity',
       date: 'Dec 2024',
-      sub: 'Cyber defense fundamentals, threat landscape, and operational security hygiene.',
+      sub: 'Cyber defense fundamentals, threat landscape, and operational security.',
     },
   },
   {
     id: 'cisco-python',
-    issuer: 'Cisco NetAcad',
+    issuer: 'Cisco NetAcad · PDF',
     pdfPath: './assets/certifications/cisco-python-essentials-1.pdf',
+    downloadName: 'Cisco-Python-Essentials-1-Cyprien-Cavoli.pdf',
     fr: {
-      title: 'Cisco Certificate of Course Completion — Python Essentials 1',
+      title: 'Cisco — Python Essentials 1',
       date: 'Fév. 2026',
-      sub: 'Algorithmique, structures de données et fondamentaux du scripting Python.',
+      sub: 'Algorithmique, structures de données et fondamentaux Python.',
     },
     en: {
-      title: 'Cisco Certificate of Course Completion — Python Essentials 1',
+      title: 'Cisco — Python Essentials 1',
       date: 'Feb 2026',
-      sub: 'Algorithmic foundations, data structures, and Python scripting essentials.',
+      sub: 'Algorithmic foundations, data structures, and Python scripting.',
     },
   },
 ];
@@ -185,15 +196,15 @@ export const EXPERIENCES = [
     isCurrent: true,
     fr: {
       period: "Sept. 2026 – Aujourd'hui",
-      role: 'Alternant — Technicien Réseau',
+      role: 'Alternant — Technicien Réseau (IT Network)',
       org: 'ESRF (The European Synchrotron) · Grenoble',
-      desc: "Supervision et exploitation de l'infrastructure réseau du synchrotron.",
+      desc: "Cycle de vie complet de l'infrastructure réseau : Cisco, lignes de lumière, DHCP/VLAN/PoE, supervision Raspberry Pi, NTP/GORGY, fibre Rad-Hard et outillage Python/Qt.",
     },
     en: {
       period: 'Sep 2026 – Present',
-      role: 'Apprentice — Network Technician',
+      role: 'Apprentice — Network Technician (IT Network)',
       org: 'ESRF (The European Synchrotron) · Grenoble',
-      desc: 'Monitoring and operating the synchrotron network infrastructure in an international research environment.',
+      desc: 'Full lifecycle of synchrotron network infrastructure: Cisco hardware, beamline integration, DHCP/VLAN/PoE, Raspberry Pi monitoring, NTP/GORGY timing, Rad-Hard fiber, and Python/Qt tooling.',
     },
   },
   {
@@ -371,311 +382,785 @@ export const EDUCATION = [
   },
 ];
 
-export const PROJECTS = [
+/* ==================== DONNÉES PAGE EPSI (#/epsi) ==================== */
+export const EPSI_PILLARS = [
   {
-    id: 'equiflower',
-    categories: ['network', 'systems'],
-    upcoming: false,
-    tags: ['Proxmox', 'OPNsense', 'VLAN', 'Windows Server', 'Active Directory'],
-    reportUrl: null,
+    icon: 'server',
     fr: {
-      categoryLabel: 'Réseaux & Infra · Systèmes',
-      title: 'Infrastructure Entreprise Virtualisée (EQUIFLOWER)',
-      summary:
-        "Conception complète d'une infrastructure réseau segmentée sous Proxmox avec pare-feu OPNsense, gestion des VLANs et services Windows Server (Active Directory, DNS, DHCP, GPO, stockage RAID).",
-      objective:
-        "Déployer une infrastructure d'entreprise réaliste, cloisonnée et résiliente répondant aux standards de production PME/ETI.",
-      highlights: [
-        'Hypervision multi-VM sous Proxmox VE avec isolation des réseaux internes et DMZ.',
-        'Routage inter-VLAN, NAT et filtrage périmétrique configurés sous OPNsense.',
-        'Déploiement Windows Server : Active Directory, DNS, DHCP, stratégies GPO et volumes RAID redondés.',
+      title: 'Administration Systèmes',
+      desc: 'Exploitation Linux (Debian / Ubuntu) & Windows Server (Active Directory, GPO, services critiques).',
+    },
+    en: {
+      title: 'Systems Administration',
+      desc: 'Linux (Debian / Ubuntu) & Windows Server operations (Active Directory, GPO, core services).',
+    },
+  },
+  {
+    icon: 'network',
+    fr: {
+      title: 'Infrastructures Réseau',
+      desc: 'Conception, commutation, routage, segmentation VLAN, haute disponibilité et connectivité sécurisée.',
+    },
+    en: {
+      title: 'Network Infrastructures',
+      desc: 'Architecture, switching, routing, VLAN segmentation, high availability, and resilient connectivity.',
+    },
+  },
+  {
+    icon: 'layers',
+    fr: {
+      title: 'Virtualisation & Cloud',
+      desc: 'Hypervision Proxmox / VMware / Hyper-V, isolation des environnements et conteneurisation.',
+    },
+    en: {
+      title: 'Virtualization & Cloud',
+      desc: 'Proxmox / VMware / Hyper-V hypervisors, isolated environments, and containerization.',
+    },
+  },
+  {
+    icon: 'database',
+    fr: {
+      title: 'Bases de Données',
+      desc: 'Modélisation relationnelle, administration MySQL/SQL, sauvegardes et intégrité des données.',
+    },
+    en: {
+      title: 'Databases',
+      desc: 'Relational modeling, MySQL/SQL administration, backups, and data integrity.',
+    },
+  },
+  {
+    icon: 'shield',
+    fr: {
+      title: 'Sécurité & Durcissement',
+      desc: 'Filtrage pare-feu, gestion des accès, bonnes pratiques ANSSI, conformité RGPD et veille CVE.',
+    },
+    en: {
+      title: 'Security & Hardening',
+      desc: 'Firewall filtering, access control, ANSSI baselines, GDPR compliance, and CVE tracking.',
+    },
+  },
+  {
+    icon: 'terminal',
+    fr: {
+      title: 'Automatisation SysOps',
+      desc: 'Scripting Python / Bash / PowerShell, outillage interne, monitoring et industrialisation.',
+    },
+    en: {
+      title: 'SysOps Automation',
+      desc: 'Python / Bash / PowerShell scripting, internal tooling, telemetry, and automation.',
+    },
+  },
+];
+
+export const EPSI_ROADMAP = [
+  {
+    step: '01',
+    status: 'done',
+    fr: {
+      period: '2021–2022',
+      title: 'Seconde Pro MELEC',
+      school: 'Lycée Pablo Neruda',
+      note: "Bases en électrotechnique et environnements connectés.",
+    },
+    en: {
+      period: '2021–2022',
+      title: 'Vocational Year 10 MELEC',
+      school: 'Lycée Pablo Neruda',
+      note: 'Foundations in electrical engineering and connected environments.',
+    },
+  },
+  {
+    step: '02',
+    status: 'done',
+    fr: {
+      period: '2022–2024',
+      title: 'Bac Pro SN — Option C RISC',
+      school: 'Lycée Vaucanson · Mention Bien',
+      note: 'Réseaux informatiques, systèmes communicants & premiers stages HPE / SEB.',
+    },
+    en: {
+      period: '2022–2024',
+      title: 'Vocational Bacc. SN — RISC',
+      school: 'Lycée Vaucanson · Honors',
+      note: 'Computer networks, communicating systems & HPE / SEB internships.',
+    },
+  },
+  {
+    step: '03',
+    status: 'done',
+    fr: {
+      period: '2024–2026',
+      title: 'BTS SIO — Option SISR',
+      school: 'Lycée Louise Michel · Obtenu',
+      note: 'Infrastructures systèmes/réseaux, 3 certificats Cisco & stages SPIE ICS.',
+    },
+    en: {
+      period: '2024–2026',
+      title: 'BTS SIO — SISR Track',
+      school: 'Lycée Louise Michel · Graduated',
+      note: 'Systems & network solutions, 3 Cisco certificates & SPIE ICS internships.',
+    },
+  },
+  {
+    step: '04',
+    status: 'active',
+    fr: {
+      period: '2026–2027',
+      title: 'Licence Pro ASRBD (SysOps)',
+      school: 'EPSI Grenoble · Alternance ESRF',
+      note: 'Titre RNCP 41996 (Bac+3) — En cours, au sein de l’équipe IT Network.',
+    },
+    en: {
+      period: '2026–2027',
+      title: 'BSc ASRBD (SysOps)',
+      school: 'EPSI Grenoble · ESRF Apprentice',
+      note: 'RNCP 41996 (Bac+3) — In progress inside the ESRF IT Network team.',
+    },
+  },
+  {
+    step: '05',
+    status: 'target',
+    fr: {
+      period: '2027–2029',
+      title: 'Objectif Master EPSI (Bac+5)',
+      school: 'EPSI Grenoble · Cap visé',
+      note: 'Spécialisation Infrastructures Systèmes & Réseaux ou Cybersécurité.',
+    },
+    en: {
+      period: '2027–2029',
+      title: 'Target EPSI Master (Bac+5)',
+      school: 'EPSI Grenoble · Next Goal',
+      note: 'Specializing in Systems & Network Infrastructure or Cybersecurity.',
+    },
+  },
+];
+
+export const EPSI_MASTER_TARGETS = [
+  {
+    id: 'master-infra',
+    icon: 'network',
+    fr: {
+      title: 'Infrastructures Systèmes & Réseaux',
+      desc: "Approfondir la conception d'architectures résilientes, la haute disponibilité datacenter, l'automatisation à grande échelle et le pilotage d'infrastructures critiques.",
+      tags: ['Architectures HA', 'Réseaux Critiques', 'SysOps / IaC', 'Virtualisation avancée'],
+    },
+    en: {
+      title: 'Systems & Network Infrastructures',
+      desc: 'Advance into resilient enterprise architecture design, datacenter high availability, large-scale automation, and critical infrastructure operations.',
+      tags: ['HA Architectures', 'Critical Networks', 'SysOps / IaC', 'Advanced Virtualization'],
+    },
+  },
+  {
+    id: 'master-cyber',
+    icon: 'shield',
+    fr: {
+      title: 'Cybersécurité',
+      desc: "Renforcer mon expertise en défense des infrastructures, durcissement systèmes/réseaux, supervision sécurité, gestion des risques et gouvernance technique.",
+      tags: ['Défense Infra', 'Durcissement ANSSI', 'Détection & Audit', 'Sécurité Réseau'],
+    },
+    en: {
+      title: 'Cybersecurity',
+      desc: 'Deepen expertise in infrastructure defense, systems & network hardening, security telemetry, risk management, and operational security governance.',
+      tags: ['Infra Defense', 'ANSSI Hardening', 'Detection & Audit', 'Network Security'],
+    },
+  },
+];
+
+/* ==================== DONNÉES PAGE ESRF (#/esrf) : 8 MISSIONS ==================== */
+export const ESRF_MISSIONS = [
+  {
+    id: 'esrf-m1',
+    num: '01',
+    pole: 'core',
+    icon: 'network',
+    fr: {
+      title: 'Administration et maintenance du réseau',
+      badges: ['Cisco', 'Console Série', 'Hardware', 'Câblage'],
+      points: [
+        "Gestion d'équipements Cisco (commutateurs, environnements de console via liaison série), cycles de maintenance et résolution de problèmes au niveau hardware.",
+        'Veille sur la santé des équipements réseau et du câblage qui les relie.',
       ],
     },
     en: {
-      categoryLabel: 'Network & Infra · Systems',
-      title: 'Virtualized Enterprise Infrastructure (EQUIFLOWER)',
-      summary:
-        'End-to-end design of a segmented network infrastructure on Proxmox with OPNsense firewalling, VLAN isolation, and Windows Server core services (Active Directory, DNS, DHCP, GPO, RAID storage).',
-      objective:
-        'Build a production-grade, segmented, and resilient virtualized company infrastructure from the ground up.',
-      highlights: [
-        'Multi-VM hypervisor architecture on Proxmox VE separating internal LANs and service zones.',
-        'Inter-VLAN routing, NAT, and stateful perimeter firewall policies on OPNsense.',
-        'Windows Server deployment: Active Directory, DNS, DHCP, hardened GPOs, and RAID storage volumes.',
+      title: 'Network Administration & Maintenance',
+      badges: ['Cisco', 'Serial Console', 'Hardware', 'Cabling'],
+      points: [
+        'Managing Cisco equipment (switches, serial console environments), maintenance lifecycles, and hardware-level troubleshooting.',
+        'Continuous care for active network hardware health and physical cabling integrity.',
       ],
     },
   },
+  {
+    id: 'esrf-m2',
+    num: '02',
+    pole: 'beamline',
+    icon: 'atom',
+    fr: {
+      title: 'Intégration réseau des équipements expérimentaux',
+      badges: ['Lignes de lumière', 'DHCP', 'Instruments'],
+      points: [
+        'Mise en réseau des instruments et dispositifs de mesure (alimentations haute tension, stations de mesure) sur les lignes de lumière.',
+        "Mise en place de configurations DHCP pour une attribution d'adresse IP automatique et sans intervention manuelle.",
+      ],
+    },
+    en: {
+      title: 'Experimental Equipment Network Integration',
+      badges: ['Beamlines', 'DHCP', 'Instruments'],
+      points: [
+        'Onboarding scientific instruments and measurement devices (high-voltage power supplies, measurement stations) onto synchrotron beamlines.',
+        'Configuring DHCP reservations and automated IP provisioning for zero-touch deployment.',
+      ],
+    },
+  },
+  {
+    id: 'esrf-m3',
+    num: '03',
+    pole: 'beamline',
+    icon: 'layers',
+    fr: {
+      title: "Conception et optimisation d'architectures réseau",
+      badges: ['PoE', 'VLAN', 'Connectivité mobile'],
+      points: [
+        'Études de solutions de connectivité pour des équipements mobiles (chariots) permettant de réduire le câblage à une seule liaison Ethernet par destination.',
+        'Évaluation de technologies telles que le PoE et les VLANs pour simplifier et fiabiliser les déploiements.',
+      ],
+    },
+    en: {
+      title: 'Network Architecture Design & Optimization',
+      badges: ['PoE', 'VLAN', 'Mobile Connectivity'],
+      points: [
+        'Designing connectivity solutions for mobile equipment racks (trolleys), reducing cabling down to a single Ethernet uplink per destination.',
+        'Evaluating PoE and VLAN architectures to simplify and harden beamline deployments.',
+      ],
+    },
+  },
+  {
+    id: 'esrf-m4',
+    num: '04',
+    pole: 'monitoring',
+    icon: 'activity',
+    fr: {
+      title: 'Supervision et monitoring des infrastructures',
+      badges: ['Raspberry Pi', 'SmokePing', 'Zabbix / Netdata', 'UPS / PDU'],
+      points: [
+        "Déploiement de stations de supervision sur Raspberry Pi couvrant la latence/disponibilité réseau, l'état des machines, l'alimentation (UPS/PDU) et l'environnement.",
+        "Utilisation d'outils de télémétrie (SmokePing, choix Zabbix/Netdata) pour obtenir des signaux pertinents plutôt que du bruit.",
+      ],
+    },
+    en: {
+      title: 'Infrastructure Monitoring & Telemetry',
+      badges: ['Raspberry Pi', 'SmokePing', 'Zabbix / Netdata', 'UPS / PDU'],
+      points: [
+        'Deploying Raspberry Pi monitoring stations tracking network latency/uptime, host health, power distribution (UPS/PDU), and environmental metrics.',
+        'Leveraging focused telemetry tools (SmokePing, evaluating Zabbix/Netdata) to surface actionable signal rather than alert noise.',
+      ],
+    },
+  },
+  {
+    id: 'esrf-m5',
+    num: '05',
+    pole: 'monitoring',
+    icon: 'clock',
+    fr: {
+      title: 'Synchronisation temporelle',
+      badges: ['NTP', 'GORGY Timing', 'Précision horaire'],
+      points: [
+        "Configuration d'équipements de synchronisation (NTP, appareils de type GORGY Timing) pour garantir l'exactitude de l'heure sur le site, y compris lors des passages à l'heure d'été/hiver.",
+      ],
+    },
+    en: {
+      title: 'Time Synchronization',
+      badges: ['NTP', 'GORGY Timing', 'Time Precision'],
+      points: [
+        'Configuring precision timing devices (NTP, GORGY Timing appliances) to maintain accurate site-wide synchronization, including daylight saving transitions.',
+      ],
+    },
+  },
+  {
+    id: 'esrf-m6',
+    num: '06',
+    pole: 'core',
+    icon: 'zap',
+    fr: {
+      title: 'Études et spécifications de câblage optique',
+      badges: ['Fibre Multimode', 'Rad-Hard > 1 MGy', '50–300 m'],
+      points: [
+        'Sélection de fibres optiques multimodes résistantes aux radiations pour la transmission de données, dimensionnées pour des distances de 50 à 300 m et conçues pour supporter des doses supérieures à 1 MGy.',
+      ],
+    },
+    en: {
+      title: 'Optical Cabling Studies & Specifications',
+      badges: ['Multimode Fiber', 'Rad-Hard > 1 MGy', '50–300 m'],
+      points: [
+        'Selecting radiation-hardened multimode optical fibers for data links spanning 50 to 300 m, engineered to withstand cumulative doses exceeding 1 MGy.',
+      ],
+    },
+  },
+  {
+    id: 'esrf-m7',
+    num: '07',
+    pole: 'tools',
+    icon: 'code',
+    fr: {
+      title: "Développement d'outils logiciels internes",
+      badges: ['Python', 'Qt', 'Installeurs Desktop', 'Automatisation'],
+      points: [
+        "Conception d'applications de bureau (Python/Qt) distribuées sous forme d'installeurs afin d'automatiser et simplifier les tâches récurrentes des équipes (conversion de fichiers, contrôle qualité).",
+      ],
+    },
+    en: {
+      title: 'Internal Desktop Software Tooling',
+      badges: ['Python', 'Qt', 'Desktop Installers', 'Automation'],
+      points: [
+        'Building Python/Qt desktop utilities packaged as standalone installers to automate and streamline recurring team tasks (file conversion, quality checks).',
+      ],
+    },
+  },
+  {
+    id: 'esrf-m8',
+    num: '08',
+    pole: 'tools',
+    icon: 'book',
+    fr: {
+      title: 'Documentation et transmission',
+      badges: ['Documentation bilingue', 'Procédures', 'Reproductibilité'],
+      points: [
+        "Rédaction d'une documentation technique claire (souvent bilingue FR/EN) pour que chaque intervention soit reproductible et compréhensible par les équipes.",
+      ],
+    },
+    en: {
+      title: 'Documentation & Knowledge Transfer',
+      badges: ['Bilingual Docs', 'Runbooks', 'Reproducibility'],
+      points: [
+        'Authoring clear technical procedures (frequently bilingual FR/EN) so every deployment and intervention remains repeatable and accessible across teams.',
+      ],
+    },
+  },
+];
+
+/* ==================== DONNÉES PAGE PROJETS (#/projets) ==================== */
+export const PROJECTS = [
   {
     id: 'epsi-bot',
     categories: ['dev'],
     upcoming: false,
-    tags: ['Python', 'API Discord', 'RSS / CERT-FR', 'Automatisation'],
-    enTags: ['Python', 'Discord API', 'RSS / CERT-FR', 'Automation'],
+    hasRichDocs: true,
+    repoUrl: 'https://github.com/CyprienCAV/bot-epsi',
     reportUrl: null,
+    tags: ['Python', 'Discord API', 'Git / GitHub', 'Hébergement Wispbyte', 'Conformité RGPD'],
+    enTags: ['Python', 'Discord API', 'Git / GitHub', 'Wispbyte Hosting', 'GDPR Compliance'],
     fr: {
       categoryLabel: 'Dev & Automatisation',
-      title: 'EPSI Bot — Automatisation & Veille Campus',
+      title: "EPSI Bot — Bot Discord d'Automatisation & Vie de Campus",
       summary:
-        "Bot Discord développé en Python pour les étudiants et l'équipe pédagogique : diffusion automatisée des alertes de sécurité CERT-FR via flux RSS, gestion des annonces de cours et outils conformes RGPD.",
-      objective:
-        'Centraliser la veille cybersécurité et fluidifier la communication campus sur Discord tout en respectant strictement la vie privée (RGPD).',
-      highlights: [
-        'Collecte et publication automatisée des bulletins critiques CERT-FR par parsing RSS.',
-        "Commandes d'annonces pédagogiques et modération adaptées aux rôles étudiants / intervenants.",
-        'Minimisation des données stockées et gestion transparente conforme RGPD.',
+        "Bot Discord Python conçu et maintenu pour ma promotion et la communauté étudiante de l'EPSI : vérification d'identité, conformité RGPD, événements RSVP et passation automatisée.",
+      context:
+        "Conçu et maintenu pour ma promotion et la communauté étudiante de l'EPSI (github.com/CyprienCAV/bot-epsi), ce bot Discord en Python vise à centraliser les échanges, structurer la vie de campus et automatiser les tâches administratives répétitives tout en respectant les bonnes pratiques de confidentialité.",
+      features: [
+        {
+          title: "Vérification d'identité étudiante",
+          desc: 'Processus automatisé permettant d’attribuer les bons rôles et accès aux salons selon la classe et le statut de chaque membre.',
+        },
+        {
+          title: 'Conformité & Audit RGPD',
+          desc: 'Commandes dédiées à la transparence, au contrôle et à la gestion propre des données utilisateurs traitées par le bot.',
+        },
+        {
+          title: "Gestion d'événements campus (RSVP)",
+          desc: "Création d'événements interactifs avec inscriptions/confirmations en un clic et suivi des participants.",
+        },
+        {
+          title: "Diffusion d'informations & Passation",
+          desc: "Outils d'annonces structurées et documentation de passation automatisée pour assurer la continuité du projet d'une année sur l'autre.",
+        },
+        {
+          title: 'Déploiement continu',
+          desc: 'Code versionné sur GitHub et hébergé en continu sur Wispbyte pour une disponibilité permanente.',
+        },
       ],
+      takeaways:
+        "Maîtrise de l'architecture d'un service Python asynchrone en production, gestion des permissions, rigueur RGPD et documentation destinée à la reprise par d'autres étudiants.",
     },
     en: {
       categoryLabel: 'Dev & Automation',
-      title: 'EPSI Bot — Campus Automation & Threat Feed',
+      title: 'EPSI Bot — Campus Automation & Community Discord Bot',
       summary:
-        'Python Discord bot built for students and faculty: automated CERT-FR security alert streaming via RSS, course announcements, and GDPR-compliant community tools.',
-      objective:
-        'Automate daily cybersecurity awareness and streamline campus announcements while enforcing strict GDPR data minimization.',
-      highlights: [
-        'Automated RSS ingestion and formatted publishing of CERT-FR vulnerability advisories.',
-        'Role-aware course announcements and campus utility commands for students and instructors.',
-        'Privacy-by-design architecture adhering to GDPR compliance standards.',
+        'Python Discord bot built and maintained for my cohort and the EPSI student community: automated identity verification, GDPR controls, RSVP events, and handover tooling.',
+      context:
+        'Built and maintained for my cohort and the EPSI student community (github.com/CyprienCAV/bot-epsi), this Python Discord bot centralizes campus communication, structures student channels, and automates administrative workflows while enforcing strict privacy practices.',
+      features: [
+        {
+          title: 'Student Identity Verification',
+          desc: 'Automated onboarding workflow assigning accurate roles and channel access according to each member’s cohort and status.',
+        },
+        {
+          title: 'GDPR Compliance & Audit',
+          desc: 'Dedicated commands providing transparency, user control, and clean lifecycle management over processed data.',
+        },
+        {
+          title: 'Campus Event Management (RSVP)',
+          desc: 'Interactive event creation featuring one-click registration/confirmation and attendee tracking.',
+        },
+        {
+          title: 'Structured Announcements & Handover',
+          desc: 'Organized broadcast utilities and automated handover documentation ensuring year-over-year continuity.',
+        },
+        {
+          title: 'Continuous Deployment',
+          desc: 'Version-controlled on GitHub and continuously hosted on Wispbyte for permanent availability.',
+        },
       ],
+      takeaways:
+        'Hands-on production experience with asynchronous Python services, granular role permissions, GDPR rigor, and maintainability documentation for successor student maintainers.',
     },
   },
   {
     id: 'yggdrasil-spacefarm',
-    categories: ['dev'],
+    categories: ['web3d', 'dev'],
     upcoming: false,
-    tags: ['PHP', 'MySQL', 'HTML/CSS', 'IoT / Dashboard'],
+    hasRichDocs: true,
+    repoUrl: null,
     reportUrl: null,
+    tags: ['PHP', 'MySQL', 'HTML5 / CSS3', 'OpenSCAD', 'Blender', 'Schémas techniques'],
+    enTags: ['PHP', 'MySQL', 'HTML5 / CSS3', 'OpenSCAD', 'Blender', 'Technical Schematics'],
     fr: {
-      categoryLabel: 'Dev & Automatisation',
-      title: 'Plateforme AgriTech Yggdrasil / SpaceFarm',
+      categoryLabel: 'Projet École · Web & 3D',
+      title: 'Yggdrasil / SpaceFarm — Serre Hydroponique Connectée',
       summary:
-        'Dashboard web de supervision pour serre hydroponique connectée (suivi des paramètres environnementaux, gestion des cultures et visualisation 3D).',
-      objective:
-        'Offrir une interface de pilotage claire pour monitorer les capteurs environnementaux et optimiser le suivi des cultures hydroponiques.',
-      highlights: [
-        'Suivi en continu des paramètres environnementaux stockés en base MySQL.',
-        'Interface de gestion des cycles de culture avec indicateurs de seuils.',
-        'Visualisation 3D intégrée au dashboard web pour situer rapidement les zones surveillées.',
+        "Projet collectif EPSI (sept. 2026) autour d'une ferme hydroponique verticale autonome : dashboard web PHP/MySQL, modélisation 3D sous OpenSCAD/Blender et schémas techniques.",
+      context:
+        "Projet collectif mené à l'EPSI (septembre 2026) autour de la conception d'une ferme hydroponique verticale autonome. L'enjeu était de relier une réflexion matérielle/structurelle complète à une interface web claire permettant de piloter et superviser l'exploitation.",
+      features: [
+        {
+          title: 'Dashboard de gestion web',
+          desc: "Développement d'une application web dynamique permettant le suivi des cultures, la consultation des indicateurs environnementaux et l'administration de la serre.",
+        },
+        {
+          title: 'Base de données relationnelle',
+          desc: "Modélisation et stockage des données de suivi et des paramètres d'exploitation sous MySQL via un backend PHP.",
+        },
+        {
+          title: 'Conception 3D & Documentation technique',
+          desc: "Réalisation des modèles 3D de la structure hydroponique (OpenSCAD et Blender) ainsi que des schémas techniques d'architecture et de fonctionnement.",
+        },
       ],
+      takeaways:
+        'Approche pluridisciplinaire mêlant développement web/BDD, modélisation 3D et conception système au sein d’un projet complet livré de bout en bout.',
     },
     en: {
-      categoryLabel: 'Dev & Automation',
-      title: 'Yggdrasil / SpaceFarm AgriTech Platform',
+      categoryLabel: 'School Project · Web & 3D',
+      title: 'Yggdrasil / SpaceFarm — Connected Hydroponic Greenhouse',
       summary:
-        'Web monitoring dashboard for a connected hydroponic greenhouse featuring environmental telemetry tracking, crop management, and 3D visualization.',
-      objective:
-        'Provide an intuitive web control panel to monitor sensor telemetry and manage hydroponic crop cycles.',
-      highlights: [
-        'Environmental metrics tracking backed by a structured PHP & MySQL backend.',
-        'Crop lifecycle management views with clear threshold indicators.',
-        'Integrated 3D visualization inside the web interface for spatial greenhouse monitoring.',
+        'Collective EPSI project (Sep 2026) designing an autonomous vertical hydroponic farm: dynamic PHP/MySQL web dashboard, OpenSCAD & Blender 3D models, and system schematics.',
+      context:
+        'Team engineering project carried out at EPSI (September 2026) designing an autonomous vertical hydroponic farm. The goal was to bridge physical/structural engineering with a clear web control interface for monitoring and managing operations.',
+      features: [
+        {
+          title: 'Web Management Dashboard',
+          desc: 'Dynamic web interface built for crop tracking, viewing environmental indicators, and managing greenhouse operations.',
+        },
+        {
+          title: 'Relational Database Backend',
+          desc: 'Structured MySQL database schema storing telemetry records and operating parameters through a PHP backend.',
+        },
+        {
+          title: '3D Modeling & Technical Schematics',
+          desc: 'Complete 3D structural models designed in OpenSCAD and Blender alongside architecture and operational schematics.',
+        },
       ],
+      takeaways:
+        'Multidisciplinary collaboration combining web/database development, 3D CAD/modeling, and system-level engineering delivered end-to-end.',
     },
   },
   {
     id: 'gsb-infra',
-    categories: ['network', 'systems'],
+    categories: ['network'],
     upcoming: false,
-    tags: ['OPNsense / VPN', 'Active Directory', 'Zabbix', 'GLPI', 'Debian / Nginx'],
+    hasRichDocs: false,
+    repoUrl: null,
     reportUrl: './assets/projets/rapport-gsb.pdf',
+    reportDownloadName: 'Rapport-Projet-GSB-Cyprien-Cavoli.pdf',
+    tags: ['OPNsense / VPN', 'Active Directory', 'Zabbix', 'GLPI', 'Debian / Nginx'],
+    enTags: ['OPNsense / VPN', 'Active Directory', 'Zabbix', 'GLPI', 'Debian / Nginx'],
     fr: {
-      categoryLabel: 'Réseaux & Infra · Systèmes',
-      title: 'Maquette Infrastructure GSB — LAN / DMZ / WAN',
+      categoryLabel: 'Réseaux & Infra',
+      title: 'Maquette GSB — Infrastructure LAN / DMZ / WAN',
       summary:
-        'Architecture réseau complète (172.16.32.0/21) intégrant Active Directory, serveur de fichiers RAID (quotas & Shadow Copies), pare-feu OPNsense avec VPN, supervision Zabbix, GLPI et serveur Nginx en DMZ.',
-      objective:
-        'Concevoir, sécuriser et documenter une maquette SI multi-zones avec continuité de service, accès distant chiffré et supervision centralisée.',
-      highlights: [
-        'Plan d’adressage 172.16.32.0/21 segmenté LAN / DMZ / WAN avec filtrage et VPN OPNsense.',
-        'Contrôleur de domaine LABANNU (AD/DNS/DHCP) et serveur DOCLAB en RAID avec droits NTFS, quotas et Shadow Copies.',
-        'Supervision Zabbix (SUPLAB), inventaire/ticketing GLPI (INVLAB) et serveur web Debian + Nginx en DMZ.',
+        'Maquette complète (172.16.32.0/21) : Active Directory/DNS/DHCP (LABANNU), serveur de fichiers RAID avec quotas & Shadow Copies (DOCLAB), OPNsense + VPN, Zabbix, GLPI et Nginx en DMZ.',
+      context:
+        "Conception et déploiement d'une maquette d'infrastructure complète pour le laboratoire Galaxy Swiss Bourdin (domaine galaxy.swiss.com) sur le sous-réseau 172.16.32.0/21 segmenté LAN, DMZ et WAN.",
+      features: [
+        {
+          title: 'Segmentation & Pare-feu OPNsense',
+          desc: 'Plan d’adressage 172.16.32.0/21 LAN/DMZ/WAN, règles de filtrage, NAT et tunnel VPN distant testé depuis des postes externes.',
+        },
+        {
+          title: 'Annuaire AD & Stockage Redondé',
+          desc: 'Contrôleur de domaine LABANNU (AD/DNS/DHCP/GPO) et serveur DOCLAB en RAID avec droits NTFS, quotas disque et Shadow Copies.',
+        },
+        {
+          title: 'Supervision, Inventaire & DMZ Web',
+          desc: 'Monitoring Zabbix (SUPLAB), inventaire/ticketing GLPI (INVLAB) et hébergement web sur Debian + Nginx en DMZ.',
+        },
       ],
+      takeaways:
+        'Coordination complète de services critiques interdépendants, rédaction de procédures de sauvegarde/restauration et validation par tests fonctionnels.',
     },
     en: {
-      categoryLabel: 'Network & Infra · Systems',
-      title: 'GSB Lab Infrastructure — LAN / DMZ / WAN',
+      categoryLabel: 'Network & Infra',
+      title: 'GSB Lab — LAN / DMZ / WAN Infrastructure',
       summary:
-        'Multi-zone network lab (172.16.32.0/21) combining Active Directory, RAID file server with quotas & Shadow Copies, OPNsense firewall + VPN, Zabbix monitoring, GLPI inventory, and a DMZ Nginx server.',
-      objective:
-        'Design, secure, and document an end-to-end enterprise lab ensuring high availability, encrypted remote access, and observability.',
-      highlights: [
-        'Segmented 172.16.32.0/21 IP plan across LAN/DMZ/WAN protected by OPNsense firewalling and remote VPN.',
-        'Active Directory/DNS/DHCP domain controller paired with a RAID file server (NTFS ACLs, quotas, Shadow Copies).',
-        'Zabbix availability monitoring, GLPI asset/ticketing portal, and Debian + Nginx reverse proxy in DMZ.',
+        'Multi-zone lab (172.16.32.0/21): Active Directory/DNS/DHCP (LABANNU), RAID file server with quotas & Shadow Copies (DOCLAB), OPNsense + VPN, Zabbix, GLPI, and DMZ Nginx.',
+      context:
+        'Design and deployment of a full enterprise lab for Galaxy Swiss Bourdin (galaxy.swiss.com domain) built on a 172.16.32.0/21 subnet segmented across LAN, DMZ, and WAN.',
+      features: [
+        {
+          title: 'Segmentation & OPNsense Firewall',
+          desc: '172.16.32.0/21 LAN/DMZ/WAN addressing plan, stateful rules, NAT, and verified encrypted remote VPN access.',
+        },
+        {
+          title: 'Active Directory & RAID Storage',
+          desc: 'LABANNU domain controller (AD/DNS/DHCP/GPO) paired with DOCLAB RAID file server enforcing NTFS ACLs, quotas, and Shadow Copies.',
+        },
+        {
+          title: 'Monitoring, Inventory & DMZ Web',
+          desc: 'Zabbix server monitoring (SUPLAB), GLPI asset/ticketing (INVLAB), and Debian + Nginx reverse proxy in DMZ.',
+        },
       ],
+      takeaways:
+        'End-to-end coordination of interdependent enterprise services, backup/restore runbooks, and functional failover verification.',
     },
   },
   {
     id: 'python-converter',
     categories: ['dev'],
     upcoming: false,
+    hasRichDocs: false,
+    repoUrl: null,
+    reportUrl: './assets/projets/rapport-conversion-fichiers.pdf',
+    reportDownloadName: 'Rapport-Convertisseur-Fichiers-Python.pdf',
     tags: ['Python', 'GUI Desktop', 'Traitement fichiers', 'venv'],
     enTags: ['Python', 'Desktop GUI', 'File Processing', 'venv'],
-    reportUrl: './assets/projets/rapport-conversion-fichiers.pdf',
     fr: {
       categoryLabel: 'Dev & Automatisation',
       title: 'Convertisseur Multi-Formats (Python GUI)',
       summary:
-        'Application de bureau modulaire en Python détectant automatiquement le type de fichier importé (texte, document, tableau, image) afin de proposer uniquement les conversions compatibles.',
-      objective:
-        'Centraliser et sécuriser les conversions de formats du quotidien dans un utilitaire desktop léger et reproductible.',
-      highlights: [
-        'Architecture modulaire séparant interface graphique, détection de catégorie et moteurs de conversion.',
-        'Filtrage dynamique des formats de sortie pertinents pour éviter les erreurs utilisateur.',
-        'Isolation complète des dépendances dans un environnement virtuel Python (venv).',
+        'Utilitaire de bureau modulaire en Python identifiant automatiquement la catégorie des fichiers importés (texte, document, tableau, image) pour filtrer les conversions compatibles.',
+      context:
+        'Centraliser dans une interface unique la conversion de différents formats de fichiers rencontrés en entreprise ou en formation sans multiplier les logiciels.',
+      features: [
+        {
+          title: 'Architecture modulaire Python',
+          desc: "Séparation nette entre l'interface graphique de bureau, la détection de catégorie de fichiers et la logique de conversion.",
+        },
+        {
+          title: 'Filtrage intelligent des formats',
+          desc: "Adaptation dynamique des formats de sortie selon le type de fichier importé afin d'éviter toute erreur de manipulation.",
+        },
+        {
+          title: 'Environnement virtuel isolé (venv)',
+          desc: 'Gestion propre et reproductible des dépendances externes sans polluer l’installation Python globale.',
+        },
       ],
+      takeaways:
+        'Structuration logicielle propre, manipulation de fichiers hétérogènes et ergonomie orientée productivité utilisateur.',
     },
     en: {
       categoryLabel: 'Dev & Automation',
       title: 'Multi-Format File Converter (Python GUI)',
       summary:
-        'Modular Python desktop utility that automatically identifies imported file categories (text, documents, spreadsheets, images) to surface only valid output conversions.',
-      objective:
-        'Unify everyday file transformations inside a clean, self-contained, and error-resistant desktop tool.',
-      highlights: [
-        'Modular codebase separating GUI presentation, file-type detection, and conversion logic.',
-        'Context-aware output filtering preventing invalid format selections.',
-        'Reproducible dependency isolation managed via a dedicated Python virtual environment (venv).',
+        'Modular Python desktop utility that automatically classifies imported files (text, documents, tables, images) and filters compatible output formats inside an isolated venv.',
+      context:
+        'Centralize everyday file transformations across multiple categories inside a single desktop utility without relying on scattered tools.',
+      features: [
+        {
+          title: 'Modular Python Architecture',
+          desc: 'Clean separation between desktop GUI presentation, file category detection, and conversion engines.',
+        },
+        {
+          title: 'Smart Format Filtering',
+          desc: 'Dynamically presents only valid output targets matching the imported file category to prevent user errors.',
+        },
+        {
+          title: 'Isolated Virtual Environment (venv)',
+          desc: 'Reproducible dependency management cleanly isolated from the host Python runtime.',
+        },
       ],
+      takeaways:
+        'Clean desktop tool architecture, cross-format file handling, and practical focus on user workflow reliability.',
     },
   },
   {
     id: 'excel-splitter',
     categories: ['dev'],
     upcoming: false,
+    hasRichDocs: false,
+    repoUrl: null,
+    reportUrl: './assets/projets/rapport-script-excel.pdf',
+    reportDownloadName: 'Rapport-Script-Split-Excel-NodeJS.pdf',
     tags: ['Node.js', 'JavaScript', 'xlsx', 'Automatisation'],
     enTags: ['Node.js', 'JavaScript', 'xlsx', 'Automation'],
-    reportUrl: './assets/projets/rapport-script-excel.pdf',
     fr: {
       categoryLabel: 'Dev & Automatisation',
-      title: 'Automatisation Excel — Split Multi-Onglets',
+      title: 'Split Excel — Découpe Multi-Onglets (Node.js)',
       summary:
-        'Script Node.js développé en stage pour découper automatiquement un classeur Excel multi-onglets en fichiers individuels standardisés (Tableau_XX.xlsx) via la bibliothèque xlsx.',
-      objective:
-        'Éliminer les extractions manuelles répétitives et réduire le risque d’erreur lors du traitement de classeurs volumineux en entreprise.',
-      highlights: [
-        'Lecture automatisée de chaque onglet du fichier source et génération de classeurs indépendants.',
-        'Normalisation automatique du nommage des fichiers générés pour faciliter l’archivage.',
-        'Solution CLI légère et portable préférée à un packaging Electron trop lourd pour le poste cible.',
+        'Script CLI Node.js développé en stage pour découper automatiquement un classeur Excel multi-onglets en fichiers individuels standardisés (Tableau_XX.xlsx) via xlsx.',
+      context:
+        "Automatiser l'extraction de dizaines de fiches regroupées dans les onglets d'un seul classeur Excel volumineux afin de gagner du temps et éliminer les erreurs manuelles.",
+      features: [
+        {
+          title: 'Parcours et export automatisés',
+          desc: 'Lecture du classeur source Classeur1.xlsx et génération automatique d’un fichier indépendant par onglet via la bibliothèque xlsx.',
+        },
+        {
+          title: 'Nommage normalisé',
+          desc: 'Standardisation automatique des fichiers générés (Tableau_01.xlsx, Tableau_02.xlsx…) prêts à archiver ou partager.',
+        },
+        {
+          title: 'Choix pragmatique CLI Node.js',
+          desc: 'Solution légère et immédiatement exécutable préférée à un packaging Electron plus lourd à déployer en entreprise.',
+        },
       ],
+      takeaways:
+        'Analyse pragmatique du besoin métier, comparaison de solutions techniques et livraison d’un outil directement exploitable.',
     },
     en: {
       categoryLabel: 'Dev & Automation',
-      title: 'Excel Automation — Multi-Sheet Splitter',
+      title: 'Excel Splitter — Multi-Sheet Automation (Node.js)',
       summary:
-        'Node.js CLI automation script developed during an internship to split a multi-tab Excel workbook into individual standardized files (Tableau_XX.xlsx) using the xlsx library.',
-      objective:
-        'Eliminate repetitive manual sheet exports and prevent human errors when handling large operational spreadsheets.',
-      highlights: [
-        'Automated traversal of workbook sheets with one-to-one generation of standalone .xlsx files.',
-        'Consistent standardized file naming ready for archiving and sharing.',
-        'Lightweight CLI execution chosen over heavier Electron packaging for instant deployment.',
+        'Node.js CLI script developed during an internship to split a multi-tab Excel workbook into standalone standardized files (Tableau_XX.xlsx) using xlsx.',
+      context:
+        'Automate extracting dozens of sheets stored inside a single large operational workbook to save hours of repetitive work and prevent human errors.',
+      features: [
+        {
+          title: 'Automated Sheet Traversal & Export',
+          desc: 'Reads the source workbook and generates an independent .xlsx file for every sheet using the xlsx library.',
+        },
+        {
+          title: 'Standardized Output Naming',
+          desc: 'Produces consistently named files (Tableau_01.xlsx, Tableau_02.xlsx…) ready for immediate archiving or distribution.',
+        },
+        {
+          title: 'Pragmatic Lightweight CLI',
+          desc: 'Selected a fast, zero-overhead Node.js script over a heavier Electron desktop bundle for smooth workplace deployment.',
+        },
       ],
+      takeaways:
+        'Pragmatic technical scoping, trade-off analysis, and rapid delivery of a reliable internal automation utility.',
     },
   },
-  /* -------------------- PROJETS À VENIR (BACHELOR SYSOPS) -------------------- */
+  /* -------------------- 3 CARTES « À VENIR » -------------------- */
   {
-    id: 'upcoming-ansible-docker',
-    categories: ['upcoming', 'dev', 'systems'],
+    id: 'upcoming-automation',
+    categories: ['upcoming', 'dev'],
     upcoming: true,
-    tags: ['Ansible', 'Docker', 'IaC', 'Linux'],
+    hasRichDocs: false,
+    repoUrl: null,
     reportUrl: null,
+    tags: ['Ansible', 'Docker', 'IaC', 'Linux'],
+    enTags: ['Ansible', 'Docker', 'IaC', 'Linux'],
     fr: {
-      categoryLabel: 'En cours — Bachelor SysOps 2026-2027',
-      title: 'Déploiement & Automatisation Ansible / Docker',
+      categoryLabel: 'En cours — Bachelor SysOps / Futur Master EPSI',
+      title: 'Automatisation Infrastructure',
       summary:
-        'Industrialisation du provisionnement de serveurs Linux et orchestration de stacks conteneurisées reproductibles via playbooks Ansible et Docker Compose.',
-      objective:
-        'Mettre en pratique l’approche Infrastructure as Code (IaC) pour déployer et durcir automatiquement des services SysOps.',
-      highlights: [
-        'Playbooks Ansible idempotents pour le durcissement SSH, pare-feu et configuration système.',
-        'Déploiement automatisé de services conteneurisés Docker avec reverse proxy TLS.',
-        'Documentation complète et intégration de bonnes pratiques GitOps.',
+        'Industrialisation du déploiement de serveurs Linux et services conteneurisés reproductibles via playbooks Ansible et Docker Compose.',
+      context:
+        'Mettre en œuvre les principes Infrastructure as Code (IaC) pour provisionner, configurer et maintenir des services SysOps de manière reproductible.',
+      features: [
+        { title: 'Playbooks idempotents', desc: 'Configuration système, utilisateurs, pare-feu et déploiement applicatif automatisés.' },
+        { title: 'Stacks Docker reproductibles', desc: 'Orchestration propre de services conteneurisés avec reverse proxy TLS.' },
       ],
+      takeaways: 'Espace réservé — livrables et documentation à venir au fil de la LP ASRBD et du Master EPSI.',
     },
     en: {
-      categoryLabel: 'In Progress — SysOps Bachelor 2026–2027',
-      title: 'Ansible & Docker Deployment Automation',
+      categoryLabel: 'In Progress — SysOps Bachelor / Future EPSI Master',
+      title: 'Infrastructure Automation',
       summary:
-        'Automated Linux server provisioning and reproducible containerized service stacks orchestrated through Ansible playbooks and Docker Compose.',
-      objective:
-        'Apply Infrastructure as Code (IaC) principles to automate repeatable and hardened SysOps deployments.',
-      highlights: [
-        'Idempotent Ansible playbooks covering SSH hardening, firewall baselines, and system setup.',
-        'Automated Docker service deployments fronted by a TLS reverse proxy.',
-        'Versioned documentation following clean GitOps workflows.',
+        'Reproducible Linux server provisioning and containerized service stacks orchestrated through Ansible playbooks and Docker Compose.',
+      context:
+        'Apply Infrastructure as Code (IaC) workflows to provision, harden, and maintain repeatable SysOps environments.',
+      features: [
+        { title: 'Idempotent Playbooks', desc: 'Automated OS baseline, user management, firewall policies, and service deployment.' },
+        { title: 'Reproducible Docker Stacks', desc: 'Containerized services fronted by automated TLS reverse proxying.' },
       ],
+      takeaways: 'Reserved roadmap slot — deliverables and documentation coming during BSc ASRBD & EPSI Master.',
     },
   },
   {
-    id: 'upcoming-observability',
+    id: 'upcoming-telemetry',
     categories: ['upcoming', 'network'],
     upcoming: true,
-    tags: ['Prometheus', 'Grafana', 'SNMP', 'Syslog'],
+    hasRichDocs: false,
+    repoUrl: null,
     reportUrl: null,
+    tags: ['Prometheus', 'Grafana', 'SNMP', 'SmokePing'],
+    enTags: ['Prometheus', 'Grafana', 'SNMP', 'SmokePing'],
     fr: {
-      categoryLabel: 'En cours — Bachelor SysOps 2026-2027',
-      title: 'Supervision & Observabilité Réseau',
+      categoryLabel: 'En cours — Bachelor SysOps / Futur Master EPSI',
+      title: 'Supervision & Télémétrie Réseau',
       summary:
-        'Mise en place d’une plateforme de métriques, logs centralisés et alerting temps réel dédiée aux équipements réseau et serveurs critiques.',
-      objective:
-        'Concevoir des tableaux de bord exploitables offrant une visibilité immédiate sur la latence, la bande passante et la disponibilité des équipements.',
-      highlights: [
-        'Collecte SNMP / exporters système couplée à un stockage de séries temporelles.',
-        'Dashboards Grafana synthétiques et règles d’alerting ciblées sans bruit inutile.',
-        'Corrélation des journaux Syslog pour accélérer le diagnostic d’incident.',
+        "Stack complète de métriques réseau, latence, logs centralisés et alerting ciblé pour équipements d'infrastructure et services critiques.",
+      context:
+        "Dans la continuité de mes missions de supervision à l'ESRF, concevoir une stack d'observabilité synthétique orientée signal utile.",
+      features: [
+        { title: 'Collecte multi-sources', desc: 'Exporters SNMP, sondes de latence et télémétrie matérielle.' },
+        { title: 'Dashboards & Alerting', desc: 'Tableaux de bord Grafana lisibles et alertes sans bruit opérationnel.' },
       ],
+      takeaways: 'Espace réservé — architectures et captures de dashboards à publier ultérieurement.',
     },
     en: {
-      categoryLabel: 'In Progress — SysOps Bachelor 2026–2027',
-      title: 'Network Monitoring & Observability Stack',
+      categoryLabel: 'In Progress — SysOps Bachelor / Future EPSI Master',
+      title: 'Network Monitoring & Telemetry',
       summary:
-        'Real-time metrics, centralized logging, and proactive alerting platform tailored for network appliances and critical servers.',
-      objective:
-        'Build actionable observability dashboards delivering instant insight into link health, throughput, and service availability.',
-      highlights: [
-        'SNMP polling and system exporters feeding time-series metrics storage.',
-        'Clean Grafana dashboards with low-noise, actionable alert routing.',
-        'Centralized Syslog aggregation to accelerate incident root-cause analysis.',
+        'Full observability stack aggregating network metrics, latency probes, centralized logs, and low-noise alerting for critical infrastructure.',
+      context:
+        'Extending my hands-on monitoring work at ESRF into a clean, signal-focused network observability platform.',
+      features: [
+        { title: 'Multi-Source Collection', desc: 'SNMP exporters, latency probes, and host hardware telemetry.' },
+        { title: 'Actionable Dashboards', desc: 'Clean Grafana visualizations paired with targeted, noise-free alert rules.' },
       ],
+      takeaways: 'Reserved roadmap slot — architecture notes and dashboards to be published next.',
     },
   },
   {
-    id: 'upcoming-asrbd-capstone',
-    categories: ['upcoming', 'network', 'systems'],
+    id: 'upcoming-security',
+    categories: ['upcoming', 'network'],
     upcoming: true,
-    tags: ['Haute Disponibilité', 'Sécurité', 'SysOps', 'RNCP 41996'],
-    enTags: ['High Availability', 'Security', 'SysOps', 'RNCP 41996'],
+    hasRichDocs: false,
+    repoUrl: null,
     reportUrl: null,
+    tags: ['ANSSI', 'Hardening', 'Segmentation', 'Audit'],
+    enTags: ['ANSSI', 'Hardening', 'Segmentation', 'Audit'],
     fr: {
-      categoryLabel: 'En cours — Bachelor SysOps 2026-2027',
-      title: "Projet de Fin d'Année — LP ASRBD",
+      categoryLabel: 'En cours — Bachelor SysOps / Futur Master EPSI',
+      title: 'Sécurité & Durcissement',
       summary:
-        'Conception, déploiement, sécurisation et soutenance d’une architecture complète systèmes, réseaux et bases de données haute disponibilité.',
-      objective:
-        'Valider l’ensemble des compétences du titre RNCP 41996 à travers un projet d’infrastructure de bout en bout prêt pour la production.',
-      highlights: [
-        'Architecture redondée réseau, calcul et base de données avec plan de reprise d’activité (PRA).',
-        'Durcissement sécurité conforme aux guides ANSSI et tests de résilience.',
-        'Dossier d’architecture technique (DAT), procédures d’exploitation et soutenance jury.',
+        "Durcissement complet d'architectures Linux/Windows/Réseau aligné sur les guides ANSSI, cloisonnement strict et validation par tests d'audit.",
+      context:
+        "Préparer mon orientation vers l'administration sécurité / Master Cybersécurité à travers des laboratoires de durcissement documentés.",
+      features: [
+        { title: 'Référentiels ANSSI / CIS', desc: 'Application méthodique de politiques de durcissement systèmes et pare-feu.' },
+        { title: 'Contrôle & Reproductibilité', desc: 'Checklists de vérification, journalisation centralisée et documentation technique.' },
       ],
+      takeaways: 'Espace réservé — guides de durcissement et retours d’expérience à venir.',
     },
     en: {
-      categoryLabel: 'In Progress — SysOps Bachelor 2026–2027',
-      title: 'BSc ASRBD Capstone Architecture Project',
+      categoryLabel: 'In Progress — SysOps Bachelor / Future EPSI Master',
+      title: 'Security & Hardening',
       summary:
-        'Design, deployment, security hardening, and defense of an end-to-end high-availability systems, network, and database architecture.',
-      objective:
-        'Demonstrate full RNCP 41996 SysOps mastery through a production-ready resilient infrastructure project.',
-      highlights: [
-        'Redundant network, compute, and database tiers backed by a tested disaster recovery plan.',
-        'Security hardening aligned with ANSSI guidelines and failover validation tests.',
-        'Comprehensive architecture documentation, runbooks, and jury technical defense.',
+        'End-to-end hardening of Linux, Windows, and network architectures aligned with ANSSI baselines, strict segmentation, and audit verification.',
+      context:
+        'Building toward infrastructure security engineering and a Cybersecurity Master through documented hardening labs.',
+      features: [
+        { title: 'ANSSI / CIS Baselines', desc: 'Methodical hardening across OS services, SSH, directory policies, and firewalls.' },
+        { title: 'Verification & Auditability', desc: 'Compliance checklists, centralized audit logs, and repeatable runbooks.' },
       ],
+      takeaways: 'Reserved roadmap slot — hardening playbooks and field notes coming soon.',
     },
   },
 ];
 
+/* ==================== DONNÉES PAGE VEILLE (#/veille) ==================== */
 export const TECH_WATCH = [
   {
     id: 'cyber',
@@ -698,13 +1183,13 @@ export const TECH_WATCH = [
     code: 'FEED.02',
     fr: {
       title: 'Réseaux Haute Disponibilité & Fibre',
-      desc: 'Évolutions des architectures datacenter, liaisons optiques haut débit, routage dynamique, sécurité périmétrique et outils modernes de supervision réseau.',
-      sources: ['Architectures Data-Center', 'Fibre & InfiniBand', 'OPNsense Releases', 'Observabilité SNMP'],
+      desc: 'Évolutions des architectures datacenter, liaisons optiques multimodes/rad-hard, routage dynamique, sécurité périmétrique, PoE et télémétrie réseau.',
+      sources: ['Cisco & Switching', 'Optique & Rad-Hard', 'OPNsense Releases', 'SmokePing / SNMP'],
     },
     en: {
       title: 'High-Availability Networks & Fiber',
-      desc: 'Datacenter fabric evolution, high-speed optical interconnects, routing protocols, perimeter firewalling, and modern network telemetry practices.',
-      sources: ['Datacenter Fabrics', 'Fiber & InfiniBand', 'OPNsense Releases', 'SNMP Telemetry'],
+      desc: 'Datacenter fabric evolution, multimode & rad-hard optical links, routing protocols, perimeter security, PoE, and network telemetry practices.',
+      sources: ['Cisco & Switching', 'Optics & Rad-Hard', 'OPNsense Releases', 'SmokePing / SNMP'],
     },
   },
   {
@@ -712,14 +1197,14 @@ export const TECH_WATCH = [
     icon: 'terminal',
     code: 'FEED.03',
     fr: {
-      title: 'Virtualisation & DevOps / SysOps',
-      desc: 'Industrialisation des environnements hybrides : conteneurisation (Docker), automatisation (Ansible), hypervision Proxmox et administration avancée Linux / Windows Server.',
-      sources: ['Docker / OCI', 'Ansible Automation', 'Proxmox VE', 'Linux & Windows Server'],
+      title: 'Virtualisation, SysOps & Automatisation',
+      desc: 'Conteneurisation (Docker), automatisation (Ansible), outillage Python/Qt, hypervision Proxmox et administration avancée Linux / Windows Server.',
+      sources: ['Docker / OCI', 'Ansible Automation', 'Python / Qt', 'Proxmox & Linux'],
     },
     en: {
-      title: 'Virtualization & DevOps / SysOps',
-      desc: 'Modern hybrid operations: containerization (Docker), configuration automation (Ansible), Proxmox virtualization, and Linux / Windows Server administration.',
-      sources: ['Docker / OCI', 'Ansible Automation', 'Proxmox VE', 'Linux & Windows Server'],
+      title: 'Virtualization, SysOps & Automation',
+      desc: 'Containerization (Docker), configuration automation (Ansible), Python/Qt internal tooling, Proxmox virtualization, and Linux / Windows Server administration.',
+      sources: ['Docker / OCI', 'Ansible Automation', 'Python / Qt', 'Proxmox & Linux'],
     },
   },
 ];
