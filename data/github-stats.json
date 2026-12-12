@@ -1,14 +1,14 @@
 {
   "username": "CyprienCAV",
   "profileUrl": "https://github.com/CyprienCAV",
-  "syncedAt": "2026-12-12T00:46:31.013Z",
+  "syncedAt": "2026-12-12T23:19:35.766Z",
   "publicRepos": 2,
   "followers": 0,
   "totalStars": 0,
   "languages": [
     {
       "name": "JavaScript",
-      "count": 1,
+      "count": 2,
       "pct": 100
     }
   ],
@@ -16,10 +16,10 @@
     {
       "name": "sift",
       "description": "",
-      "language": "Code",
+      "language": "JavaScript",
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-12-11T13:31:32Z",
+      "updatedAt": "2026-12-12T15:56:20Z",
       "url": "https://github.com/CyprienCAV/sift"
     },
     {
