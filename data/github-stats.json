@@ -1,17 +1,30 @@
 {
   "username": "CyprienCAV",
   "profileUrl": "https://github.com/CyprienCAV",
-  "syncedAt": "2026-12-10T13:05:00Z",
-  "publicRepos": 1,
+  "syncedAt": "2026-12-12T00:46:31.013Z",
+  "publicRepos": 2,
   "followers": 0,
   "totalStars": 0,
   "languages": [
-    { "name": "JavaScript", "count": 1, "pct": 100 }
+    {
+      "name": "JavaScript",
+      "count": 1,
+      "pct": 100
+    }
   ],
   "recentRepos": [
     {
+      "name": "sift",
+      "description": "",
+      "language": "Code",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-11T13:31:32Z",
+      "url": "https://github.com/CyprienCAV/sift"
+    },
+    {
       "name": "portfolio",
-      "description": "Portfolio SysOps & Réseau — Architecture multi-pages zéro-build, Canvas synchrotron, lecteur PDF.js & veille CERT-FR.",
+      "description": "",
       "language": "JavaScript",
       "stars": 0,
       "forks": 0,

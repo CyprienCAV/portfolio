@@ -1,54 +1,54 @@
 {
   "source": "https://www.cert.ssi.gouv.fr/feed/",
-  "syncedAt": "2026-12-10T07:30:00Z",
+  "syncedAt": "2026-12-12T00:46:30.913Z",
   "items": [
     {
-      "reference": "CERTFR-2026-ALE-014",
-      "type": "ALERTE",
-      "title": "Vulnérabilités critiques dans les équipements d'infrastructure réseau et pare-feu",
+      "reference": "CERTFR-2026-AVI-1569",
+      "type": "AVIS",
+      "title": "Multiples vulnérabilités dans les produits Mitel (19 novembre 2026)",
+      "date": "2026-11-19",
+      "summary": "De multiples vulnérabilités ont été découvertes dans les produits Mitel. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, un déni de service à dista…",
+      "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1569/"
+    },
+    {
+      "reference": "CERTFR-2026-AVI-1701",
+      "type": "AVIS",
+      "title": "Multiples vulnérabilités dans Microsoft Azure (09 décembre 2026)",
       "date": "2026-12-09",
-      "summary": "Plusieurs failles permettent une exécution de code à distance ou un contournement d'authentification sur des interfaces d'administration exposées. Application immédiate des correctifs recommandée.",
-      "link": "https://www.cert.ssi.gouv.fr/alerte/"
+      "summary": "De multiples vulnérabilités ont été découvertes dans Microsoft Azure. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privilèges e…",
+      "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1701/"
     },
     {
-      "reference": "CERTFR-2026-AVI-1042",
+      "reference": "CERTFR-2026-AVI-1702",
       "type": "AVIS",
-      "title": "Multiples vulnérabilités dans Cisco IOS et IOS XE",
-      "date": "2026-12-08",
-      "summary": "Correctifs publiés pour la commutation et le routage Cisco concernant des risques de déni de service et d'élévation de privilèges via l'interface web ou SNMP.",
-      "link": "https://www.cert.ssi.gouv.fr/avis/"
+      "title": "Multiples vulnérabilités dans les produits Microsoft (09 décembre 2026)",
+      "date": "2026-12-09",
+      "summary": "De multiples vulnérabilités ont été découvertes dans les produits Microsoft. Certaines d'entre elles permettent à un attaquant de provoquer une exécution de code arbitraire à distance, une élévation de privi…",
+      "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1702/"
     },
     {
-      "reference": "CERTFR-2026-AVI-1038",
+      "reference": "CERTFR-2026-AVI-1706",
       "type": "AVIS",
-      "title": "Multiples vulnérabilités dans le noyau Linux (Debian / Ubuntu)",
-      "date": "2026-12-07",
-      "summary": "Corrections de sécurité couvrant la pile réseau TCP/IP et la gestion mémoire du noyau sur les distributions serveurs et embarquées.",
-      "link": "https://www.cert.ssi.gouv.fr/avis/"
+      "title": "Vulnérabilité dans les produits Belden (09 décembre 2026)",
+      "date": "2026-12-09",
+      "summary": "Une vulnérabilité a été découverte dans les produits Belden. Elle permet à un attaquant de provoquer une exécution de code arbitraire à distance.",
+      "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1706/"
     },
     {
-      "reference": "CERTFR-2026-AVI-1031",
+      "reference": "CERTFR-2026-AVI-1705",
       "type": "AVIS",
-      "title": "Multiples vulnérabilités dans Microsoft Windows Server et Active Directory",
-      "date": "2026-12-06",
-      "summary": "Mises à jour cumulatives traitant l'élévation de privilèges Kerberos/LDAP et le durcissement des services d'annuaire d'entreprise.",
-      "link": "https://www.cert.ssi.gouv.fr/avis/"
+      "title": "Multiples vulnérabilités dans Node.js (09 décembre 2026)",
+      "date": "2026-12-09",
+      "summary": "De multiples vulnérabilités ont été découvertes dans Node.js. Elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et un contournement de…",
+      "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1705/"
     },
     {
-      "reference": "CERTFR-2026-AVI-1025",
+      "reference": "CERTFR-2026-AVI-1707",
       "type": "AVIS",
-      "title": "Vulnérabilités dans OpenSSH et composants cryptographiques TLS",
-      "date": "2026-12-05",
-      "summary": "Recommandation de mise à niveau des serveurs SSH et bibliothèques OpenSSL utilisés pour l'administration sécurisée et les tunnels VPN.",
-      "link": "https://www.cert.ssi.gouv.fr/avis/"
-    },
-    {
-      "reference": "CERTFR-2026-AVI-1019",
-      "type": "AVIS",
-      "title": "Vulnérabilités dans les plateformes de supervision et conteneurisation",
-      "date": "2026-12-04",
-      "summary": "Correctifs ciblant la gestion des accès web et les agents de télémétrie déployés sur les infrastructures virtualisées.",
-      "link": "https://www.cert.ssi.gouv.fr/avis/"
+      "title": "Multiples vulnérabilités dans Curl (09 décembre 2026)",
+      "date": "2026-12-09",
+      "summary": "De multiples vulnérabilités ont été découvertes dans Curl. Certaines d'entre elles permettent à un attaquant de provoquer un déni de service à distance, une atteinte à la confidentialité des données et un co…",
+      "link": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1707/"
     }
   ]
 }
