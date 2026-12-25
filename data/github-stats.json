@@ -1,7 +1,7 @@
 {
   "username": "CyprienCAV",
   "profileUrl": "https://github.com/CyprienCAV",
-  "syncedAt": "2026-12-24T15:02:01.950Z",
+  "syncedAt": "2026-12-25T15:04:18.422Z",
   "publicRepos": 4,
   "followers": 0,
   "totalStars": 0,
@@ -24,6 +24,15 @@
   ],
   "recentRepos": [
     {
+      "name": "sift",
+      "description": "Local-first, open-source file converter — Web Local, Windows Desktop ++ (Tauri v2), Portable USB & Docker.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-12-24T15:28:13Z",
+      "url": "https://github.com/CyprienCAV/sift"
+    },
+    {
       "name": "voxlab-catalog",
       "description": "Official on-demand voice pack catalog (.voxpack & catalog.json) for VOXLAB — calibrated for Garry's Mod RP",
       "language": "Python",
@@ -40,15 +49,6 @@
       "forks": 0,
       "updatedAt": "2026-12-21T12:46:34Z",
       "url": "https://github.com/CyprienCAV/voxlab"
-    },
-    {
-      "name": "sift",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "updatedAt": "2026-12-12T15:56:20Z",
-      "url": "https://github.com/CyprienCAV/sift"
     },
     {
       "name": "portfolio",
